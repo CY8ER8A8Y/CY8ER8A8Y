@@ -29,7 +29,8 @@ export function ContactSection() {
             <span className="label">E-mail</span>
             {email ? (
               <a className="contact__link" href={`mailto:${email}`}>
-                {email}
+                {email.split('@')[0]}
+                <wbr />@{email.split('@')[1]}
                 <span aria-hidden="true">↗</span>
               </a>
             ) : (

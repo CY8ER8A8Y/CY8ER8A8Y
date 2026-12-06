@@ -19,9 +19,9 @@ export const siteConfig = {
   domain: 'https://kapotmooi.nl',
 
   /** e.g. 'hello@yourdomain.nl' — leave empty until you have one. */
-  email: '',
+  email: 'wenyaovanwieringen@gmail.com',
   /** Full LinkedIn profile URL, e.g. 'https://www.linkedin.com/in/your-handle' */
-  linkedin: '',
+  linkedin: 'https://nl.linkedin.com/in/wen-van-wieringen-690740133',
 
   location: 'Nederland',
 
