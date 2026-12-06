@@ -11,7 +11,7 @@ export function Footer() {
         <p className="footer__note">
           © {new Date().getFullYear()} {siteConfig.personName} — {siteConfig.tagline}
         </p>
-        <p className="footer__note">Projects shown are self-initiated concepts.</p>
+        <p className="footer__note">Every project is labelled as client work or a self-initiated concept.</p>
         <button type="button" className="footer__top label label--ink" onClick={() => scrollToSection('home')}>
           Back to top ↑
         </button>

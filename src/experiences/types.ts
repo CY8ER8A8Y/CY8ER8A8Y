@@ -44,6 +44,17 @@ export interface Experience {
   poster?: string
   /** Short instructions shown in the viewer, e.g. ['Drag to rotate', 'Click a part']. */
   instructions?: string[]
+  /**
+   * Does this experience need WebGL? Defaults to true for `component` and
+   * `gltf`. Set false for SVG / DOM experiences so they also run where
+   * WebGL is unavailable.
+   */
+  webgl?: boolean
+  /**
+   * 'canvas' (default): a full-bleed scene; the viewer lays its title bar over it.
+   * 'app': brings its own interface; the viewer keeps its bar above it instead.
+   */
+  layout?: 'canvas' | 'app'
   /** Allow the browser fullscreen button (iframe + gltf). Default true. */
   allowFullscreen?: boolean
   /** Shown when WebGL or the experience is unavailable. */

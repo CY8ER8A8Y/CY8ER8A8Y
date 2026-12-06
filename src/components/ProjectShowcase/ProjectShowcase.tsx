@@ -1,4 +1,5 @@
 import { projects, type Project } from '../../data/projects'
+import { caseHref, navigate } from '../../router'
 import './ProjectShowcase.css'
 
 /**
@@ -15,13 +16,13 @@ export function ProjectShowcase({ onOpen }: { onOpen: (id: string) => void }) {
 
       <header className="showcase__head">
         <h2 id="projects-title" className="section-heading reveal">
-          Three experiments
+          Selected work,
           <br />
-          in <em>taking things apart.</em>
+          <em>opened up.</em>
         </h2>
         <p className="showcase__intro reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
-          Self-initiated concepts — not client work. Each one opens as a live experience you can rotate, take apart and
-          explore.
+          Client work and self-initiated concepts, each labelled for what it is. Every project opens as a live experience:
+          try it first, read about it after.
         </p>
       </header>
 
@@ -36,11 +37,14 @@ export function ProjectShowcase({ onOpen }: { onOpen: (id: string) => void }) {
 
 function Exhibit({ project, index, onOpen }: { project: Project; index: number; onOpen: (id: string) => void }) {
   const n = String(index + 1).padStart(2, '0')
-  const open = () => onOpen(project.id)
+  const href = project.caseStudy ? caseHref(project.id) : null
+  // Projects with a case page go there (the live experience is at its top);
+  // the others open in the fullscreen viewer.
+  const open = () => (href ? navigate(href) : onOpen(project.id))
 
   return (
     <article className={`exhibit exhibit--${project.layout}`} aria-labelledby={`${project.id}-title`}>
-      <button type="button" className="exhibit__figure reveal" onClick={open} aria-label={`Open ${project.title} — interactive experience`}>
+      <button type="button" className="exhibit__figure reveal" onClick={open} aria-label={href ? `${project.title} — open the case` : `Open ${project.title} — interactive experience`}>
         <img src={project.preview} alt={project.previewAlt} loading="lazy" decoding="async" />
         <span className="exhibit__fig label" aria-hidden="true">
           Fig. {n}
@@ -75,10 +79,32 @@ function Exhibit({ project, index, onOpen }: { project: Project; index: number; 
             </li>
           ))}
         </ul>
-        <button type="button" className="exhibit__cta" onClick={open}>
-          Open experience
-          <span aria-hidden="true">→</span>
-        </button>
+        <div className="exhibit__ctas">
+          {href ? (
+            <>
+              <a
+                className="exhibit__cta"
+                href={href}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey) return
+                  e.preventDefault()
+                  navigate(href)
+                }}
+              >
+                View case
+                <span aria-hidden="true">→</span>
+              </a>
+              <button type="button" className="exhibit__cta exhibit__cta--quiet" onClick={() => onOpen(project.id)}>
+                Quick look
+              </button>
+            </>
+          ) : (
+            <button type="button" className="exhibit__cta" onClick={open}>
+              Open experience
+              <span aria-hidden="true">→</span>
+            </button>
+          )}
+        </div>
       </div>
     </article>
   )

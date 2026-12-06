@@ -65,12 +65,14 @@ src/
     HeroExperience/             homepage stage
     ProjectShowcase/            the three exhibits (wide / offset / cinematic)
     ExperienceViewer/           fullscreen <dialog> that opens a project
+    CaseStudy/                  case page: live experience, story, screenshots
     InteractiveExperience/      ONE entry point for every kind of experience
       adapters/                 component · iframe · glTF
     Capabilities/ Philosophy/ About/ ContactSection/ Footer/
   experiences/
     types.ts                    Experience / ExperienceSource types
     engine/                     shared 3D toolkit (see below)
+    schuifpui/                  steel sliding door daylight (SVG, client work)
     watch-demo/                 demo: mechanical watch      (temporary)
     headphones-demo/            demo: headphones            (temporary)
     gearbox-demo/               demo: planetary gear set    (temporary)
@@ -92,6 +94,8 @@ The site never talks to a specific model directly. Each project in `src/data/pro
 | `component` | React experiences inside this repo (the demos) | lazy-loaded React component |
 | `iframe` | Standalone HTML / WebGL apps, hosted in `public/experiences/` or elsewhere | responsive iframe with poster and loader |
 | `gltf` | A `.glb` / `.gltf` model | built-in viewer: centred, lit, orbit, zoom, animation |
+
+Two optional fields on `experience`: `webgl: false` for experiences that don't need WebGL (SVG or DOM, like the schuifpui), and `layout: 'app'` for experiences with their own interface, so the fullscreen viewer puts its title bar above them, not over them.
 
 Every kind gets the same handling: a loading poster, an error fallback, a WebGL check with a fallback message, lazy loading, and a render loop that pauses when off-screen.
 
@@ -163,6 +167,24 @@ The shortest working example is `src/experiences/headphones-demo/`. Copy it, swa
 
 JSON is deliberately **not** a supported kind yet. JSON only describes data, so a renderer can be written once the real format is known. When that happens, add a new `kind` to `ExperienceSource` in `src/experiences/types.ts` and an adapter in `src/components/InteractiveExperience/adapters/`.
 
+### Case pages (client work)
+
+A project with a `caseStudy` gets its own page at `/work/<project-id>`. Visitors try the live experience at the top, then scroll into the story, and finally see how it was used in real life. The showcase links to it with "View case" (plus "Quick look", which opens the fullscreen viewer).
+
+Everything on the page comes from the `caseStudy` field in `src/data/projects.ts`:
+
+| Field | What it is |
+| --- | --- |
+| `client` | Client name. Leave `''` until you are allowed to name them; nothing is shown then. |
+| `role`, `facts` | The list beside the intro. |
+| `intro`, `chapters` | The story, in your words. |
+| `integration.shots` | Screenshots of the experience on the client's site. |
+| `integration.liveUrl` | Optional "See it live" button. |
+
+**Adding the real-life screenshots.** Each shot starts as a placeholder frame (`src: null`). In development each placeholder shows a suggested file path. Save the screenshot there, for example `public/images/cases/schuifpui/01-desktop.jpg`, and set `src: '/images/cases/schuifpui/01-desktop.jpg'`. `frame` decides the frame: `'desktop'` (a browser window, 16:10), `'mobile'` (a phone, 9:19.5) or `'photo'` (no frame, 16:9). Add or remove shots freely.
+
+**Hosting.** `/work/...` addresses need the host to serve `index.html` for them. `vercel.json` (Vercel) and `public/_redirects` (Netlify, Cloudflare Pages) already do that. For a host without that option, build with `VITE_HASH_ROUTES=1 npm run build`; case pages then live at `/#work-<project-id>`.
+
 ### Checking an experience on its own
 
 `/?view=<project-id>` renders one project full-window. Extra options: `&clean` hides the interface, `&bg=ebe7df` sets the background, `&transparent` makes it transparent, `&hero` uses the hero framing, and `&zoom=0.8` zooms in.
@@ -177,7 +199,7 @@ npm run dev                                              # terminal 1
 npm run posters                                          # terminal 2
 ```
 
-Edit the `SHOTS` list in `scripts/capture-posters.mjs` for new projects. For iframe projects, take a screenshot yourself and save it as a JPG in `public/images/projects/`.
+Edit the `SHOTS` list in `scripts/capture-posters.mjs` for new projects. `ONLY=schuifpui npm run posters` regenerates just the matching images. For iframe projects, take a screenshot yourself and save it as a JPG in `public/images/projects/`.
 
 ---
 
@@ -195,11 +217,11 @@ Edit the `SHOTS` list in `scripts/capture-posters.mjs` for new projects. For ifr
 
 The build output is a static site in `dist/`, so any static host works.
 
-**Vercel:** import the repository. The framework preset is Vite, the build command is `npm run build` and the output folder is `dist`.
+**Vercel:** import the repository. The framework preset is Vite, the build command is `npm run build` and the output folder is `dist`. `vercel.json` makes the case pages work.
 
-**Netlify:** build command `npm run build`, publish directory `dist`.
+**Netlify / Cloudflare Pages:** build command `npm run build`, publish directory `dist`. `public/_redirects` makes the case pages work.
 
-**Cloudflare Pages / GitHub Pages / any static host:** run `npm run build` and upload `dist/`.
+**GitHub Pages / any other static host:** run `VITE_HASH_ROUTES=1 npm run build` and upload `dist/`.
 
 Before going live:
 

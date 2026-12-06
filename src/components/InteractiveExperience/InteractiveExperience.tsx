@@ -38,7 +38,7 @@ export function InteractiveExperience({
 }: InteractiveExperienceProps) {
   const { source } = experience
   const poster = posterOverride ?? experience.poster
-  const needsWebGL = source.kind === 'component' || source.kind === 'gltf'
+  const needsWebGL = experience.webgl ?? (source.kind === 'component' || source.kind === 'gltf')
   const style = sizing === 'aspect' ? { aspectRatio: String(experience.aspectRatio ?? 16 / 10) } : undefined
 
   let content

@@ -31,7 +31,7 @@ export function ExperienceViewer({ projectId, onClose }: { projectId: string | n
       }}
     >
       {project && (
-        <div className="viewer__inner">
+        <div className={`viewer__inner ${project.experience.layout === 'app' ? 'viewer__inner--app' : ''}`}>
           <header className="viewer__bar">
             <div className="viewer__heading">
               <p className="label">

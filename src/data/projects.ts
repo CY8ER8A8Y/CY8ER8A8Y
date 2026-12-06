@@ -7,6 +7,45 @@ import type { Experience } from '../experiences/types'
  *  the showcase, the viewer and the hero all read from this list.
  * ─────────────────────────────────────────────────────────────
  */
+/** One image in the "In real life" part of a case study. */
+export interface CaseShot {
+  /**
+   * Path to the image, e.g. '/images/cases/schuifpui/desktop.jpg'.
+   * Leave null to show a placeholder frame until you have the screenshot.
+   */
+  src: string | null
+  /** How the image is framed: a browser window, a phone, or a plain photo. */
+  frame: 'desktop' | 'mobile' | 'photo'
+  alt: string
+  caption: string
+  /** Shown in the browser frame's address bar (desktop frames only). */
+  url?: string
+}
+
+/**
+ * A case page at /work/<project-id>. Visitors try the live experience first,
+ * then scroll into the story and see how it was used in real life.
+ */
+export interface CaseStudy {
+  /** Client name. Leave '' until you may name them; nothing is shown then. */
+  client: string
+  /** Your role, e.g. 'Concept, design and development'. */
+  role: string
+  /** Opening paragraph under the live experience. */
+  intro: string
+  /** Short facts in a list beside the intro. */
+  facts: { label: string; value: string }[]
+  chapters: { heading: string; body: string[] }[]
+  /** Screenshots of the experience on the client's own website. */
+  integration: {
+    heading: string
+    intro: string
+    /** Optional link to the live page. Leave '' to hide the button. */
+    liveUrl: string
+    shots: CaseShot[]
+  }
+}
+
 export interface Project {
   /** Unique, URL-safe id. */
   id: string
@@ -31,9 +70,93 @@ export interface Project {
   preview: string
   previewAlt: string
   experience: Experience
+  /** Optional case page (/work/<id>). Projects without one open in the viewer. */
+  caseStudy?: CaseStudy
 }
 
 export const projects: Project[] = [
+  {
+    id: 'schuifpui',
+    title: 'How the Light Comes In',
+    subtitle: 'A steel sliding door, and the daylight it lets into the room.',
+    description:
+      'Before you take out a rear wall, you want to know what it gets you. Swap an existing door and window for a 2-, 3- or 4-panel steel-look sliding door, pick the hour, the date and the direction, and watch real Dutch sunlight move across the floor.',
+    status: 'Commission',
+    year: '2026',
+    interactions: ['Before / after', 'Configure', 'Move the sun', 'Slide the door'],
+    layout: 'cinematic',
+    preview: '/images/projects/schuifpui.jpg',
+    previewAlt: 'Isometric cutaway of a room with a black steel sliding door and afternoon sunlight falling across the floor.',
+    experience: {
+      source: { kind: 'component', load: () => import('../experiences/schuifpui/SchuifpuiExperience') },
+      poster: '/images/projects/schuifpui.jpg',
+      webgl: false,
+      layout: 'app',
+      instructions: ['Press play for before / after', 'Drag to slide the door', 'Change the sun'],
+    },
+    caseStudy: {
+      client: '',
+      role: 'Concept, interaction design and development',
+      intro:
+        'A steel sliding door is a big decision and an even bigger hole in the wall. The question behind it is simple: how much lighter will the room actually get? A photo of someone else’s kitchen doesn’t answer that. A model of the room, with the real sun moving through it, does.',
+      facts: [
+        { label: 'Type', value: 'Interactive product explainer' },
+        { label: 'Runs on', value: 'Any modern browser, desktop and mobile' },
+        { label: 'Built with', value: 'Hand-projected SVG, no 3D library' },
+        { label: 'Sun', value: 'Real solar position for the Netherlands' },
+        { label: 'Language', value: 'Dutch on the client site, English here' },
+      ],
+      chapters: [
+        {
+          heading: 'A cutaway, not a render',
+          body: [
+            'The room is drawn like an architect’s model: cut open, so you see the floor, the side wall and the facade at once. That one view makes the before and after directly comparable.',
+            'Press play and the existing door and window come out, the wall opens up, the steel door is lowered in and the light follows. Then the door slides open on its own, so the mechanism explains itself.',
+          ],
+        },
+        {
+          heading: 'Configure it like you would buy it',
+          body: [
+            'Six configurations, from 2-panel to 4-panel, with the sliding panels and maximum widths of the actual range. Width, height, glass and finish change the drawing and the numbers live.',
+            'Set the time, the date and which way the facade faces, and the sun patch moves across the floor and up the side wall. Every steel profile casts its own shadow line.',
+          ],
+        },
+        {
+          heading: 'Numbers people can trust',
+          body: [
+            'The before / after panel compares daylight factor, glass area, sunlit floor and how deep the sun reaches, for the moment you have set. A section of the bottom rail shows the rollers turning as you slide.',
+            'Every figure is labelled as indicative, and the method is one tab away. It sells the product by being honest about it.',
+          ],
+        },
+      ],
+      integration: {
+        heading: 'In real life',
+        intro: 'How the experience sits on the client’s website, where homeowners use it while they choose their door.',
+        liveUrl: '',
+        shots: [
+          {
+            src: null,
+            frame: 'desktop',
+            alt: 'The daylight experience on the client’s product page, desktop.',
+            caption: 'On the product page, between the configurations and the price list.',
+            url: 'client-website.nl',
+          },
+          {
+            src: null,
+            frame: 'mobile',
+            alt: 'The daylight experience on a phone.',
+            caption: 'On a phone: the drawing on top, the controls underneath.',
+          },
+          {
+            src: null,
+            frame: 'mobile',
+            alt: 'The before / after comparison on a phone.',
+            caption: 'The before / after numbers.',
+          },
+        ],
+      },
+    },
+  },
   {
     id: 'anatomy-of-a-watch',
     title: 'The Anatomy of a Watch',

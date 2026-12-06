@@ -124,3 +124,31 @@
     top: 84px;
   }
 }
+
+/* Experiences with their own interface get the space below the bar. */
+.viewer__inner--app {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+.viewer__inner--app .viewer__bar {
+  position: relative;
+  flex: none;
+  align-items: center;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.viewer__inner--app .viewer__title {
+  margin-top: 2px;
+  font-size: clamp(22px, 2vw, 28px);
+}
+
+.viewer__inner--app .viewer__stage {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-height: 0;
+}

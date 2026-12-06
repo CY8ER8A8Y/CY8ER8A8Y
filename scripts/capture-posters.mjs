@@ -11,6 +11,8 @@ import { chromium } from 'playwright'
 const BASE = process.env.BASE_URL ?? 'http://localhost:5173/'
 
 const SHOTS = [
+  // SVG experience: no WebGL, jumps to the finished state with &finished
+  { out: 'public/images/projects/schuifpui.jpg', view: 'schuifpui', size: [2100, 900], ready: '.sp', finished: true, bg: 'ebe7df' },
   { out: 'public/images/projects/watch.jpg', view: 'anatomy-of-a-watch', size: [1600, 1200], explode: true },
   { out: 'public/images/projects/headphones.jpg', view: 'inside-the-product', size: [1500, 1200], explode: true },
   { out: 'public/images/projects/gearbox.jpg', view: 'in-motion', size: [2100, 900], explode: true, zoom: 0.8 },
@@ -19,7 +21,8 @@ const SHOTS = [
 ]
 
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--ignore-gpu-blocklist'] })
-for (const s of SHOTS) {
+// ONLY=schuifpui npm run posters → regenerate just the matching image(s)
+for (const s of SHOTS.filter((x) => !process.env.ONLY || x.out.includes(process.env.ONLY))) {
   const page = await browser.newPage({ viewport: { width: s.size[0], height: s.size[1] }, deviceScaleFactor: 1 })
   const q = new URLSearchParams({ view: s.view })
   q.set('clean', '')
@@ -27,8 +30,9 @@ for (const s of SHOTS) {
   else q.set('bg', s.bg ?? 'ebe7df')
   if (s.hero) q.set('hero', '')
   if (s.zoom) q.set('zoom', String(s.zoom))
+  if (s.finished) q.set('finished', '')
   await page.goto(`${BASE}?${q}`, { waitUntil: 'networkidle' })
-  await page.waitForSelector('.xp.is-ready', { timeout: 30000 })
+  await page.waitForSelector(s.ready ?? '.xp.is-ready', { timeout: 30000 })
   await page.waitForTimeout(800)
   if (s.explode) {
     await page.evaluate(() => document.querySelector('.xp-explore')?.click())
