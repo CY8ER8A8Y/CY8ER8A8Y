@@ -107,38 +107,13 @@ export function BrainLab({ mode }: Props) {
             {current.text}
           </p>
 
-          <ul className="brain__regions">
-            {REGIONS.map((r) => {
-              const l = level(r.id)
-              return (
-                <li
-                  key={r.id}
-                  className={`${l >= 0.5 ? 'is-on' : l > 0 ? 'is-low' : ''}${hover === r.id ? ' is-hover' : ''}`}
-                  onPointerEnter={() => {
-                    setHover(r.id)
-                    api.current?.setHover(r.id)
-                  }}
-                  onPointerLeave={() => {
-                    setHover(null)
-                    api.current?.setHover(null)
-                  }}
-                >
-                  <span className="brain__name">{r.name}</span>
-                  <span className="brain__meter" aria-hidden="true">
-                    <i style={{ transform: `scaleX(${l})` }} />
-                  </span>
-                </li>
-              )
-            })}
-          </ul>
-
           <p className="brain__info">
             {info ? (
               <>
                 <b>{info.name}.</b> {info.text}
               </>
             ) : (
-              'Wijs een gebied aan, in het model of in de lijst.'
+              'Wijs een gebied in het model aan voor uitleg.'
             )}
           </p>
         </aside>
