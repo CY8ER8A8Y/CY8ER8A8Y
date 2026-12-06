@@ -122,3 +122,63 @@
     margin-top: 6px;
   }
 }
+
+/* ── Brand test: Delft blue (?hero=delft) ── */
+.hero--delft {
+  --signal: #23409a;
+  --delft: #1d3687;
+  background:
+    radial-gradient(ellipse 58% 55% at 50% 46%, rgba(255, 255, 255, 0.9), transparent 70%),
+    linear-gradient(#f4f4ef, #eceee9);
+}
+
+.hero--delft .wordmark,
+.hero--delft .hero__title {
+  color: var(--delft);
+}
+
+.hero--delft .hero__title em {
+  font-style: italic;
+}
+
+.hero__stamp {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 7px 12px 6px;
+  border: 1.5px solid var(--delft);
+  border-radius: 4px;
+  color: var(--delft);
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-4deg);
+  box-shadow: inset 0 0 0 2px #f4f4ef, inset 0 0 0 3px rgba(29, 54, 135, 0.45);
+  mix-blend-mode: multiply;
+}
+
+.hero__stamp span:first-child {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  margin-right: -0.32em;
+}
+
+.hero__stamp span:last-child {
+  font-size: 9px;
+}
+
+@media (max-width: 720px) {
+  .hero--delft .hero__stamp {
+    transform: rotate(-4deg) scale(0.82);
+    transform-origin: right center;
+  }
+
+  .hero--delft .hero__intro {
+    top: 84px;
+  }
+
+  .hero--delft .hero__fig {
+    display: none;
+  }
+}

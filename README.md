@@ -185,6 +185,10 @@ Everything on the page comes from the `caseStudy` field in `src/data/projects.ts
 
 **Hosting.** `/work/...` addresses need the host to serve `index.html` for them. `vercel.json` (Vercel) and `public/_redirects` (Netlify, Cloudflare Pages) already do that. For a host without that option, build with `VITE_HASH_ROUTES=1 npm run build`; case pages then live at `/#work-<project-id>`.
 
+### Brand test: the Delft plate hero
+
+`/?hero=delft` swaps the homepage hero for the Delft-blue test: a hand-painted plate (drawn in code) that breaks when you drag it, with a clockwork behind it. The rest of the site stays the same. The code is in `src/experiences/delft-plate/`. Experiments like this live in `src/data/lab.ts`. To make it the default hero for a build, use `VITE_HERO=delft npm run build`.
+
 ### Checking an experience on its own
 
 `/?view=<project-id>` renders one project full-window. Extra options: `&clean` hides the interface, `&bg=ebe7df` sets the background, `&transparent` makes it transparent, `&hero` uses the hero framing, and `&zoom=0.8` zooms in.

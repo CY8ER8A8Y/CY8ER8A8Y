@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { lab } from '../data/lab'
 import { getProject } from '../data/projects'
 import { InteractiveExperience } from './InteractiveExperience/InteractiveExperience'
 
@@ -13,7 +14,7 @@ import { InteractiveExperience } from './InteractiveExperience/InteractiveExperi
  *   &hero         use the hero framing
  */
 export function StandaloneView({ id, params }: { id: string; params: URLSearchParams }) {
-  const project = getProject(id)
+  const project = getProject(id) ?? (lab[id] ? { ...lab[id], id } : undefined)
   const bg = params.get('bg')
   const transparent = params.has('transparent')
 
