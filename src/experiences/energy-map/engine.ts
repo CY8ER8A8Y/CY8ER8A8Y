@@ -574,7 +574,7 @@ function route(a, b) {
   return out.filter((p, i) => { if (i === 0 || i === out.length - 1) return true; const a2 = out[i - 1], c = out[i + 1]; return Math.abs((p[0] - a2[0]) * (c[1] - p[1]) - (p[1] - a2[1]) * (c[0] - p[0])) > 1e-6; });
 }
 const HUB = [182, 100.8];
-/* ---------- content (Dutch). Brochure lines are quoted as the source of truth ---------- */
+/* ---------- content ---------- */
 const ORDER = ['pv', 'laden', 'opslag', 'warmtepomp', 'verdeelkast', 'besturingskast', 'ems'];
 const CAT = {
   pv: {
@@ -785,7 +785,7 @@ const $ = s => root.querySelector(s);
 const svg = $('#em-scene'), stage = $('#em-stage'), panel = $('#em-panel'), tip = $('#em-tip'), dock = $('#em-dock'), crumb = $('#em-crumb'), readout = $('#em-readout');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 LAYERS.forEach(l => l.num = { brain: 1, gen: 2, store: 3, dist: 4, use: 5 }[l.k]);
-Object.assign(S, { mode: 'overview', sel: null, xp: 0, xpT: 0, layered: false, lay: { use: 1, dist: 1, store: 1, gen: 1, brain: 1 }, layF: null, az: 45 * D, azT: 45 * D, el: 30 * D, elT: 30 * D, scen: 'zon', ems: true, soc: 62, sv: null, bam: 1, bamT: 1, step: 0, drop: null, miniXp: 0, miniT: 1, miniAuto: true, miniClock: 0, links: [], t: 0, arrive: 1, clock: 0, opt: 0 });
+Object.assign(S, { mode: 'overview', sel: null, xp: 0, xpT: 0, layered: false, lay: { use: 1, dist: 1, store: 1, gen: 1, brain: 1 }, layF: null, az: 45 * D, azT: 45 * D, el: 30 * D, elT: 30 * D, scen: 'zon', ems: true, soc: 62, sv: null, merge: 1, mergeT: 1, step: 0, drop: null, miniXp: 0, miniT: 1, miniAuto: true, miniClock: 0, links: [], t: 0, arrive: 1, clock: 0, opt: 0 });
 S.sv = solve(SC.zon, true);
 const cam = { x: 114, y: 70, z: 0, zoom: 1 }, camT = { ...cam };
 let fitW = 300, VB = [0, 0, 300, 200];
@@ -886,7 +886,7 @@ function dropZ(it) {
 function itemShift(it) {
   let dx = 0, dy = 0, dz = 0;
   if (S.drop != null) dz += dropZ(it);
-  const sc = 1 - S.bam; if (sc > .001 && SCAT[it.cat]) { const v = SCAT[it.cat]; dx += v[0] * sc; dy += v[1] * sc; dz += v[2] * sc; }
+  const sc = 1 - S.merge; if (sc > .001 && SCAT[it.cat]) { const v = SCAT[it.cat]; dx += v[0] * sc; dy += v[1] * sc; dz += v[2] * sc; }
   return [dx, dy, dz];
 }
 function tf() {
@@ -897,7 +897,7 @@ function tf() {
     r.el.setAttribute('transform', `translate(${r2(sx)} ${r2(sy)})`);
     if (r.el.classList.contains('sheet')) r.el.style.opacity = S.xp.toFixed(3);
   }
-  if (R.cab) R.cab.style.opacity = S.drop != null ? Math.min(1, Math.max(0, (S.t - S.drop) / .6)).toFixed(2) : S.bam.toFixed(2);
+  if (R.cab) R.cab.style.opacity = S.drop != null ? Math.min(1, Math.max(0, (S.t - S.drop) / .6)).toFixed(2) : S.merge.toFixed(2);
 }
 
 /* ---------- links: power, data, heat, light ---------- */
@@ -1012,7 +1012,7 @@ function drawLinks() {
 }
 
 /* ---------- markers ---------- */
-function mkPos(c) { const a = CAT[c].mk; let dx = 0, dy = 0, dz = 0; const sc = 1 - S.bam; if (sc > .001 && SCAT[c]) { dx = SCAT[c][0] * sc; dy = SCAT[c][1] * sc; dz = SCAT[c][2] * sc; } return P(a[0] + dx, a[1] + dy, a[2] + dz + off(a[3]) + 2.2); }
+function mkPos(c) { const a = CAT[c].mk; let dx = 0, dy = 0, dz = 0; const sc = 1 - S.merge; if (sc > .001 && SCAT[c]) { dx = SCAT[c][0] * sc; dy = SCAT[c][1] * sc; dz = SCAT[c][2] * sc; } return P(a[0] + dx, a[1] + dy, a[2] + dz + off(a[3]) + 2.2); }
 function drawMarkers() {
   if (!R.mk) return;
   R.mk.innerHTML = ORDER.map(c => `<g class="mk${S.sel === c ? ' sel' : ''}${S.lay[CAT[c].mk[3]] ? '' : ' hidL'}" data-c="${c}" tabindex="0" role="button" aria-label="${CAT[c].n}"><circle class="pulse" r="10" fill="${MK}" opacity=".45"/><circle r="10" fill="${MKW}"/><circle r="10" fill="none" stroke="${MK}" stroke-opacity=".35" stroke-width="1"/><circle class="core" r="5.6" fill="${MK}"/><circle r="2" fill="#fff"/>${S.sel === c ? `<circle r="13.5" fill="none" stroke="${INK}" stroke-width="1.5"/>` : ''}</g>`).join('');
