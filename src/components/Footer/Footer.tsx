@@ -5,6 +5,7 @@ import { Wordmark } from '../Wordmark'
 import './Footer.css'
 
 export function Footer() {
+  const { legal } = siteConfig
   return (
     <footer className="footer">
       <div className="footer__row">
@@ -18,6 +19,16 @@ export function Footer() {
           Terug naar boven ↑
         </button>
       </div>
+      {legal.kvk ? (
+        <p className="footer__legal">
+          {siteConfig.name} is een handelsnaam van {legal.name}
+          {legal.address && <> · {legal.address}</>}
+          <> · KvK {legal.kvk}</>
+          {legal.btw && <> · btw {legal.btw}</>}
+        </p>
+      ) : (
+        import.meta.env.DEV && <p className="footer__legal">Ontwikkelnotitie — vul KvK- en btw-nummer in via src/data/siteConfig.ts</p>
+      )}
     </footer>
   )
 }

@@ -24,6 +24,23 @@ export const siteConfig = {
   linkedin: '',
 
   location: 'Nederland',
+
+  /**
+   * Legal details for the footer, as registered at the KvK. The line
+   * "WEN is een handelsnaam van …" only appears once `kvk` is filled in;
+   * `btw` and `address` are added to it when present. Never put in
+   * placeholder numbers.
+   */
+  legal: {
+    /** Registered business name. */
+    name: '555 Studios',
+    /** KvK number, e.g. '12345678'. */
+    kvk: '',
+    /** VAT ID (btw-identificatienummer), e.g. 'NL000000000B01'. */
+    btw: '',
+    /** Registered address, e.g. 'Straat 1, 1234 AB Plaats'. Leave '' if it is a home address you would rather keep off the site and the KvK shields it. */
+    address: '',
+  },
   tagline: 'Pronkstukken, opengewerkt.',
   statement: 'Ik maak de binnenkant van dingen interactief.',
 

@@ -229,6 +229,6 @@ The build output is a static site in `dist/`, so any static host works.
 
 Before going live:
 
-1. Set `domain`, `email` and `linkedin` in `src/data/siteConfig.ts`.
+1. Set `domain`, `email` and `linkedin` in `src/data/siteConfig.ts`. Fill in `legal.kvk` (and `legal.btw`, `legal.address` if needed): the footer then shows the line “WEN is een handelsnaam van 555 Studios · KvK …” that a Dutch business site needs.
 2. Run `npm run build && npm run preview` and click through everything.
 3. After deploying, check the social preview with a link-preview tool. It uses `public/images/og-image.jpg`.
