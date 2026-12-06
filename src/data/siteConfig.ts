@@ -11,12 +11,12 @@
  */
 export const siteConfig = {
   /** Brand / wordmark. */
-  name: 'WEN',
+  name: 'Kapot mooi',
   /** Person name used in copy ("Ik ben Wen."). */
   personName: 'Wen',
 
   /** Public domain, without trailing slash. Used for canonical + social tags. */
-  domain: 'https://example.com',
+  domain: 'https://kapotmooi.nl',
 
   /** e.g. 'hello@yourdomain.nl' — leave empty until you have one. */
   email: '',
@@ -27,7 +27,7 @@ export const siteConfig = {
 
   /**
    * Legal details for the footer, as registered at the KvK. The line
-   * "WEN is een handelsnaam van …" only appears once `kvk` is filled in;
+   * "Kapot mooi is een handelsnaam van …" only appears once `kvk` is filled in;
    * `btw` and `address` are added to it when present. Never put in
    * placeholder numbers.
    */

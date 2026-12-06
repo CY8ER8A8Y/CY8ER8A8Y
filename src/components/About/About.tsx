@@ -37,6 +37,10 @@ export function About() {
               Ik haal graag dingen uit elkaar, net zo lang tot ik snap hoe ze werken. Daarna bouw ik ze zo na dat jij
               hetzelfde kunt doen. Met de muis, en zonder dat er een schroefje zoekraakt.
             </p>
+            <p>
+              Waarom de naam <strong>{siteConfig.name}</strong>? Omdat het allebei waar is. In de volksmond is iets kapot mooi
+              als het heel erg mooi is; letterlijk is het gewoon stuk. Ik haal dingen net zo lang uit elkaar tot ze allebei zijn.
+            </p>
             <p className="about__sign">Geen groot bureau en geen lagen ertussen. Alleen ik, aan de werkbank.</p>
           </div>
 

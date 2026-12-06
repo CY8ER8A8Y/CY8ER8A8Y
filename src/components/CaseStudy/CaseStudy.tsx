@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { projects, type CaseShot, type Project } from '../../data/projects'
+import { siteConfig } from '../../data/siteConfig'
 import { useInView } from '../../hooks/useInView'
 import { useReveal } from '../../hooks/useReveal'
 import { caseHref, homeHref, linkHandler } from '../../router'
@@ -27,7 +28,7 @@ export function CaseStudy({ project }: { project: Project }) {
         Direct naar de live ervaring
       </a>
       <header className="case-bar">
-        <a href={homeHref()} onClick={linkHandler(homeHref())} aria-label="WEN — naar de voorpagina">
+        <a href={homeHref()} onClick={linkHandler(homeHref())} aria-label={`${siteConfig.name} — naar de voorpagina`}>
           <Wordmark />
         </a>
         <a className="case-bar__back" href={homeHref('projects')} onClick={linkHandler(homeHref('projects'))}>

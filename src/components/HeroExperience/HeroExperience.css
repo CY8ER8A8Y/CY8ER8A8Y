@@ -32,12 +32,13 @@
 
 .wordmark {
   display: inline-flex;
-  gap: 0.2em;
+  gap: 0.42em;
   font-family: var(--font-sc);
   font-weight: 400;
   font-size: 21px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.14em;
   line-height: 1;
+  white-space: nowrap;
   color: var(--delft);
 }
 

@@ -1,6 +1,6 @@
-# WEN — Interactive 3D for the web
+# Kapot mooi — Interactive 3D for the web
 
-The portfolio site of Wen, an independent creative in the Netherlands who makes the inside of things interactive.
+The portfolio site of Wen, an independent creative in the Netherlands who makes the inside of things interactive. The brand is **Kapot mooi** (kapotmooi.nl): Dutch slang for “really beautiful”, and literally “broken, and beautiful”. The wordmark is the name set in small caps, no logo; the favicon is a K. Wen stays the person in the copy (“Ik ben Wen”); the watch dial keeps Wen’s signature.
 
 One scrolling page, set up like a small exhibition: a live 3D hero, three exhibits, capabilities, philosophy, about and contact. A floating dock handles navigation.
 
@@ -229,6 +229,6 @@ The build output is a static site in `dist/`, so any static host works.
 
 Before going live:
 
-1. Set `domain`, `email` and `linkedin` in `src/data/siteConfig.ts`. Fill in `legal.kvk` (and `legal.btw`, `legal.address` if needed): the footer then shows the line “WEN is een handelsnaam van 555 Studios · KvK …” that a Dutch business site needs.
+1. Set `domain`, `email` and `linkedin` in `src/data/siteConfig.ts`. Fill in `legal.kvk` (and `legal.btw`, `legal.address` if needed): the footer then shows the line “Kapot mooi is een handelsnaam van 555 Studios · KvK …” that a Dutch business site needs.
 2. Run `npm run build && npm run preview` and click through everything.
 3. After deploying, check the social preview with a link-preview tool. It uses `public/images/og-image.jpg`.
