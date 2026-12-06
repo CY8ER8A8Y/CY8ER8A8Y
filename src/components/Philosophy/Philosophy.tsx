@@ -8,6 +8,24 @@ import './Brain.css'
 const ALTERNATIVES = ['Beschrijf het.', 'Maak er een filmpje van.', 'Teken er nog een schema bij.']
 const ANSWER = 3
 
+const STEPS = [
+  {
+    title: 'Ze snappen het.',
+    text: 'Zelf draaien en openmaken zet de gebieden voor ruimte en beweging aan het werk. Wie iets met eigen handen heeft verkend, redeneert er later beter over en herkent het sneller terug.',
+    src: 'Kontra e.a. 2015 · Harman e.a. 1999',
+  },
+  {
+    title: 'Ze onthouden het.',
+    text: 'Wie zelf bepaalt wat hij bekijkt, onthoudt meer: wat er zit én waar. Nieuwsgierigheid helpt daarbij nog een handje. Zo blijft jouw product hangen terwijl ze verder vergelijken.',
+    src: 'Voss e.a. 2011 · Gruber e.a. 2014',
+  },
+  {
+    title: 'Ze willen het hebben.',
+    text: 'Aanraken, ook met een vinger op een scherm, geeft een gevoel van eigendom. Wat al een beetje van jou voelt, waardeer je hoger. En een product waarmee je iets kunt doen, verhoogt de koopintentie.',
+    src: 'Peck & Shu 2009 · Brasel & Gips 2014 · Schlosser 2003',
+  },
+]
+
 export function Philosophy() {
   const ladder = useRef<HTMLOListElement>(null)
   const seen = useInView(ladder, { threshold: 0.6, once: true })
@@ -45,15 +63,12 @@ export function Philosophy() {
 
       <div className="philosophy__grid">
         <div className="philosophy__copy reveal">
-          <p className="philosophy__lead">Sommige dingen laten zich slecht uitleggen.</p>
+          <p className="philosophy__lead">Een klant koopt wat hij snapt, onthoudt en al een beetje voelt als zijn eigen.</p>
           <p>
-            Een ingewikkeld mechanisme. Een product met tientallen onderdelen. Een systeem dat je van buitenaf simpelweg
-            niet ziet.
+            Tekst en foto's spreken maar een paar hersengebieden aan. Een product dat je zelf kunt draaien, openen en uit
+            elkaar halen, zet er veel meer aan het werk.
           </p>
-          <p>
-            En dat is niet alleen een gevoel. Kies hiernaast een manier van uitleggen en kijk hieronder wat er in je
-            hoofd aan het werk gaat.
-          </p>
+          <p>Kies hiernaast hoe jij je product nu laat zien, en kijk wat er in het hoofd van je klant gebeurt.</p>
         </div>
 
         <ol ref={ladder} className="philosophy__ladder" aria-label="Manieren om iets uit te leggen. Kies er een om het model hieronder te veranderen.">
@@ -76,10 +91,43 @@ export function Philosophy() {
 
       <BrainLab mode={mode} />
 
-      <p className="philosophy__close reveal">
-        Ik maak interactieve 3D-ervaringen die de <em>binnenkant van dingen</em> tastbaar maken. Het oogt
-        breekbaar, maar je mag er gerust aankomen.
-      </p>
+      <div className="sales">
+        <h3 className="sales__title reveal">
+          Van brein <em>naar kassa.</em>
+        </h3>
+        <ol className="sales__steps">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="reveal" style={{ ['--reveal-delay' as string]: `${i * 120}ms` }}>
+              <span className="sales__num">{['I', 'II', 'III'][i]}</span>
+              <h4>{s.title}</h4>
+              <p>{s.text}</p>
+              <p className="sales__src label">{s.src}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="sales__note reveal">
+          Geen omzetgarantie, wel onderzoek dat steeds dezelfde kant op wijst: wat je klant zelf kan bedienen, snapt hij
+          beter, onthoudt hij langer en wil hij eerder hebben.
+        </p>
+      </div>
+
+      <div className="philosophy__close reveal">
+        <p>
+          Ik maak interactieve 3D-ervaringen die de <em>binnenkant van jouw product</em> tastbaar maken. Het oogt
+          breekbaar, maar je klant mag er gerust aankomen.
+        </p>
+        <button
+          type="button"
+          className="philosophy__cta"
+          onClick={() => {
+            const el = document.getElementById('contact')
+            el?.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+            el?.focus({ preventScroll: true })
+          }}
+        >
+          Laat je product openmaken <span aria-hidden="true">→</span>
+        </button>
+      </div>
     </section>
   )
 }

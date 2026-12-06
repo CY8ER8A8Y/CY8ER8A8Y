@@ -153,25 +153,25 @@ export const MODES: Mode[] = [
   {
     key: 'lezen',
     title: 'Lezen',
-    text: 'Je ogen en je taalgebieden doen het werk. Woorden worden betekenis, en daar blijft het grotendeels bij.',
+    text: 'Je klant leest. Ogen en taalgebieden doen het werk. Hij snapt de woorden, maar ziet je product nog niet voor zich.',
     act: { visual: 0.6, language: 1, prefrontal: 0.35, hippocampus: 0.2 },
   },
   {
     key: 'kijken',
     title: 'Kijken',
-    text: 'Ogen en oren krijgen meer te doen: beweging, geluid, gezichten. Maar je kijkt toe, en iemand anders bepaalt het tempo.',
+    text: 'Je klant kijkt. Ogen en oren krijgen meer te doen, maar hij zit achterover. Jij bepaalt het tempo, hij scrolt door.',
     act: { visual: 1, motion: 1, ventral: 0.6, auditory: 0.85, language: 0.5, hippocampus: 0.25 },
   },
   {
     key: 'schema',
     title: 'Een schema',
-    text: 'Nu puzzelt je ruimtelijk inzicht mee: wat zit waar, wat hoort bij wat. Je handen liggen nog stil.',
+    text: 'Je klant puzzelt. Zijn ruimtelijk inzicht doet mee: wat zit waar. Maar zijn handen liggen stil, en het blijft jouw product.',
     act: { visual: 0.9, ventral: 0.6, dorsal: 0.65, prefrontal: 0.55, language: 0.3, hippocampus: 0.3 },
   },
   {
     key: 'doen',
     title: 'Zelf doen',
-    text: 'Je kiest zelf wat je bekijkt, je hand stuurt en je voelt wat er gebeurt. De hippocampus knoopt het samen. Wat je zelf hebt bediend, onthoud je beter.',
+    text: 'Je klant doet het zelf. Hij kiest, grijpt, draait en kijkt erin. Een groot deel van zijn brein werkt mee, de hippocampus knoopt het samen, en je product voelt al een beetje als het zijne.',
     act: {
       visual: 1,
       motion: 0.55,
@@ -231,5 +231,20 @@ export const SOURCES = [
     cite: 'Gruber, Gelman & Ranganath (2014), Neuron',
     text: 'Nieuwsgierigheid zet het dopaminecircuit aan en helpt de hippocampus onthouden.',
     href: 'https://doi.org/10.1016/j.neuron.2014.08.060',
+  },
+  {
+    cite: 'Peck & Shu (2009), Journal of Consumer Research',
+    text: 'Alleen al iets aanraken, of je voorstellen dat je het aanraakt, geeft mensen het gevoel dat het van hen is.',
+    href: 'https://doi.org/10.1086/598614',
+  },
+  {
+    cite: 'Brasel & Gips (2014), Journal of Consumer Psychology',
+    text: 'Wie een product koos op een touchscreen, voelde zich er meer eigenaar van en vroeg bijna de helft meer om het weer af te staan dan wie met een muis koos.',
+    href: 'https://doi.org/10.1016/j.jcps.2013.10.003',
+  },
+  {
+    cite: 'Schlosser (2003), Journal of Consumer Research',
+    text: 'Een product waarmee je online iets kunt doen, roept levendigere beelden op van jezelf ermee. Dat verhoogt de koopintentie, vergeleken met dezelfde informatie zonder interactie.',
+    href: 'https://doi.org/10.1086/376807',
   },
 ]

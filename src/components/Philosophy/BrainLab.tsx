@@ -124,8 +124,8 @@ export function BrainLab({ mode }: Props) {
           <span className="label">Vereenvoudigde illustratie, geen hersenscan.</span> Waar dit op gebaseerd is
         </summary>
         <p>
-          Ik ben geen neurowetenschapper. De plekken kloppen bij benadering en de sterktes zijn schematisch. Het punt
-          komt uit deze onderzoeken:
+          Ik ben geen neurowetenschapper. De plekken kloppen bij benadering en de sterktes zijn schematisch. Het
+          verhaal komt uit deze onderzoeken, de eerste vier over leren en onthouden, de laatste drie over kopen:
         </p>
         <ul>
           {SOURCES.map((s) => (
