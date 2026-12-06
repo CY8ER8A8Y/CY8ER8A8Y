@@ -116,3 +116,10 @@
     margin-left: 0;
   }
 }
+
+/* --delft is white in here, so the site-wide selection (delft on paper)
+   would turn white on white. Invert it: paper highlight, cobalt text. */
+.philosophy ::selection {
+  background: #f6f6f1;
+  color: #1d3587;
+}
