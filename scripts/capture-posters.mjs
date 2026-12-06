@@ -13,6 +13,7 @@ const BASE = process.env.BASE_URL ?? 'http://localhost:5173/'
 const SHOTS = [
   // SVG experience: no WebGL, jumps to the finished state with &finished
   { out: 'public/images/projects/schuifpui.jpg', view: 'schuifpui', size: [2100, 900], ready: '.sp', finished: true, bg: 'edeee9' },
+  { out: 'public/images/projects/energy-map.jpg', view: 'energy-map', size: [1600, 1200], ready: '.em-scene g', bg: 'edeee9' },
   { out: 'public/images/projects/watch.jpg', view: 'anatomy-of-a-watch', size: [1600, 1200], explode: true },
   { out: 'public/images/projects/headphones.jpg', view: 'inside-the-product', size: [1500, 1200], explode: true },
   { out: 'public/images/projects/gearbox.jpg', view: 'in-motion', size: [2100, 900], explode: true, zoom: 0.8 },

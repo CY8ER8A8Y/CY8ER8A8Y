@@ -214,6 +214,26 @@ export const projects: Project[] = [
       fallback: { text: 'This experience needs WebGL, which is unavailable in this browser.' },
     },
   },
+  {
+    id: 'energy-map',
+    title: 'The Neighbourhood, Wired',
+    subtitle: 'A small neighbourhood and its energy system, taken apart in layers.',
+    description:
+      'Solar roofs, heat pumps, batteries, a charging hub and the cables in between, drawn as one isometric model. Pick a component to see what it does and how it is connected, lift the neighbourhood apart layer by layer, or run the controller and watch the energy flows rebalance.',
+    status: 'Concept · Self-initiated',
+    year: '2026',
+    interactions: ['Turn and zoom', 'Select components', 'Lift layers', 'Run the controller'],
+    layout: 'wide',
+    preview: '/images/projects/energy-map.jpg',
+    previewAlt: 'Isometric drawing of a small neighbourhood with solar roofs, a battery and blue energy flows between the buildings.',
+    experience: {
+      source: { kind: 'component', load: () => import('../experiences/energy-map/EnergyMapExperience') },
+      poster: '/images/projects/energy-map.jpg',
+      webgl: false,
+      layout: 'app',
+      instructions: ['Drag to move, shift-drag to turn', 'Click a component', 'Try the Layers and Controller tabs'],
+    },
+  },
 ]
 
 export const getProject = (id: string) => projects.find((p) => p.id === id)
