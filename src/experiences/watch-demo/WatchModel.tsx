@@ -7,14 +7,16 @@ import {
   capsuleShape,
   discShape,
   extrude,
+  facetedHand,
   fitPlanarUVs,
   gearShape,
+  knurledCylinder,
   latheZ,
   ringShape,
   spiralTube,
   type GearOptions,
 } from '../engine/geometry'
-import { dialTexture, perlageTexture, ringTextTexture, stripesTexture } from '../engine/textures'
+import { brushedTexture, dialTexture, perlageTexture, ringTextTexture, stripesTexture } from '../engine/textures'
 import { useDisposable } from '../engine/useDisposable'
 
 /*
@@ -50,11 +52,29 @@ function useMaterials() {
       radius: 0.885,
       size: 26,
     })
-    const dial = dialTexture()
+    const dial = dialTexture({ numerals: false })
+    // Circumferential brushing for the case flank; lathe UVs run around it.
+    const brushed = brushedTexture({ base: 0.36, spread: 0.14 })
+    brushed.repeat.set(6, 1)
+    const brushedFine = brushedTexture({ base: 0.3, spread: 0.1 })
+    brushedFine.repeat.set(10, 1)
 
-    const steel = new THREE.MeshStandardMaterial({ color: '#d8d5cf', metalness: 1, roughness: 0.2 })
-    const steelBrushed = new THREE.MeshStandardMaterial({ color: '#cfccc6', metalness: 1, roughness: 0.34 })
-    const caseMat = new THREE.MeshStandardMaterial({ color: '#d6d3cd', metalness: 1, roughness: 0.24, side: THREE.DoubleSide })
+    // Steel: polished parts are near-mirror, brushed parts carry a
+    // roughness map so highlights stretch into soft bands.
+    const steel = new THREE.MeshStandardMaterial({ color: '#dedbd5', metalness: 1, roughness: 0.14, envMapIntensity: 1.15 })
+    const polished = new THREE.MeshStandardMaterial({ color: '#e6e3de', metalness: 1, roughness: 0.09, envMapIntensity: 1.25 })
+    const steelBrushed = new THREE.MeshStandardMaterial({ color: '#d2cfc9', metalness: 1, roughness: 0.32, envMapIntensity: 1.1 })
+    const caseMat = new THREE.MeshStandardMaterial({
+      color: '#d9d6d0',
+      metalness: 1,
+      roughness: 1,
+      roughnessMap: brushed,
+      envMapIntensity: 1.15,
+      side: THREE.DoubleSide,
+    })
+    const backMat = new THREE.MeshStandardMaterial({ color: '#d4d1cb', metalness: 1, roughness: 1, roughnessMap: brushedFine, envMapIntensity: 1.1 })
+    const rehaut = new THREE.MeshStandardMaterial({ color: '#2a2927', metalness: 0.55, roughness: 0.42 })
+    const lume = new THREE.MeshStandardMaterial({ color: '#eef0e2', metalness: 0, roughness: 0.62, emissive: '#26301c', emissiveIntensity: 0.35 })
     const darkSteel = new THREE.MeshStandardMaterial({ color: '#4d5560', metalness: 1, roughness: 0.32 })
     const gold = new THREE.MeshStandardMaterial({ color: '#d6a75c', metalness: 1, roughness: 0.27 })
     const goldDeep = new THREE.MeshStandardMaterial({ color: '#b98a45', metalness: 1, roughness: 0.32 })
@@ -74,22 +94,28 @@ function useMaterials() {
     const signal = new THREE.MeshStandardMaterial({ color: '#e0451f', metalness: 0.25, roughness: 0.38 })
     const dialMat = new THREE.MeshStandardMaterial({ map: dial, metalness: 0.35, roughness: 0.5 })
     const dialEdge = new THREE.MeshStandardMaterial({ color: '#1e1d1c', metalness: 0.4, roughness: 0.5 })
+    // Sapphire with a faint blue anti-reflective cast.
     const glass = new THREE.MeshPhysicalMaterial({
-      color: '#ffffff',
+      color: '#e9f0ff',
       metalness: 0,
       roughness: 0,
       transparent: true,
-      opacity: 0.16,
-      envMapIntensity: 2.2,
+      opacity: 0.13,
+      envMapIntensity: 2.4,
       clearcoat: 1,
+      clearcoatRoughness: 0,
       depthWrite: false,
     })
     const engraved = new THREE.MeshStandardMaterial({ color: '#ffffff', map: caseback, metalness: 1, roughness: 0.38 })
 
     return {
       steel,
+      polished,
       steelBrushed,
       caseMat,
+      backMat,
+      rehaut,
+      lume,
       darkSteel,
       gold,
       goldDeep,
@@ -104,7 +130,7 @@ function useMaterials() {
       dialEdge,
       glass,
       engraved,
-      textures: [perlage, stripes, rotorStripes, caseback, dial],
+      textures: [perlage, stripes, rotorStripes, caseback, dial, brushed, brushedFine],
     }
   })
 }
@@ -155,6 +181,7 @@ function Arbor({ length = 0.28, r = 0.022, m }: { length?: number; r?: number; m
 /* ── Exterior ───────────────────────────────────────────── */
 
 function CaseMiddle({ m }: { m: Mats }) {
+  const dial = useDialGeometries()
   const geo = useDisposable(() => ({
     band: latheZ(
       [
@@ -168,7 +195,25 @@ function CaseMiddle({ m }: { m: Mats }) {
         [1.7, 0.3],
         [1.7, -0.3],
       ],
-      160,
+      192,
+    ),
+    chamferTop: latheZ(
+      [
+        [1.955, 0.284],
+        [2.022, 0.198],
+        [2.03, 0.2],
+        [1.965, 0.292],
+      ],
+      192,
+    ),
+    chamferBottom: latheZ(
+      [
+        [1.975, -0.272],
+        [2.03, -0.152],
+        [2.038, -0.156],
+        [1.982, -0.28],
+      ],
+      192,
     ),
     lug: (() => {
       // Side profile of a lug (in YZ), extruded across X.
@@ -199,6 +244,12 @@ function CaseMiddle({ m }: { m: Mats }) {
   return (
     <group>
       <mesh geometry={geo.band} material={m.caseMat} />
+      {/* rehaut: the sloped inner ring above the dial, part of the case */}
+      <mesh geometry={dial.rehaut} material={m.rehaut} />
+      <RehautTicks geo={dial.tick} m={m} />
+      {/* polished chamfers where the brushed flank meets bezel and back */}
+      <mesh geometry={geo.chamferTop} material={m.polished} />
+      <mesh geometry={geo.chamferBottom} material={m.polished} />
       {lugs.map(([sx, sy]) => (
         <mesh
           key={`${sx}${sy}`}
@@ -207,6 +258,12 @@ function CaseMiddle({ m }: { m: Mats }) {
           position={[sx * 1.02, 0, 0]}
           scale={[1, sy, 1]}
         />
+      ))}
+      {/* Drilled spring-bar holes on the outside of each lug */}
+      {lugs.map(([sx, sy]) => (
+        <mesh key={`h${sx}${sy}`} position={[sx * 1.182, sy * 2.32, -0.06]} rotation-z={Math.PI / 2} material={m.darkSteel}>
+          <cylinderGeometry args={[0.032, 0.032, 0.02, 16]} />
+        </mesh>
       ))}
       {/* Spring bars between lugs */}
       {[1, -1].map((sy) => (
@@ -219,51 +276,84 @@ function CaseMiddle({ m }: { m: Mats }) {
 }
 
 function Crown({ m }: { m: Mats }) {
-  const ridges = Array.from({ length: 28 }, (_, i) => (i / 28) * TAU)
+  const geo = useDisposable(() => ({
+    knurl: knurledCylinder(0.205, 0.022, 30, 0.17),
+    // Polished end cap with a soft dome, and a chamfer towards the case.
+    cap: latheZ(
+      [
+        [0, 0.125],
+        [0.12, 0.122],
+        [0.175, 0.112],
+        [0.2, 0.09],
+        [0.203, 0.085],
+        [0.203, 0.08],
+        [0, 0.08],
+      ],
+      96,
+    ),
+    base: latheZ(
+      [
+        [0.203, -0.085],
+        [0.185, -0.11],
+        [0.12, -0.115],
+        [0.12, -0.085],
+      ],
+      96,
+    ),
+  }))
   return (
-    <group position={[0, 0, 0]}>
+    <group>
       {/* stem */}
       <mesh position={[1.62, 0, 0]} rotation-z={Math.PI / 2} material={m.steel}>
         <cylinderGeometry args={[0.032, 0.032, 0.9, 12]} />
       </mesh>
       {/* tube */}
-      <mesh position={[2.1, 0, 0]} rotation-z={Math.PI / 2} material={m.steel}>
-        <cylinderGeometry args={[0.1, 0.11, 0.14, 24]} />
+      <mesh position={[2.1, 0, 0]} rotation-z={Math.PI / 2} material={m.polished}>
+        <cylinderGeometry args={[0.1, 0.11, 0.14, 32]} />
       </mesh>
-      {/* crown */}
-      <group position={[2.27, 0, 0]}>
-        <mesh rotation-z={Math.PI / 2} material={m.steel}>
-          <cylinderGeometry args={[0.205, 0.205, 0.22, 48]} />
-        </mesh>
-        <mesh position={[0.112, 0, 0]} rotation-z={Math.PI / 2} material={m.steelBrushed}>
-          <cylinderGeometry args={[0.15, 0.19, 0.012, 48]} />
-        </mesh>
-        {ridges.map((a) => (
-          <mesh key={a} position={[0, Math.cos(a) * 0.205, Math.sin(a) * 0.205]} rotation-x={a} material={m.steelBrushed}>
-            <boxGeometry args={[0.2, 0.026, 0.026]} />
-          </mesh>
-        ))}
+      {/* crown, built along Z and turned to point along +X */}
+      <group position={[2.27, 0, 0]} rotation-y={Math.PI / 2}>
+        <mesh geometry={geo.knurl} material={m.steelBrushed} />
+        <mesh geometry={geo.cap} material={m.polished} />
+        <mesh geometry={geo.base} material={m.polished} />
       </group>
     </group>
   )
 }
 
 function Bezel({ m }: { m: Mats }) {
-  const geo = useDisposable(() =>
-    latheZ(
+  const geo = useDisposable(() => ({
+    body: latheZ(
       [
         [1.7, 0.29],
         [1.99, 0.29],
-        [2.01, 0.33],
+        [2.012, 0.318],
+        [2.0, 0.352],
         [1.95, 0.41],
         [1.78, 0.445],
         [1.71, 0.44],
         [1.7, 0.29],
       ],
-      160,
+      192,
+      24,
     ),
+    // A thin raised polished lip on the inside edge.
+    lip: latheZ(
+      [
+        [1.71, 0.44],
+        [1.78, 0.445],
+        [1.775, 0.452],
+        [1.715, 0.448],
+      ],
+      192,
+    ),
+  }))
+  return (
+    <group>
+      <mesh geometry={geo.body} material={m.polished} />
+      <mesh geometry={geo.lip} material={m.steel} />
+    </group>
   )
-  return <mesh geometry={geo} material={m.steel} />
 }
 
 function Crystal({ m }: { m: Mats }) {
@@ -284,7 +374,72 @@ function Crystal({ m }: { m: Mats }) {
   return <mesh geometry={geo} material={m.glass} renderOrder={2} />
 }
 
+function useDialGeometries() {
+  return useDisposable(() => {
+    const index = (w: number, h: number) => {
+      const s = new THREE.Shape()
+      const r = w * 0.18
+      s.moveTo(-w / 2 + r, -h / 2)
+      s.lineTo(w / 2 - r, -h / 2)
+      s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r)
+      s.lineTo(w / 2, h / 2 - r)
+      s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2)
+      s.lineTo(-w / 2 + r, h / 2)
+      s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r)
+      s.lineTo(-w / 2, -h / 2 + r)
+      s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2)
+      return extrude(s, 0.028, 0.008, 6)
+    }
+    return {
+      major: index(0.075, 0.3),
+      minor: index(0.058, 0.22),
+      // Rehaut: the sloped ring between dial and crystal, with its own scale.
+      rehaut: latheZ(
+        [
+          [1.635, 0.118],
+          [1.735, 0.118],
+          [1.735, 0.335],
+          [1.715, 0.335],
+          [1.635, 0.118],
+        ],
+        192,
+        20,
+      ),
+      tick: new THREE.BoxGeometry(0.009, 0.06, 0.004),
+    }
+  })
+}
+
+function RehautTicks({ geo, m }: { geo: THREE.BufferGeometry; m: Mats }) {
+  const ref = useRef<THREE.InstancedMesh>(null)
+  const set = (mesh: THREE.InstancedMesh | null) => {
+    ref.current = mesh
+    if (!mesh) return
+    const o = new THREE.Object3D()
+    // Slope of the rehaut: from (1.635, 0.118) to (1.715, 0.335).
+    const slope = Math.atan2(0.335 - 0.118, 1.715 - 1.635)
+    for (let i = 0; i < 60; i++) {
+      const a = Math.PI / 2 - (i / 60) * TAU
+      const major = i % 5 === 0
+      const t = major ? 0.5 : 0.62
+      // On the surface: nudge along its normal, which faces inward and up.
+      const r = 1.635 + (1.715 - 1.635) * t - 0.004 * Math.sin(slope)
+      const z = 0.118 + (0.335 - 0.118) * t + 0.004 * Math.cos(slope)
+      o.position.set(Math.cos(a) * r, Math.sin(a) * r, z)
+      o.rotation.set(0, 0, 0)
+      o.rotateZ(a - Math.PI / 2)
+      o.rotateX(slope)
+      o.scale.set(major ? 2.2 : 1, major ? 1.6 : 1, 1)
+      o.updateMatrix()
+      mesh.setMatrixAt(i, o.matrix)
+    }
+    mesh.instanceMatrix.needsUpdate = true
+  }
+  return <instancedMesh ref={set} args={[geo, m.hands, 60]} />
+}
+
 function Dial({ m }: { m: Mats }) {
+  const geo = useDialGeometries()
   const markers = Array.from({ length: 12 }, (_, i) => i)
   return (
     <group position-z={0.1}>
@@ -306,9 +461,13 @@ function Dial({ m }: { m: Mats }) {
         return (
           <group key={i} position={[Math.cos(a) * r, Math.sin(a) * r, 0.04]} rotation-z={a - Math.PI / 2}>
             {pair.map((dx) => (
-              <mesh key={dx} position-x={dx} material={m.hands}>
-                <boxGeometry args={[major ? 0.07 : 0.055, len, 0.04]} />
-              </mesh>
+              <group key={dx} position-x={dx}>
+                <mesh geometry={major ? geo.major : geo.minor} material={m.polished} />
+                {/* lume inlay */}
+                <mesh position-z={0.019} material={m.lume}>
+                  <boxGeometry args={[major ? 0.03 : 0.022, len * 0.7, 0.006]} />
+                </mesh>
+              </group>
             ))}
           </group>
         )
@@ -319,17 +478,6 @@ function Dial({ m }: { m: Mats }) {
 
 function useHandGeometries() {
   return useDisposable(() => {
-    const dauphine = (len: number, w: number) => {
-      const s = new THREE.Shape()
-      s.moveTo(-w * 0.55, -0.16)
-      s.lineTo(w * 0.55, -0.16)
-      s.lineTo(w, len * 0.62)
-      s.lineTo(0, len)
-      s.lineTo(-w, len * 0.62)
-      s.closePath()
-      s.holes.push(new THREE.Path().absarc(0, 0, 0.035, 0, TAU, true))
-      return extrude(s, 0.016, 0.003)
-    }
     const seconds = (() => {
       const s = new THREE.Shape()
       s.moveTo(-0.012, -0.42)
@@ -343,7 +491,12 @@ function useHandGeometries() {
       const g2 = extrude(c, 0.012, 0.002)
       return [g1, g2]
     })()
-    return { hour: dauphine(0.98, 0.075), minute: dauphine(1.46, 0.058), seconds }
+    return {
+      hour: facetedHand(0.98, 0.075),
+      minute: facetedHand(1.46, 0.058),
+      collar: new THREE.CylinderGeometry(0.05, 0.05, 0.03, 32),
+      seconds,
+    }
   })
 }
 
@@ -504,6 +657,10 @@ function Bridges({ m, ratchet }: { m: Mats; ratchet: RefObject<THREE.Group | nul
       pallet: B(capsuleShape(P.pallet, 0.12, P.escape, 0.13), 0.045),
       ratchet: extrude(gearShape({ teeth: 42, radius: 0.36, toothDepth: 0.035, bore: 0.03, spokes: 0 }), 0.03, 0.003, 6),
       crownWheel: extrude(gearShape({ teeth: 30, radius: 0.18, toothDepth: 0.03, bore: 0.02, spokes: 0 }), 0.03, 0.003, 6),
+      // Regulator index on the balance cock, and the click on the ratchet.
+      regulator: extrude(capsuleShape(P.balance, 0.07, [-0.2, -0.56], 0.018), 0.012, 0.003, 24),
+      click: extrude(capsuleShape([-0.2, 0.66], 0.045, [-0.3, 0.86], 0.02), 0.02, 0.003, 24),
+      chaton: extrude(ringShape(0.085, 0.05), 0.012, 0.002, 32),
     }
   })
   const z = -0.22
@@ -523,6 +680,13 @@ function Bridges({ m, ratchet }: { m: Mats; ratchet: RefObject<THREE.Group | nul
       <group position={[0.02, 1.0, z - 0.045]}>
         <mesh geometry={geo.crownWheel} material={m.steel} />
       </group>
+      <mesh geometry={geo.regulator} position-z={z - 0.072} material={m.polished} />
+      <mesh geometry={geo.click} position-z={z - 0.05} material={m.polished} />
+      <Screw x={-0.3} y={0.86} z={z - 0.07} m={m} angle={0.9} />
+      {/* gold chatons around the bridge jewels */}
+      {[P.third, P.fourth, P.escape].map(([x, y]) => (
+        <mesh key={`${x}${y}`} geometry={geo.chaton} position={[x, y, z - 0.03]} material={m.gold} />
+      ))}
       {/* jewels */}
       <Jewel x={P.third[0]} y={P.third[1]} z={z - 0.02} m={m} />
       <Jewel x={P.fourth[0]} y={P.fourth[1]} z={z - 0.02} m={m} />
@@ -591,7 +755,16 @@ function Caseback({ m }: { m: Mats }) {
   }))
   return (
     <group>
-      <mesh geometry={geo.ring} material={m.steelBrushed} />
+      <mesh geometry={geo.ring} material={m.backMat} />
+      {/* notches for the caseback wrench */}
+      {Array.from({ length: 6 }, (_, i) => {
+        const a = (i / 6) * TAU + Math.PI / 6
+        return (
+          <mesh key={i} position={[Math.cos(a) * 1.9, Math.sin(a) * 1.9, -0.39]} rotation-z={a} material={m.darkSteel}>
+            <boxGeometry args={[0.07, 0.12, 0.05]} />
+          </mesh>
+        )
+      })}
       <mesh position-z={-0.4205} rotation-y={Math.PI} material={m.engraved}>
         <ringGeometry args={[1.4, 1.86, 160, 1]} />
       </mesh>
@@ -708,6 +881,7 @@ export function WatchModel({ motion, pose }: { motion: boolean; pose: WatchPose 
           <group position-z={handZ + 0.03}>
             <group ref={minuteRef}>
               <mesh geometry={hands.minute} material={m.hands} />
+              <mesh geometry={hands.collar} rotation-x={Math.PI / 2} position-z={0.012} material={m.polished} />
             </group>
           </group>
         </Part>
@@ -715,6 +889,7 @@ export function WatchModel({ motion, pose }: { motion: boolean; pose: WatchPose 
           <group position-z={handZ}>
             <group ref={hourRef}>
               <mesh geometry={hands.hour} material={m.hands} />
+              <mesh geometry={hands.collar} rotation-x={Math.PI / 2} position-z={0.012} scale={[1.25, 1, 1.25]} material={m.polished} />
             </group>
           </group>
         </Part>

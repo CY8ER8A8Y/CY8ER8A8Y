@@ -7,21 +7,38 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 /**
  * Studio lighting: a procedural environment made of soft light panels
  * (no HDR download) plus a key light. Metals need something to reflect.
+ *
+ * Laid out like a product photo set: a big warm softbox overhead, two tall
+ * strip lights left and right that draw long clean highlights along
+ * polished edges, a cool rim from behind, and a dark floor and backdrop
+ * so metal keeps its contrast. Rendered once, so it costs nothing per frame.
  */
 export function StudioLights({ intensity = 1 }: { intensity?: number }) {
   return (
     <>
-      <ambientLight intensity={0.35 * intensity} />
-      <directionalLight position={[4, 6, 6]} intensity={1.6 * intensity} color="#fff6ea" />
-      <directionalLight position={[-6, -2, -4]} intensity={0.5 * intensity} color="#dfe6ff" />
-      <Environment resolution={256} frames={1}>
-        <color attach="background" args={['#24211e']} />
-        <Lightformer form="rect" intensity={4} color="#fff3e2" position={[0, 6, 4]} rotation-x={Math.PI / 2.6} scale={[12, 3, 1]} />
-        <Lightformer form="rect" intensity={2.4} color="#ffffff" position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[10, 2.2, 1]} />
-        <Lightformer form="rect" intensity={1.6} color="#ffe9d6" position={[6, -1, 2]} rotation-y={-Math.PI / 2} scale={[10, 1.4, 1]} />
-        <Lightformer form="rect" intensity={1.2} color="#f2efe9" position={[0, -5, 3]} rotation-x={-Math.PI / 2.4} scale={[12, 4, 1]} />
-        <Lightformer form="ring" intensity={3} color="#ffffff" position={[3, 3, 6]} scale={1.6} />
-        <Lightformer form="rect" intensity={0.8} color="#ffffff" position={[0, 0, -8]} scale={[16, 6, 1]} />
+      <ambientLight intensity={0.22 * intensity} />
+      <hemisphereLight args={['#fff8ef', '#2a2622', 0.35 * intensity]} />
+      <directionalLight position={[4, 6, 6]} intensity={1.7 * intensity} color="#fff4e6" />
+      <directionalLight position={[-5, 2, -6]} intensity={0.9 * intensity} color="#dbe4ff" />
+      <Environment resolution={512} frames={1}>
+        <color attach="background" args={['#2e2b27']} />
+        {/* overhead softbox */}
+        <Lightformer form="rect" intensity={3.6} color="#fff2e0" position={[0, 6.5, 3.5]} rotation-x={Math.PI / 2.5} scale={[12, 3.5, 1]} />
+        {/* broad side panels, so surfaces turned away from the camera still read */}
+        <Lightformer form="rect" intensity={2} color="#ffffff" position={[-7, 1, 1]} rotation-y={Math.PI / 2} scale={[10, 2.4, 1]} />
+        <Lightformer form="rect" intensity={1.5} color="#ffe9d6" position={[7, -1, 1]} rotation-y={-Math.PI / 2} scale={[10, 2, 1]} />
+        {/* tall strips, left and right: long highlights on bevels */}
+        <Lightformer form="rect" intensity={5} color="#ffffff" position={[-5.5, 0.5, 3]} rotation-y={Math.PI / 2.6} scale={[0.9, 12, 1]} />
+        <Lightformer form="rect" intensity={3.4} color="#fff0de" position={[5.5, 0.5, 3]} rotation-y={-Math.PI / 2.6} scale={[0.7, 12, 1]} />
+        {/* soft fill from the front */}
+        <Lightformer form="rect" intensity={1.8} color="#f4f1ec" position={[0, -1, 8]} scale={[12, 4, 1]} />
+        {/* cool rim from behind */}
+        <Lightformer form="rect" intensity={2.2} color="#d6e1ff" position={[0, 2, -7]} scale={[14, 2.5, 1]} />
+        <Lightformer form="rect" intensity={1} color="#ffffff" position={[0, -1, -8]} scale={[16, 6, 1]} />
+        {/* a small round kicker for a sparkle on curved metal */}
+        <Lightformer form="ring" intensity={4} color="#ffffff" position={[3, 3.5, 6]} scale={1.2} />
+        {/* faint floor bounce */}
+        <Lightformer form="rect" intensity={1.3} color="#ece6dc" position={[0, -5, 3]} rotation-x={-Math.PI / 2.4} scale={[12, 4, 1]} />
       </Environment>
     </>
   )

@@ -30,6 +30,7 @@ export function dialTexture({
   accent = '#e0451f',
   wordmark = 'WEN',
   sub = 'AUTOMATIC',
+  numerals = true,
 } = {}) {
   const S = 1024
   const { c, ctx } = canvas(S)
@@ -88,7 +89,7 @@ export function dialTexture({
   ctx.font = `500 20px ${MONO}`
   ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  for (let i = 5; i <= 60; i += 5) {
+  for (let i = 5; numerals && i <= 60; i += 5) {
     const a = (i / 60) * Math.PI * 2 - Math.PI / 2
     const r = cx * 0.985
     ctx.save()
@@ -272,5 +273,53 @@ export function meshTexture() {
   }
   const t = toTexture(c, false)
   t.wrapS = t.wrapT = THREE.RepeatWrapping
+  return t
+}
+
+/**
+ * Brushed metal as a roughness map (linear data, not colour). Fine streaks
+ * along U; on a lathe that is around the circumference, like a case flank.
+ * `polishedEdges` keeps the first and last part of V mirror-smooth, the way
+ * a brushed flank meets a polished chamfer.
+ */
+export function brushedTexture({ base = 0.34, spread = 0.12, polishedEdges = 0, polish = 0.1 } = {}) {
+  const W = 512, H = 512
+  const c = document.createElement('canvas')
+  c.width = W
+  c.height = H
+  const ctx = c.getContext('2d')!
+  const v = (x: number) => Math.round(Math.max(0, Math.min(1, x)) * 255)
+  ctx.fillStyle = `rgb(0,${v(base)},0)`
+  ctx.fillRect(0, 0, W, H)
+  let seed = 11
+  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+  for (let i = 0; i < 2600; i++) {
+    const y = rand() * H
+    const x = rand() * W
+    const len = 60 + rand() * 420
+    ctx.strokeStyle = `rgba(0,${v(base + (rand() - 0.5) * 2 * spread)},0,${0.25 + rand() * 0.5})`
+    ctx.lineWidth = 0.6 + rand() * 1.1
+    ctx.beginPath()
+    ctx.moveTo(x, y)
+    ctx.lineTo(x + len, y + (rand() - 0.5) * 0.6)
+    ctx.stroke()
+    if (x + len > W) {
+      ctx.beginPath()
+      ctx.moveTo(x - W, y)
+      ctx.lineTo(x - W + len, y)
+      ctx.stroke()
+    }
+  }
+  if (polishedEdges > 0) {
+    const e = polishedEdges * H
+    ctx.fillStyle = `rgb(0,${v(polish)},0)`
+    ctx.fillRect(0, 0, W, e)
+    ctx.fillRect(0, H - e, W, e)
+  }
+  const t = new THREE.CanvasTexture(c)
+  t.wrapS = THREE.RepeatWrapping
+  t.wrapT = THREE.ClampToEdgeWrapping
+  t.anisotropy = 8
+  t.needsUpdate = true
   return t
 }
