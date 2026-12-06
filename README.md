@@ -83,6 +83,8 @@ src/
 
 **Design tokens** (colours, fonts, spacing) are CSS variables at the top of `src/styles/global.css`.
 
+**The look is Delft blue, for the interface only.** Tin-glaze white and cobalt, headings in IM Fell English (digitised from type cut in Holland in the 1600s), tile corners, double painted rules, the sprig and the three dots. The ornaments and the dock icons (windmill, tile, tulip, gable, letter) are in `src/components/Delft/`; wrap any figure in `className="tile-frame"` with `<TileCorners />` inside to frame it like a tile. The 3D models are never dressed up as earthenware: the joke is a fragile-looking frame around things that come apart.
+
 ---
 
 ## How experiences plug in
@@ -184,10 +186,6 @@ Everything on the page comes from the `caseStudy` field in `src/data/projects.ts
 **Adding the real-life screenshots.** Each shot starts as a placeholder frame (`src: null`). In development each placeholder shows a suggested file path. Save the screenshot there, for example `public/images/cases/schuifpui/01-desktop.jpg`, and set `src: '/images/cases/schuifpui/01-desktop.jpg'`. `frame` decides the frame: `'desktop'` (a browser window, 16:10), `'mobile'` (a phone, 9:19.5) or `'photo'` (no frame, 16:9). Add or remove shots freely.
 
 **Hosting.** `/work/...` addresses need the host to serve `index.html` for them. `vercel.json` (Vercel) and `public/_redirects` (Netlify, Cloudflare Pages) already do that. For a host without that option, build with `VITE_HASH_ROUTES=1 npm run build`; case pages then live at `/#work-<project-id>`.
-
-### Brand test: the Delft plate hero
-
-`/?hero=delft` swaps the homepage hero for the Delft-blue test: a hand-painted plate (drawn in code) that breaks when you drag it, with a clockwork behind it. The rest of the site stays the same. The code is in `src/experiences/delft-plate/`. Experiments like this live in `src/data/lab.ts`. To make it the default hero for a build, use `VITE_HERO=delft npm run build`.
 
 ### Checking an experience on its own
 

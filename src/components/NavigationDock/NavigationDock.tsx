@@ -1,62 +1,15 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
+import { IconGable, IconLetter, IconTile, IconTulip, IconWindmill } from '../Delft/Delft'
 import './NavigationDock.css'
 
-const ICON = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
-
 export const NAV_ITEMS = [
-  {
-    id: 'home',
-    label: 'Home',
-    icon: (
-      <svg {...ICON}>
-        <circle cx="12" cy="12" r="7.5" />
-        <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-  },
-  {
-    id: 'projects',
-    label: 'Projects',
-    icon: (
-      <svg {...ICON}>
-        <path d="M4 7.2 12 3.8l8 3.4-8 3.4z" />
-        <path d="M4 12 12 15.4 20 12" />
-        <path d="M4 16.8 12 20.2l8-3.4" />
-      </svg>
-    ),
-  },
-  {
-    id: 'capabilities',
-    label: 'Capabilities',
-    icon: (
-      <svg {...ICON}>
-        <path d="M12 3.5 19.5 7.7v8.6L12 20.5l-7.5-4.2V7.7z" />
-        <path d="M4.5 7.7 12 12l7.5-4.3M12 12v8.5" />
-      </svg>
-    ),
-  },
-  {
-    id: 'about',
-    label: 'About',
-    icon: (
-      <svg {...ICON}>
-        <circle cx="12" cy="8.5" r="3.5" />
-        <path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6" />
-      </svg>
-    ),
-  },
-  {
-    id: 'contact',
-    label: 'Contact',
-    icon: (
-      <svg {...ICON}>
-        <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />
-        <path d="m4.5 7 7.5 5.5L19.5 7" />
-      </svg>
-    ),
-  },
+  { id: 'home', label: 'Home', icon: <IconWindmill /> },
+  { id: 'projects', label: 'Projects', icon: <IconTile /> },
+  { id: 'capabilities', label: 'Capabilities', icon: <IconTulip /> },
+  { id: 'about', label: 'About', icon: <IconGable /> },
+  { id: 'contact', label: 'Contact', icon: <IconLetter /> },
 ] as const
 
 const IDS = NAV_ITEMS.map((i) => i.id)

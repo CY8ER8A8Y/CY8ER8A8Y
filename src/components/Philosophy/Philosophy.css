@@ -1,9 +1,16 @@
+/* Inverted: glaze-white on cobalt, over a faint wall of tiles. */
 .philosophy {
-  background: var(--ink);
+  --tile: clamp(96px, 11vw, 150px);
+  background:
+    repeating-linear-gradient(90deg, rgba(246, 246, 241, 0.055) 0 1px, transparent 1px var(--tile)),
+    repeating-linear-gradient(0deg, rgba(246, 246, 241, 0.055) 0 1px, transparent 1px var(--tile)),
+    radial-gradient(ellipse 80% 60% at 30% 20%, #2343a0, transparent 70%),
+    #1d3587;
   color: var(--paper);
-  --line: rgba(243, 240, 234, 0.16);
-  --ink-2: rgba(243, 240, 234, 0.7);
-  --ink-3: rgba(243, 240, 234, 0.45);
+  --delft: #f6f6f1;
+  --line: rgba(246, 246, 241, 0.16);
+  --ink-2: rgba(246, 246, 241, 0.7);
+  --ink-3: rgba(246, 246, 241, 0.45);
 }
 
 .philosophy .label--ink {
@@ -15,11 +22,12 @@
   font-weight: 400;
   font-size: clamp(48px, 8.4vw, 136px);
   line-height: 0.94;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.012em;
+  color: var(--delft);
 }
 
 .philosophy__title em {
-  color: var(--signal);
+  color: #b9c9f4;
 }
 
 .philosophy__grid {
@@ -64,7 +72,7 @@
 
 .philosophy__ladder s {
   text-decoration-thickness: 1px;
-  text-decoration-color: rgba(243, 240, 234, 0.5);
+  text-decoration-color: rgba(246, 246, 241, 0.5);
 }
 
 .philosophy__ladder .is-answer {
@@ -73,7 +81,7 @@
 }
 
 .philosophy__ladder .is-answer .label {
-  color: var(--signal);
+  color: #b9c9f4;
 }
 
 .philosophy__close {

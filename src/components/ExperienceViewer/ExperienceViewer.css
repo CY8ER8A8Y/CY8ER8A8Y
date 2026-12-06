@@ -17,7 +17,7 @@
 }
 
 .viewer::backdrop {
-  background: rgba(23, 22, 20, 0.2);
+  background: rgba(var(--shadow), 0.2);
 }
 
 @keyframes viewer-in {
@@ -59,6 +59,7 @@
   font-size: clamp(26px, 2.6vw, 38px);
   line-height: 1;
   letter-spacing: -0.015em;
+  color: var(--delft);
 }
 
 .viewer__instructions {

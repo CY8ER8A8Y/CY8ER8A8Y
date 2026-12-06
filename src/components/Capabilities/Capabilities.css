@@ -76,7 +76,7 @@
   position: absolute;
   inset: 0;
   border: 1.25px solid var(--line-c);
-  background: rgba(243, 240, 234, 0.82);
+  background: rgba(246, 246, 241, 0.82);
 }
 
 .cube__face--front { transform: translateZ(calc(var(--s) / 2)); }
@@ -163,7 +163,7 @@
   width: 44px;
   padding: 6px;
   border-radius: 4px;
-  background: var(--ink);
+  background: var(--delft);
 }
 
 .picto__tag span {
@@ -190,7 +190,7 @@
   position: absolute;
   inset: 0;
   border: 1.25px solid var(--ink);
-  background: rgba(243, 240, 234, 0.85);
+  background: rgba(246, 246, 241, 0.85);
   animation: layer-a 4.5s var(--ease-in-out) infinite;
 }
 
@@ -201,7 +201,7 @@
 .layers__plate--core {
   inset: 16px;
   border-color: var(--signal);
-  background: rgba(224, 69, 31, 0.12);
+  background: rgba(36, 70, 166, 0.12);
 }
 
 @keyframes layer-a {
@@ -269,7 +269,7 @@
 }
 
 .gear__body {
-  fill: rgba(243, 240, 234, 0.9);
+  fill: rgba(246, 246, 241, 0.9);
   stroke: var(--ink);
   stroke-width: 1.25;
   stroke-linejoin: round;
@@ -277,7 +277,7 @@
 
 .gear__body--accent {
   stroke: var(--signal);
-  fill: rgba(224, 69, 31, 0.08);
+  fill: rgba(36, 70, 166, 0.08);
 }
 
 .gear__hub {

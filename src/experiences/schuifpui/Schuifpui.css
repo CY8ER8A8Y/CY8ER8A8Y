@@ -102,7 +102,7 @@
   background: var(--surface);
   box-shadow:
     0 0 0 1px var(--line) inset,
-    0 10px 30px rgba(23, 22, 20, 0.08);
+    0 10px 30px rgba(var(--shadow), 0.08);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -118,7 +118,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--delft);
   color: var(--paper);
   transition: transform 0.3s var(--ease-out);
 }
@@ -142,13 +142,13 @@
   height: 48px;
   padding: 0 22px 0 18px;
   border-radius: 999px;
-  background: var(--ink);
+  background: var(--delft);
   color: var(--paper);
   font-size: 15px;
   font-weight: 500;
   white-space: nowrap;
   transform: translate(-50%, -50%);
-  box-shadow: 0 14px 36px rgba(23, 22, 20, 0.22);
+  box-shadow: 0 14px 36px rgba(var(--shadow), 0.22);
   transition:
     opacity 0.4s ease,
     transform 0.6s var(--ease-out);
@@ -238,7 +238,7 @@
 }
 
 .sp-tabs button[aria-selected='true'] {
-  background: var(--ink);
+  background: var(--delft);
   color: var(--paper);
 }
 
@@ -314,7 +314,7 @@
   height: 16px;
   margin-top: -7px;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--delft);
   box-shadow: 0 0 0 4px var(--paper);
 }
 
@@ -323,7 +323,7 @@
   height: 16px;
   border: 0;
   border-radius: 50%;
-  background: var(--ink);
+  background: var(--delft);
   box-shadow: 0 0 0 4px var(--paper);
 }
 
@@ -367,7 +367,7 @@
 
 .sp-seg button[aria-pressed='true'],
 .sp-variants button[aria-pressed='true'] {
-  background: var(--ink);
+  background: var(--delft);
   color: var(--paper);
   box-shadow: none;
 }
@@ -424,7 +424,7 @@
   font-weight: 400;
   font-size: 64px;
   line-height: 0.9;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.012em;
 }
 
 .sp-factor span {

@@ -1,4 +1,5 @@
 import { siteConfig } from '../../data/siteConfig'
+import { TileCorners } from '../Delft/Delft'
 import './About.css'
 
 export function About() {
@@ -14,11 +15,8 @@ export function About() {
           {siteConfig.portrait ? (
             <img src={siteConfig.portrait} alt={`Portrait of ${siteConfig.personName}`} loading="lazy" decoding="async" />
           ) : (
-            <div className="about__placeholder" aria-hidden="true">
-              <span className="about__crop about__crop--tl" />
-              <span className="about__crop about__crop--tr" />
-              <span className="about__crop about__crop--bl" />
-              <span className="about__crop about__crop--br" />
+            <div className="about__placeholder tile-frame" aria-hidden="true">
+              <TileCorners />
               <span className="label">{siteConfig.personName}</span>
             </div>
           )}

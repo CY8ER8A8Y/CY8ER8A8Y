@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { lab } from '../data/lab'
 import { getProject } from '../data/projects'
 import { InteractiveExperience } from './InteractiveExperience/InteractiveExperience'
 
@@ -9,12 +8,12 @@ import { InteractiveExperience } from './InteractiveExperience/InteractiveExperi
  * images (see scripts/capture-posters.mjs).
  *
  *   &clean        hide the interface
- *   &bg=ebe7df    page background colour (hex, no #)
+ *   &bg=edeee9    page background colour (hex, no #)
  *   &transparent  transparent background
  *   &hero         use the hero framing
  */
 export function StandaloneView({ id, params }: { id: string; params: URLSearchParams }) {
-  const project = getProject(id) ?? (lab[id] ? { ...lab[id], id } : undefined)
+  const project = getProject(id)
   const bg = params.get('bg')
   const transparent = params.has('transparent')
 

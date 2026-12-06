@@ -50,7 +50,7 @@ export function ExplodeProvider({
   onSelect,
   onHover,
   duration = 1.6,
-  accent = '#e0451f',
+  accent = '#2f5bd6',
   children,
 }: {
   parts: PartInfo[]

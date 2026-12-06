@@ -12,12 +12,11 @@ const BASE = process.env.BASE_URL ?? 'http://localhost:5173/'
 
 const SHOTS = [
   // SVG experience: no WebGL, jumps to the finished state with &finished
-  { out: 'public/images/projects/schuifpui.jpg', view: 'schuifpui', size: [2100, 900], ready: '.sp', finished: true, bg: 'ebe7df' },
+  { out: 'public/images/projects/schuifpui.jpg', view: 'schuifpui', size: [2100, 900], ready: '.sp', finished: true, bg: 'edeee9' },
   { out: 'public/images/projects/watch.jpg', view: 'anatomy-of-a-watch', size: [1600, 1200], explode: true },
   { out: 'public/images/projects/headphones.jpg', view: 'inside-the-product', size: [1500, 1200], explode: true },
   { out: 'public/images/projects/gearbox.jpg', view: 'in-motion', size: [2100, 900], explode: true, zoom: 0.8 },
-  { out: 'public/images/og-image.jpg', view: 'anatomy-of-a-watch', size: [1200, 630], explode: true, bg: 'f3f0ea' },
-  { out: 'public/images/hero-delft.png', view: 'delft-plate', size: [800, 800], hero: true, transparent: true },
+  { out: 'public/images/og-image.jpg', view: 'anatomy-of-a-watch', size: [1200, 630], explode: true, bg: 'f6f6f1' },
   { out: 'public/images/hero-watch.png', view: 'anatomy-of-a-watch', size: [800, 800], hero: true, transparent: true },
 ]
 
@@ -28,7 +27,7 @@ for (const s of SHOTS.filter((x) => !process.env.ONLY || x.out.includes(process.
   const q = new URLSearchParams({ view: s.view })
   q.set('clean', '')
   if (s.transparent) q.set('transparent', '')
-  else q.set('bg', s.bg ?? 'ebe7df')
+  else q.set('bg', s.bg ?? 'edeee9')
   if (s.hero) q.set('hero', '')
   if (s.zoom) q.set('zoom', String(s.zoom))
   if (s.finished) q.set('finished', '')

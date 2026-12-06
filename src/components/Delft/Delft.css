@@ -1,0 +1,119 @@
+/* Two-tone brushwork: a dark cobalt line and a pale cobalt wash. */
+.delft-line,
+.delft-wash-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.delft-wash-line {
+  fill: var(--delft-wash-strong);
+  stroke-width: 1;
+}
+
+.delft-wash {
+  fill: var(--delft-wash-strong);
+  stroke: none;
+}
+
+.delft-ink {
+  fill: currentColor;
+  stroke: none;
+}
+
+.delft-corner,
+.delft-sprig,
+.delft-dots {
+  color: var(--delft);
+}
+
+.delft-dots {
+  width: 12px;
+  height: 10px;
+  fill: currentColor;
+}
+
+.delft-sprig {
+  width: 80px;
+  height: 32px;
+  overflow: visible;
+}
+
+/* Corners of a tile */
+.delft-corners {
+  position: absolute;
+  inset: var(--corner-inset, 10px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.delft-corner {
+  position: absolute;
+  width: var(--corner-size, 56px);
+  height: var(--corner-size, 56px);
+  overflow: visible;
+}
+
+.delft-corner--tl {
+  top: 0;
+  left: 0;
+}
+
+.delft-corner--tr {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.delft-corner--br {
+  bottom: 0;
+  right: 0;
+  transform: scale(-1, -1);
+}
+
+.delft-corner--bl {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+
+/* Icons */
+.delft-icon {
+  display: block;
+  overflow: visible;
+}
+
+.delft-icon .delft-line {
+  stroke-width: 1.35;
+}
+
+.delft-icon__sails {
+  transform-origin: 12px 10.6px;
+  transition: transform 1.2s var(--ease-out);
+}
+
+a:hover .delft-icon__sails,
+.is-active .delft-icon__sails {
+  transform: rotate(90deg);
+}
+
+/* A framed tile: glaze, a double painted rule just inside the edge. Put
+   <TileCorners /> inside for the corner ornaments. */
+.tile-frame {
+  position: relative;
+  --corner-inset: 12px;
+  --corner-size: 44px;
+}
+
+.tile-frame::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  z-index: 2;
+  border: 1px solid var(--line-strong);
+  outline: 1px solid var(--line);
+  outline-offset: -5px;
+  pointer-events: none;
+}

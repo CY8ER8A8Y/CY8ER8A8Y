@@ -7,7 +7,8 @@
   font-weight: 400;
   font-size: clamp(52px, 9.6vw, 156px);
   line-height: 0.92;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.012em;
+  color: var(--delft);
 }
 
 .contact__title em {
@@ -86,4 +87,11 @@
     grid-template-columns: 1fr;
     gap: 6px;
   }
+}
+
+.contact__sprig {
+  display: block;
+  width: 96px;
+  height: 38px;
+  margin: 0 0 28px -4px;
 }
