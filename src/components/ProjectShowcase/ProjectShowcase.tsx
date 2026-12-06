@@ -1,6 +1,5 @@
 import { projects, type Project } from '../../data/projects'
 import { caseHref, navigate } from '../../router'
-import { TileCorners } from '../Delft/Delft'
 import './ProjectShowcase.css'
 
 /**
@@ -45,9 +44,8 @@ function Exhibit({ project, index, onOpen }: { project: Project; index: number; 
 
   return (
     <article className={`exhibit exhibit--${project.layout}`} aria-labelledby={`${project.id}-title`}>
-      <button type="button" className="exhibit__figure tile-frame reveal" onClick={open} aria-label={href ? `${project.title} — open the case` : `Open ${project.title} — interactive experience`}>
+      <button type="button" className="exhibit__figure reveal" onClick={open} aria-label={href ? `${project.title} — open the case` : `Open ${project.title} — interactive experience`}>
         <img src={project.preview} alt={project.previewAlt} loading="lazy" decoding="async" />
-        <TileCorners />
         <span className="exhibit__fig label" aria-hidden="true">
           Fig. {n}
         </span>

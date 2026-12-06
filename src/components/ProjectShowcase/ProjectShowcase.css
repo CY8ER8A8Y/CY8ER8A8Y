@@ -55,14 +55,14 @@
 
 .exhibit__fig {
   position: absolute;
-  top: 22px;
-  left: 66px;
+  top: 18px;
+  left: 20px;
 }
 
 .exhibit__live {
   position: absolute;
-  left: 66px;
-  bottom: 21px;
+  left: 20px;
+  bottom: 18px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -89,8 +89,8 @@
 
 .exhibit__open {
   position: absolute;
-  right: 66px;
-  bottom: 14px;
+  right: 18px;
+  bottom: 16px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
