@@ -12,7 +12,7 @@
 export const siteConfig = {
   /** Brand / wordmark. */
   name: 'WEN',
-  /** Person name used in copy ("I'm Wen."). */
+  /** Person name used in copy ("Ik ben Wen."). */
   personName: 'Wen',
 
   /** Public domain, without trailing slash. Used for canonical + social tags. */
@@ -23,9 +23,9 @@ export const siteConfig = {
   /** Full LinkedIn profile URL, e.g. 'https://www.linkedin.com/in/your-handle' */
   linkedin: '',
 
-  location: 'Netherlands',
-  tagline: 'Interactive 3D for the web.',
-  statement: 'I make the inside of things interactive.',
+  location: 'Nederland',
+  tagline: 'Pronkstukken, opengewerkt.',
+  statement: 'Ik maak de binnenkant van dingen interactief.',
 
   /**
    * Portrait for the About section. Put an image in /public/images/

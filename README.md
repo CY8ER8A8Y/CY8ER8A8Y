@@ -85,6 +85,8 @@ src/
 
 **The look is Delft blue, for the interface only.** Tin-glaze white and cobalt, headings in IM Fell English (digitised from type cut in Holland in the 1600s), tile corners, double painted rules, the sprig and the three dots. The ornaments and the dock icons (windmill, tile, tulip, gable, letter) are in `src/components/Delft/`; wrap any figure in `className="tile-frame"` with `<TileCorners />` inside to frame it like a tile. The 3D models are never dressed up as earthenware: the joke is a fragile-looking frame around things that come apart.
 
+**The copy is Dutch, in the first person.** Headings, buttons and the About section may wink at the Golden Age (pronkstuk, prent, vakmanschap, hoe de vork in de steel zit); explanations, specs, part descriptions and forms stay plain and clear. Roughly 30% character, 70% clarity: if a joke gets in the way of understanding, the joke goes. Wen works alone, so it is always “ik”, never “we”.
+
 ---
 
 ## How experiences plug in

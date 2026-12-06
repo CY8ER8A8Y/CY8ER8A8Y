@@ -24,7 +24,7 @@ export function StandaloneView({ id, params }: { id: string; params: URLSearchPa
     document.body.style.background = color
   }, [bg, transparent])
 
-  if (!project) return <p style={{ padding: 40 }}>Unknown project “{id}”.</p>
+  if (!project) return <p style={{ padding: 40 }}>Onbekend project “{id}”.</p>
   return (
     <div className={`standalone ${params.has('clean') ? 'standalone--clean' : ''}`} style={{ position: 'fixed', inset: 0 }}>
       <InteractiveExperience

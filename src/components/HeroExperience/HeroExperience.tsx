@@ -16,13 +16,13 @@ export function HeroExperience({ paused }: { paused: boolean }) {
   const project = getProject(siteConfig.heroProjectId)
 
   return (
-    <section ref={ref} id="home" className="hero" tabIndex={-1} aria-label="Introduction">
+    <section ref={ref} id="home" className="hero" tabIndex={-1} aria-label="Introductie">
       <header className="hero__top">
-        <a href="#top" className="hero__brand" aria-label={`${siteConfig.name} — back to top`}>
+        <a href="#top" className="hero__brand" aria-label={`${siteConfig.name} — terug naar boven`}>
           <Wordmark />
         </a>
         <p className="hero__meta label">
-          Independent practice <span aria-hidden="true">·</span> {siteConfig.location}
+          Eenmanswerkplaats <span aria-hidden="true">·</span> {siteConfig.location}
         </p>
       </header>
 
@@ -41,7 +41,7 @@ export function HeroExperience({ paused }: { paused: boolean }) {
       <div className="hero__intro">
         {project && (
           <p className="hero__fig label">
-            Fig. 01 — {project.title} <span className="hero__fig-status">· Concept</span>
+            Prent 01 — {project.title} <span className="hero__fig-status">· Concept</span>
           </p>
         )}
         <h1 className="hero__title">{siteConfig.tagline}</h1>

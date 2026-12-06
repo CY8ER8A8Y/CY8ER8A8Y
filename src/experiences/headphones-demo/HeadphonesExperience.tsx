@@ -22,8 +22,8 @@ export default function HeadphonesExperience(props: ExperienceComponentProps) {
       }}
       cameraDirection={[0, 0.2, 1]}
       shadowY={-2.7}
-      exploreLabel="Take it apart"
-      assembleLabel="Put it together"
+      exploreLabel="Uit elkaar halen"
+      assembleLabel="In elkaar zetten"
     >
       {({ motion, portrait }) => <HeadphonesModel motion={motion} pose={portrait ? POSE_PORTRAIT : POSE_LANDSCAPE} />}
     </ExplodableExperience>

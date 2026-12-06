@@ -6,9 +6,9 @@ import './NavigationDock.css'
 
 export const NAV_ITEMS = [
   { id: 'home', label: 'Home', icon: <IconWindmill /> },
-  { id: 'projects', label: 'Projects', icon: <IconTile /> },
-  { id: 'capabilities', label: 'Capabilities', icon: <IconTulip /> },
-  { id: 'about', label: 'About', icon: <IconGable /> },
+  { id: 'projects', label: 'Werk', icon: <IconTile /> },
+  { id: 'capabilities', label: 'Mogelijkheden', icon: <IconTulip /> },
+  { id: 'about', label: 'Over mij', icon: <IconGable /> },
   { id: 'contact', label: 'Contact', icon: <IconLetter /> },
 ] as const
 
@@ -26,7 +26,7 @@ export function scrollToSection(id: string) {
 function useAmsterdamTime() {
   const [time, setTime] = useState('')
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' })
+    const fmt = new Intl.DateTimeFormat('nl-NL', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit' })
     const tick = () => setTime(fmt.format(new Date()))
     tick()
     const t = window.setInterval(tick, 15_000)
@@ -77,7 +77,7 @@ export function NavigationDock() {
   }
 
   return (
-    <nav className="dock" aria-label="Main">
+    <nav className="dock" aria-label="Hoofdmenu">
       <ul ref={listRef} className="dock__list">
         {NAV_ITEMS.map((item) => {
           const isActive = active === item.id
@@ -100,9 +100,9 @@ export function NavigationDock() {
         })}
       </ul>
       {time && (
-        <p className="dock__time" title="Local time in the Netherlands">
+        <p className="dock__time" title="Lokale tijd in Nederland">
           <span className="dock__pulse" aria-hidden="true" />
-          <span className="visually-hidden">Local time in the Netherlands: </span>
+          <span className="visually-hidden">Lokale tijd in Nederland: </span>
           NL {time}
         </p>
       )}

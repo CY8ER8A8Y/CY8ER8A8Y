@@ -4,10 +4,10 @@ import { COLOURS, VARIANTS, mountSchuifpui } from './engine'
 import './Schuifpui.css'
 
 const TABS = [
-  { id: 'door', label: 'Door' },
-  { id: 'sun', label: 'Sun' },
-  { id: 'compare', label: 'Before / after' },
-  { id: 'method', label: 'Method' },
+  { id: 'door', label: 'Pui' },
+  { id: 'sun', label: 'Zon' },
+  { id: 'compare', label: 'Voor / na' },
+  { id: 'method', label: 'Methode' },
 ] as const
 type Tab = (typeof TABS)[number]['id']
 
@@ -104,7 +104,7 @@ export default function SchuifpuiExperience({ active, variant }: ExperienceCompo
           className="sp-fig"
           data-r="fig"
           tabIndex={0}
-          aria-label="Interactive section of a room with a steel sliding door. Left and right arrows slide the door, up and down change the time of day."
+          aria-label="Interactieve doorsnede van een kamer met een stalen schuifpui. Pijltjes links en rechts schuiven de pui, omhoog en omlaag veranderen het tijdstip."
         >
           <svg data-r="svg" className="sp-fig__svg" role="img" aria-hidden="true" />
           <p className="sp-fig__hint label" data-r="hint" aria-live="polite" />
@@ -116,26 +116,26 @@ export default function SchuifpuiExperience({ active, variant }: ExperienceCompo
           <p className="sp-fig__readout num" data-r="ro" />
 
           <div className="sp-scrub">
-            <button type="button" className="sp-scrub__play" data-r="play" aria-label="Play the before / after simulation">
+            <button type="button" className="sp-scrub__play" data-r="play" aria-label="Speel de voor-/na-simulatie af">
               <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
                 <path d="M6 4v12l10-6z" fill="currentColor" />
               </svg>
             </button>
-            <span className="label">Before</span>
-            <input type="range" data-r="m" min="0" max="1000" defaultValue="0" aria-label="Before or after" />
-            <span className="label">After</span>
+            <span className="label">Voor</span>
+            <input type="range" data-r="m" min="0" max="1000" defaultValue="0" aria-label="Voor of na" />
+            <span className="label">Na</span>
           </div>
 
           <button type="button" className="sp-start" data-r="start">
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
               <path d="M6 4v12l10-6z" fill="currentColor" />
             </svg>
-            Replace the facade
+            Vervang de gevel
           </button>
         </div>
 
-        <aside className="sp-panel" aria-label="Controls">
-          <div className="sp-tabs" role="tablist" aria-label="Controls" onKeyDown={onTabKey}>
+        <aside className="sp-panel" aria-label="Bediening">
+          <div className="sp-tabs" role="tablist" aria-label="Bediening" onKeyDown={onTabKey}>
             {TABS.map((t) => (
               <button
                 key={t.id}
@@ -154,33 +154,33 @@ export default function SchuifpuiExperience({ active, variant }: ExperienceCompo
 
           <div className="sp-pane" id="sp-pane-door" role="tabpanel" aria-labelledby="sp-tab-door" hidden={tab !== 'door'}>
             <div className="sp-field">
-              <span className="sp-field__label">Configuration</span>
-              <div className="sp-variants" data-r="variant" role="group" aria-label="Configuration">
+              <span className="sp-field__label">Uitvoering</span>
+              <div className="sp-variants" data-r="variant" role="group" aria-label="Uitvoering">
                 {VARIANTS.map((v) => (
-                  <button key={v.id} type="button" data-v={v.id} aria-pressed={v.id === '3m'} aria-label={`${v.name} sliding`}>
+                  <button key={v.id} type="button" data-v={v.id} aria-pressed={v.id === '3m'} aria-label={`${v.name} schuivend`}>
                     <VariantIcon p={v.p} />
                     {v.name}
-                    <span>max {v.max} m</span>
+                    <span>max. {v.max} m</span>
                   </button>
                 ))}
               </div>
               <p className="sp-note" data-r="price" />
             </div>
-            <Range r="w" label="Width" min={2} max={6} step={0.05} value={4} />
-            <Range r="h" label="Height" min={2} max={2.8} step={0.05} value={2.4} />
+            <Range r="w" label="Breedte" min={2} max={6} step={0.05} value={4} />
+            <Range r="h" label="Hoogte" min={2} max={2.8} step={0.05} value={2.4} />
             <Range r="o" label="Open" min={0} max={1} step={0.01} value={0} />
             <Segmented
               r="glass"
-              label="Glass"
+              label="Glas"
               initial="0"
               options={[
-                { v: '0', label: 'HR++ double' },
+                { v: '0', label: 'HR++ dubbel' },
                 { v: '1', label: 'HR+++ triple' },
               ]}
             />
             <Segmented
               r="colour"
-              label="Finish"
+              label="Kleur"
               initial="0"
               options={COLOURS.map((c, i) => ({
                 v: String(i),
@@ -195,25 +195,25 @@ export default function SchuifpuiExperience({ active, variant }: ExperienceCompo
           </div>
 
           <div className="sp-pane" id="sp-pane-sun" role="tabpanel" aria-labelledby="sp-tab-sun" hidden={tab !== 'sun'}>
-            <Range r="t" label="Time" min={5} max={22} step={0.25} value={15.5} />
+            <Range r="t" label="Tijd" min={5} max={22} step={0.25} value={15.5} />
             <Segmented
               r="season"
-              label="Date"
+              label="Datum"
               initial="1"
               options={[
-                { v: '0', label: '21 Dec' },
-                { v: '1', label: '21 Mar' },
-                { v: '2', label: '21 Jun' },
+                { v: '0', label: '21 dec' },
+                { v: '1', label: '21 mrt' },
+                { v: '2', label: '21 jun' },
               ]}
             />
             <Segmented
               r="facing"
-              label="Facade faces"
+              label="Ligging van de gevel"
               initial="2"
               options={[
-                { v: '0', label: 'North' },
-                { v: '1', label: 'East' },
-                { v: '2', label: 'South' },
+                { v: '0', label: 'Noord' },
+                { v: '1', label: 'Oost' },
+                { v: '2', label: 'Zuid' },
                 { v: '3', label: 'West' },
               ]}
             />
@@ -225,11 +225,11 @@ export default function SchuifpuiExperience({ active, variant }: ExperienceCompo
               <b className="num" data-r="factor">
                 ×3
               </b>
-              <span>more daylight in the room, at this moment</span>
+              <span>meer daglicht in de kamer, op dit moment</span>
             </p>
             <div data-r="bars" />
             <div className="sp-detail">
-              <p className="label label--ink">Detail A · bottom rail</p>
+              <p className="label label--ink">Detail A · onderrail</p>
               <svg data-r="detail" aria-hidden="true" />
               <ol data-r="detailList" />
             </div>
@@ -238,22 +238,22 @@ export default function SchuifpuiExperience({ active, variant }: ExperienceCompo
           <div className="sp-pane sp-method" id="sp-pane-method" role="tabpanel" aria-labelledby="sp-tab-method" hidden={tab !== 'method'}>
             <p>
               <span className="sp-key" style={{ background: '#ffe3a8' }} />
-              <b>Sun patch</b> is direct sunlight through the glass onto floor and side wall. Every steel profile casts a thin
-              shadow line; where two panes overlap the light is weaker.
+              <b>Zonnevlek</b> is direct zonlicht dat door het glas op de vloer en de zijwand valt. Elk stalen profiel werpt een
+              dunne schaduwlijn; waar twee ruiten overlappen is het licht zwakker.
             </p>
             <p>
-              <b>Daylight factor</b> is the average share of outdoor light that reaches the room, sun or no sun. Calculated with
-              the BRE formula: light transmittance 79% (HR++) or 71% (HR+++) per pane, visible sky angle 80°, mean reflectance
-              0.5.
+              <b>Daglichtfactor</b> is het gemiddelde deel van het buitenlicht dat de kamer bereikt, met of zonder zon. Berekend
+              met de BRE-formule: lichttoetreding 79% (HR++) of 71% (HR+++) per ruit, zichtbare hemelhoek 80°, gemiddelde
+              reflectie 0,5.
             </p>
             <p>
-              <b>Sample room</b> of 7.2 × 5.0 × 3.0 m at 52° north. The existing facade has a half-glazed door and a 1.8 m window.
-              The sun position is calculated for the Netherlands. Results are indicative, not a daylight calculation for a
-              building permit.
+              <b>Voorbeeldkamer</b> van 7,2 × 5,0 × 3,0 m op 52° noorderbreedte. De bestaande gevel heeft een half beglaasde deur
+              en een raam van 1,8 m. De zonnestand is berekend voor Nederland. De uitkomsten zijn indicatief, geen
+              daglichtberekening voor een omgevingsvergunning.
             </p>
             <p>
-              <b>Configurations</b>, maximum widths and starting prices follow the manufacturer’s published steel-look range. Profile sizes are
-              assumptions.
+              <b>Uitvoeringen</b>, maximale breedtes en vanafprijzen volgen het gepubliceerde stalen-look-assortiment van de fabrikant.
+              De profielmaten zijn aannames.
             </p>
           </div>
         </aside>

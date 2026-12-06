@@ -1,31 +1,31 @@
 import './Philosophy.css'
 
-const ALTERNATIVES = ['Describe it.', 'Show a video.', 'Add another diagram.']
+const ALTERNATIVES = ['Beschrijf het.', 'Maak er een filmpje van.', 'Teken er nog een schema bij.']
 
 export function Philosophy() {
   return (
     <section className="section philosophy" aria-labelledby="philosophy-title">
       <div className="section__index reveal">
         <span className="label label--ink">03</span>
-        <span className="label">Philosophy</span>
+        <span className="label">Opvatting</span>
       </div>
 
       <h2 id="philosophy-title" className="philosophy__title reveal">
-        Don’t just explain it.
+        Leg het niet uit.
         <br />
-        <em>Let people explore it.</em>
+        <em>Laat het ze zelf ontdekken.</em>
       </h2>
 
       <div className="philosophy__grid">
         <div className="philosophy__copy reveal">
-          <p className="philosophy__lead">Some things are difficult to explain.</p>
+          <p className="philosophy__lead">Sommige dingen laten zich slecht uitleggen.</p>
           <p>
-            A complicated mechanism. A product with dozens of components. A system that is impossible to see from the
-            outside.
+            Een ingewikkeld mechanisme. Een product met tientallen onderdelen. Een systeem dat je van buitenaf simpelweg
+            niet ziet.
           </p>
         </div>
 
-        <ol className="philosophy__ladder" aria-label="Ways to explain something">
+        <ol className="philosophy__ladder" aria-label="Manieren om iets uit te leggen">
           {ALTERNATIVES.map((a, i) => (
             <li key={a} className="reveal" style={{ ['--reveal-delay' as string]: `${i * 120}ms` }}>
               <span className="label">{String(i + 1).padStart(2, '0')}</span>
@@ -34,13 +34,14 @@ export function Philosophy() {
           ))}
           <li className="is-answer reveal" style={{ ['--reveal-delay' as string]: '420ms' }}>
             <span className="label">04</span>
-            <span>Or let people explore it themselves.</span>
+            <span>Of laat mensen het zelf uit elkaar halen.</span>
           </li>
         </ol>
       </div>
 
       <p className="philosophy__close reveal">
-        I make interactive 3D experiences that make the <em>inside of things</em> tangible.
+        Ik maak interactieve 3D-ervaringen die de <em>binnenkant van dingen</em> tastbaar maken. Het oogt
+        breekbaar, maar je mag er gerust aankomen.
       </p>
     </section>
   )

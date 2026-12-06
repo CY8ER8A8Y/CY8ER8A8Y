@@ -13,43 +13,44 @@ export function ContactSection() {
 
       <Sprig className="contact__sprig reveal" />
       <h2 id="contact-title" className="contact__title reveal">
-        Have something
+        Iets dat het
         <br />
-        worth <em>exploring?</em>
+        <em>openmaken waard is?</em>
       </h2>
 
       <div className="contact__grid">
         <p className="contact__copy reveal">
-          Have a product, system or idea that deserves more than a static image? Let’s make it interactive.
+          Een product, systeem of idee dat meer verdient dan een stilstaande prent? Dan maak ik het interactief. Een
+          half uitgewerkt idee is ook welkom; daar begint het meeste vakwerk.
         </p>
 
         <ul className="contact__links reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
           <li>
-            <span className="label">Email</span>
+            <span className="label">E-mail</span>
             {email ? (
               <a className="contact__link" href={`mailto:${email}`}>
                 {email}
                 <span aria-hidden="true">↗</span>
               </a>
             ) : (
-              <span className="contact__pending">Email address coming soon</span>
+              <span className="contact__pending">E-mailadres volgt binnenkort</span>
             )}
           </li>
           <li>
             <span className="label">LinkedIn</span>
             {linkedin ? (
               <a className="contact__link" href={linkedin} target="_blank" rel="noreferrer">
-                Connect on LinkedIn
+                Verbind op LinkedIn
                 <span aria-hidden="true">↗</span>
               </a>
             ) : (
-              <span className="contact__pending">Profile link coming soon</span>
+              <span className="contact__pending">Profiellink volgt binnenkort</span>
             )}
           </li>
         </ul>
       </div>
       {import.meta.env.DEV && (!email || !linkedin) && (
-        <p className="contact__dev label">Dev note — set email and LinkedIn in src/data/siteConfig.ts</p>
+        <p className="contact__dev label">Ontwikkelnotitie — vul e-mail en LinkedIn in via src/data/siteConfig.ts</p>
       )}
     </section>
   )

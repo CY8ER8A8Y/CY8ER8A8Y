@@ -166,11 +166,11 @@ function sortItems(list) {
 /* ---------- scene: the neighbourhood model, built once in world units (1 = 1 m) ---------- */
 const C = { wall: '#F3F4F2', white: '#F7F8F6', grey: '#E3E5E8', mid: '#C5CAD0', steel: '#9AA1AA', green: '#2446a6', roof: '#5f6670', facade: '#D3CEC5', dgreen: '#1d3587', lgreen: '#c3cff0', mint: '#EEF0EC', char: '#121a3a', orange: '#E0873F', porange: '#F6E3D2', panel: '#2B3444', glass: '#D3DCE2', gdark: '#56606B', road: '#DDE0E3', lawn: '#E3EADF', pad: '#E7E9EB' };
 const LAYERS = [
-  { k: 'use', n: 'Consumption', num: 4, d: 'Buildings, chargers, cars and heat pumps' },
-  { k: 'dist', n: 'Distribution', num: 2, d: 'Distribution boards, cables and the grid connection' },
-  { k: 'store', n: 'Storage', num: 3, d: 'Modular battery containers' },
-  { k: 'gen', n: 'Generation', num: 1, d: 'Solar panels and wind turbines' },
-  { k: 'brain', n: 'Control', num: 5, d: 'Control cabinet and energy management system' }];
+  { k: 'use', n: 'Verbruik', num: 4, d: 'Gebouwen, laadpalen, auto’s en warmtepompen' },
+  { k: 'dist', n: 'Verdeling', num: 2, d: 'Verdeelkasten, kabels en de netaansluiting' },
+  { k: 'store', n: 'Opslag', num: 3, d: 'Modulaire batterijcontainers' },
+  { k: 'gen', n: 'Opwek', num: 1, d: 'Zonnepanelen en windturbines' },
+  { k: 'brain', n: 'Sturing', num: 5, d: 'Besturingskast en energiemanagementsysteem' }];
 const LI = {}; LAYERS.forEach((l, i) => LI[l.k] = i);
 const LGAP = 36;
 const ITEMS = [];
@@ -578,66 +578,66 @@ const HUB = [182, 100.8];
 const ORDER = ['pv', 'laden', 'opslag', 'warmtepomp', 'verdeelkast', 'besturingskast', 'ems'];
 const CAT = {
   pv: {
-    n: 'Solar panels', role: 'Generates renewable electricity', mk: [131, 20, 26.5, 'gen'],
-    b: ['Panels on every roof, from the houses to the office block', 'Each layout follows the roof, the load it can carry and the demand underneath', 'Steered together with everything else, so the power goes where it is worth most'],
-    sys: 'Solar power from the roofs enters each building through its distribution board. Whatever is not used straight away goes to the batteries or the chargers, so as much of it as possible is used on site.',
-    anim: 'Sunlight falls on the panels; the power runs down the facade to the distribution board and into the cable network.',
-    cap: 'A panel taken apart: frame, glass, cells, backsheet and mounting rails.', links: ['verdeelkast', 'opslag', 'laden', 'ems']
+    n: 'Zonnepanelen', role: 'Wekt duurzame stroom op', mk: [131, 20, 26.5, 'gen'],
+    b: ['Panelen op elk dak, van de woningen tot het kantoor', 'Elke indeling past bij het dak, het gewicht dat het kan dragen en het verbruik eronder', 'Samen met de rest aangestuurd, zodat de stroom gaat waar hij het meest oplevert'],
+    sys: 'Zonnestroom van de daken komt elk gebouw binnen via de verdeelkast. Wat niet meteen nodig is, gaat naar de batterijen of de laadpalen, zodat er zoveel mogelijk ter plekke wordt gebruikt.',
+    anim: 'Zonlicht valt op de panelen; de stroom loopt langs de gevel naar de verdeelkast en het kabelnet in.',
+    cap: 'Een paneel uit elkaar: frame, glas, cellen, achterlaag en montagerails.', links: ['verdeelkast', 'opslag', 'laden', 'ems']
   },
   laden: {
-    n: 'EV charging', role: 'Charging, as part of the system', mk: [130, 44, 2.6, 'use'],
-    b: ['The chargers are part of the system, not an add-on', 'Available power is shared between the cars and the buildings', 'Charging slows down before the grid connection overloads'],
-    sys: 'Chargers are big, flexible loads. The controller decides moment by moment how much power each car gets, so the buildings and the cars stay within the grid connection together.',
-    anim: 'A car pulls into a free bay. The bars above the chargers show the available power being shared out, again and again.',
-    cap: 'A charger opened up: housing, meter, switchgear and cable.', links: ['verdeelkast', 'opslag', 'besturingskast', 'ems']
+    n: 'Laadpalen', role: 'Laden als onderdeel van het systeem', mk: [130, 44, 2.6, 'use'],
+    b: ['De laadpalen horen bij het systeem, ze zijn geen losse toevoeging', 'Het beschikbare vermogen wordt verdeeld over de auto’s en de gebouwen', 'Het laden gaat langzamer voordat de netaansluiting overbelast raakt'],
+    sys: 'Laadpalen zijn grote, flexibele verbruikers. De regelaar bepaalt per moment hoeveel vermogen elke auto krijgt, zodat gebouwen en auto’s samen binnen de netaansluiting blijven.',
+    anim: 'Een auto rijdt een vrij vak in. De balkjes boven de laadpalen laten zien hoe het beschikbare vermogen steeds opnieuw wordt verdeeld.',
+    cap: 'Een laadpaal opengewerkt: behuizing, meter, schakelmateriaal en kabel.', links: ['verdeelkast', 'opslag', 'besturingskast', 'ems']
   },
   opslag: {
-    n: 'Battery storage', role: 'Stores energy, adds flexibility', mk: [165, 88.2, 6.2, 'store'],
-    b: ['Adds capacity without a heavier grid connection', 'Keeps surplus sun and wind for later in the day', 'Modular: growing means adding a rack'],
-    sys: 'The batteries soak up surplus sun and wind and give it back when demand rises. That adds capacity without a heavier connection to the grid.',
-    anim: 'First the surplus solar and wind power flows into the batteries, then the batteries supply the buildings and the chargers.',
-    cap: 'A battery container: the modular racks slide out.', links: ['pv', 'laden', 'besturingskast', 'ems']
+    n: 'Batterijopslag', role: 'Slaat energie op, geeft speelruimte', mk: [165, 88.2, 6.2, 'store'],
+    b: ['Meer capaciteit zonder zwaardere netaansluiting', 'Bewaart overtollige zon en wind voor later op de dag', 'Modulair: uitbreiden is een rek erbij zetten'],
+    sys: 'De batterijen vangen overtollige zon en wind op en geven die terug als de vraag stijgt. Zo komt er capaciteit bij zonder zwaardere aansluiting op het net.',
+    anim: 'Eerst stroomt de overtollige zon- en windstroom de batterijen in, daarna voeden de batterijen de gebouwen en de laadpalen.',
+    cap: 'Een batterijcontainer: de modulaire rekken schuiven naar buiten.', links: ['pv', 'laden', 'besturingskast', 'ems']
   },
   warmtepomp: {
-    n: 'Heat pumps', role: 'Heating and cooling on electricity', mk: [182.5, 41.3, 3.2, 'use'],
-    b: ['Heat and cool every building on electricity', 'Small units for the houses, large ones for the office and the school', 'Run hardest when there is sun to spare'],
-    sys: 'Heat pumps heat and cool on electricity. Because they are part of the system, the controller can move their demand to moments with plenty of own generation or room on the grid.',
-    anim: 'Power runs to the heat pumps; the amber dotted line is the heat going into the building.',
-    cap: 'Outdoor unit opened up: fan, heat exchanger and compressor.', links: ['verdeelkast', 'besturingskast', 'ems']
+    n: 'Warmtepompen', role: 'Verwarmen en koelen op stroom', mk: [182.5, 41.3, 3.2, 'use'],
+    b: ['Verwarmen en koelen elk gebouw op stroom', 'Kleine units voor de woningen, grote voor het kantoor en de school', 'Draaien het hardst als er zon over is'],
+    sys: 'Warmtepompen verwarmen en koelen op stroom. Omdat ze bij het systeem horen, kan de regelaar hun verbruik verschuiven naar momenten met veel eigen opwek of ruimte op het net.',
+    anim: 'Stroom loopt naar de warmtepompen; de oranje stippellijn is de warmte die het gebouw in gaat.',
+    cap: 'Buitenunit opengewerkt: ventilator, warmtewisselaar en compressor.', links: ['verdeelkast', 'besturingskast', 'ems']
   },
   verdeelkast: {
-    n: 'Distribution board', role: 'Splits up and protects the power', mk: [191, 103.2, 3.4, 'dist'],
-    b: ['Where the power arrives and is split up', 'Every circuit protected on its own', 'Room to grow as more is electrified'],
-    sys: 'The distribution board is the junction where power comes in and is split and protected per installation: generation, storage, charging, heat and the buildings.',
-    anim: 'From the main board the power fans out to the batteries, the grid connection, the controls and the boards at each building.',
-    cap: 'A distribution board opened up: door, breakers on their rails and the busbars that share out the power.', links: ['pv', 'laden', 'opslag', 'warmtepomp', 'besturingskast']
+    n: 'Verdeelkast', role: 'Verdeelt en beveiligt de stroom', mk: [191, 103.2, 3.4, 'dist'],
+    b: ['Hier komt de stroom binnen en wordt hij verdeeld', 'Elke groep apart beveiligd', 'Ruimte om mee te groeien als er meer elektrisch wordt'],
+    sys: 'De verdeelkast is het knooppunt waar de stroom binnenkomt en per installatie wordt verdeeld en beveiligd: opwek, opslag, laden, warmte en de gebouwen.',
+    anim: 'Vanuit de hoofdverdeler waaiert de stroom uit naar de batterijen, de netaansluiting, de sturing en de verdeelkasten bij elk gebouw.',
+    cap: 'Een verdeelkast opengewerkt: deur, automaten op hun rails en de rails die de stroom verdelen.', links: ['pv', 'laden', 'opslag', 'warmtepomp', 'besturingskast']
   },
   besturingskast: {
-    n: 'Control cabinet', role: 'Runs every installation from one place', mk: [178.5, 103.2, 5.6, 'brain'],
-    b: ['Every installation is wired to this one cabinet', 'Electrical, mechanical and digital, in one system', 'Carries out what the controller decides'],
-    sys: 'The signals of every installation come together in the control cabinet. This is where the electrical, mechanical and digital systems become one, and where the controller’s decisions are carried out.',
-    anim: 'Dotted lines are control signals: the cabinet talks to every installation.',
-    cap: 'Control cabinet opened up: door with display, control modules and terminals.', links: ['verdeelkast', 'opslag', 'warmtepomp', 'laden', 'ems']
+    n: 'Besturingskast', role: 'Stuurt alle installaties vanaf één plek', mk: [178.5, 103.2, 5.6, 'brain'],
+    b: ['Elke installatie is op deze ene kast aangesloten', 'Elektrisch, werktuigbouwkundig en digitaal in één systeem', 'Voert uit wat de regelaar besluit'],
+    sys: 'De signalen van alle installaties komen samen in de besturingskast. Hier worden de elektrische, werktuigbouwkundige en digitale systemen één geheel, en hier worden de besluiten van de regelaar uitgevoerd.',
+    anim: 'Stippellijnen zijn stuursignalen: de kast praat met elke installatie.',
+    cap: 'Besturingskast opengewerkt: deur met display, stuurmodules en aansluitklemmen.', links: ['verdeelkast', 'opslag', 'warmtepomp', 'laden', 'ems']
   },
   ems: {
-    n: 'Energy management system', short: 'EMS', role: 'The controller that steers it all', mk: [177.2, 113.2, 10.2, 'brain'],
-    b: ['Reads generation, storage and demand all the time', 'Decides when to charge or discharge, heat, and charge the cars', 'Flattens the peaks, so more fits on the same connection'],
-    sys: 'The EMS measures generation, storage and demand continuously and decides what happens next: charge or discharge the batteries, share out the charging power, shave the peaks. The same grid connection carries more.',
-    anim: 'Data lines run from the EMS to every component. Open the controller tab to watch it work.',
-    cap: 'The EMS unit taken apart: communication, processor and the link to the installations.', links: ['pv', 'laden', 'opslag', 'warmtepomp', 'verdeelkast', 'besturingskast']
+    n: 'Energiemanagementsysteem', short: 'EMS', role: 'De regelaar die alles aanstuurt', mk: [177.2, 113.2, 10.2, 'brain'],
+    b: ['Leest voortdurend opwek, opslag en verbruik uit', 'Bepaalt wanneer er geladen, ontladen of verwarmd wordt, en wanneer de auto’s laden', 'Vlakt de pieken af, zodat er meer past op dezelfde aansluiting'],
+    sys: 'Het EMS meet doorlopend opwek, opslag en verbruik en beslist wat er gebeurt: batterijen laden of ontladen, laadvermogen verdelen, pieken afvlakken. Dezelfde netaansluiting kan zo meer aan.',
+    anim: 'Vanuit het EMS lopen datalijnen naar elk onderdeel. Open de tab Regelaar om het aan het werk te zien.',
+    cap: 'De EMS-unit uit elkaar: communicatie, processor en de koppeling met de installaties.', links: ['pv', 'laden', 'opslag', 'warmtepomp', 'verdeelkast', 'besturingskast']
   }
 };
 const CTX = {
-  gebouw: { n: 'Buildings', role: 'The consumers', sys: 'Houses, an office, a factory hall and a school use the energy. The controller matches their demand to generation, storage and the grid connection.' },
-  wind: { n: 'Wind turbines', role: 'Generation besides the sun', sys: 'Wind fills in when the sun doesn’t: on cloudy days and at night. Any surplus can go into the batteries.' },
-  net: { n: 'Grid connection', role: 'Where the system ends', sys: 'Power from the grid comes in through the transformer. Its capacity is limited, and the whole system is designed to do more within it.' }
+  gebouw: { n: 'Gebouwen', role: 'De verbruikers', sys: 'Woningen, een kantoor, een bedrijfshal en een school gebruiken de energie. De regelaar stemt hun verbruik af op opwek, opslag en de netaansluiting.' },
+  wind: { n: 'Windturbines', role: 'Opwek naast de zon', sys: 'Wind vult aan als de zon het laat afweten: op bewolkte dagen en ’s nachts. Een overschot kan de batterijen in.' },
+  net: { n: 'Netaansluiting', role: 'Waar het systeem ophoudt', sys: 'Stroom van het net komt binnen via de transformator. De capaciteit is beperkt, en het hele systeem is erop gericht daarbinnen meer te doen.' }
 };
-const MODES = { overview: 'Overview', components: 'Components', anatomy: 'Layers', ems: 'The controller' };
+const MODES = { overview: 'Overzicht', components: 'Onderdelen', anatomy: 'Lagen', ems: 'De regelaar' };
 
 const SC = {
-  zon: { n: 'Sun and wind', pv: 260, wind: 140, bld: 190, hp: 35, ev: 70, evMin: 40 },
-  vraag: { n: 'Peak demand', pv: 90, wind: 50, bld: 320, hp: 95, ev: 180, evMin: 60 },
-  laag: { n: 'Little generation', pv: 15, wind: 20, bld: 210, hp: 80, ev: 90, evMin: 30 }
+  zon: { n: 'Zon en wind', pv: 260, wind: 140, bld: 190, hp: 35, ev: 70, evMin: 40 },
+  vraag: { n: 'Piekvraag', pv: 90, wind: 50, bld: 320, hp: 95, ev: 180, evMin: 60 },
+  laag: { n: 'Weinig opwek', pv: 15, wind: 20, bld: 210, hp: 80, ev: 90, evMin: 30 }
 };
 const CAPKW = 250, BATKW = 150;
 /* the model every number, gauge and flow width is read from */
@@ -653,9 +653,9 @@ function solve(s, ems) {
   return { pv: s.pv, wind: s.wind, gen, bld: s.bld, hp: s.hp, ev, evReq: s.ev, bat, grid, load: s.bld + s.hp + ev, over: grid > CAPKW + .5 };
 }
 const SCTXT = {
-  zon: ['Sun and wind deliver more than the buildings need. The controller charges the batteries with the surplus and the cars with home-grown power. Nothing comes from the grid.', 'Without control the batteries do nothing: the surplus flows back to the grid unused.'],
-  vraag: ['Buildings, heat pumps and chargers all want a lot at once. The controller brings in the batteries and shares the charging power between the cars, so the grid connection stays within its limit.', 'Without control the batteries sit idle and every car charges at full power. Demand on the grid shoots far past what the connection can carry.'],
-  laag: ['There is little sun and wind. The system uses its stored energy and the controller keeps the total within the connection.', 'Without control everything comes from the grid, and that is more than the connection can take.']
+  zon: ['Zon en wind leveren meer dan de gebouwen nodig hebben. De regelaar laadt de batterijen met het overschot en de auto’s met eigen stroom. Er komt niets van het net.', 'Zonder regelaar doen de batterijen niets: het overschot stroomt ongebruikt terug het net op.'],
+  vraag: ['Gebouwen, warmtepompen en laadpalen willen allemaal tegelijk veel. De regelaar zet de batterijen in en verdeelt het laadvermogen over de auto’s, zodat de netaansluiting binnen haar grens blijft.', 'Zonder regelaar staan de batterijen stil en laadt elke auto op vol vermogen. De vraag op het net schiet ver voorbij wat de aansluiting aankan.'],
+  laag: ['Er is weinig zon en wind. Het systeem gebruikt de opgeslagen energie en de regelaar houdt het totaal binnen de aansluiting.', 'Zonder regelaar komt alles van het net, en dat is meer dan de aansluiting aankan.']
 };
 
 /* ---------- mini anatomy: each building block taken apart, drawn with the same solids ---------- */
@@ -1156,7 +1156,7 @@ function renderDock() {
 }
 dock.addEventListener('click', e => { const b = e.target.closest('.em-chip'); if (b) (S.sel === b.dataset.c ? back() : pick(b.dataset.c)); });
 function renderCrumb() {
-  let s = `<button data-act="go" data-v="overview">The neighbourhood</button>`;
+  let s = `<button data-act="go" data-v="overview">De wijk</button>`;
   if (S.mode !== 'overview') s += `<i>›</i>` + (S.sel ? `<button data-act="go" data-v="${S.mode}">${MODES[S.mode]}</button>` : `<b>${MODES[S.mode]}</b>`);
   if (S.sel) s += `<i>›</i><b>${(CAT[S.sel] || CTX[S.sel]).short || (CAT[S.sel] || CTX[S.sel]).n}</b>`;
   crumb.innerHTML = s;
@@ -1164,32 +1164,32 @@ function renderCrumb() {
 crumb.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) setMode(b.dataset.v); });
 root.querySelectorAll('.em-tab').forEach(t => t.onclick = () => setMode(t.dataset.mode));
 $('#em-reset').onclick = () => { S.azT = 45 * D; S.scen = 'zon'; S.ems = true; S.soc = 62; LAYERS.forEach(l => S.lay[l.k] = 1); setMode('overview'); };
-const fmt = n => (Math.round(n) || 0).toLocaleString('en-GB');
+const fmt = n => (Math.round(n) || 0).toLocaleString('nl-NL');
 function updateReadout() {
   const m = S.mode; let a = '', b = '';
-  if (m === 'ems') { const r = solve(SC[S.scen], S.ems); a = r.grid >= 0 ? `Grid ${fmt(r.grid)} / ${CAPKW} kW` : `Exporting ${fmt(-r.grid)} kW`; b = 'simulated · indicative'; }
-  else if (m === 'anatomy') { a = `${LAYERS.filter(l => S.lay[l.k]).length} of 5 layers shown`; b = `${Math.round(S.xp * 100)}% apart`; }
-  else { a = '7 components · 1 system'; b = `view ${Math.round(((S.az / D) % 360 + 360) % 360)}° · zoom ${cam.zoom.toFixed(1)}×`; }
+  if (m === 'ems') { const r = solve(SC[S.scen], S.ems); a = r.grid >= 0 ? `Net ${fmt(r.grid)} / ${CAPKW} kW` : `Teruglevering ${fmt(-r.grid)} kW`; b = 'gesimuleerd · indicatief'; }
+  else if (m === 'anatomy') { a = `${LAYERS.filter(l => S.lay[l.k]).length} van 5 lagen zichtbaar`; b = `${Math.round(S.xp * 100)}% uit elkaar`; }
+  else { a = '7 onderdelen · 1 systeem'; b = `aanzicht ${Math.round(((S.az / D) % 360 + 360) % 360)}° · zoom ${cam.zoom.toFixed(1).replace('.', ',')}×`; }
   readout.innerHTML = `${a}<small>${b}</small>`;
 }
 /* ---------- panels ---------- */
 const legend = `<div class="legend">
-<div><svg viewBox="0 0 44 14"><path d="M2 7H42" stroke="${FLOW_U}" stroke-width="7" stroke-linecap="round"/><path d="M2 7H42" stroke="${FLOW}" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/></svg><span>Power: the thicker, the more of it</span></div>
-<div><svg viewBox="0 0 44 14"><path d="M2 10Q22 -2 42 10" fill="none" stroke="${FLOW_D}" stroke-width="2.4" stroke-dasharray=".1 6" stroke-linecap="round"/></svg><span>Data: control signals</span></div>
-<div><svg viewBox="0 0 44 14"><path d="M2 7H42" stroke="${CABLE}" stroke-width="2" stroke-dasharray=".1 4" stroke-linecap="round"/></svg><span>Cables in the ground</span></div>
-<div><svg viewBox="0 0 44 14"><circle cx="22" cy="7" r="6.5" fill="${MKW}"/><circle cx="22" cy="7" r="3.6" fill="${MK}"/><circle cx="22" cy="7" r="1.3" fill="#fff"/></svg><span>A component: click it to open it up</span></div></div>`;
+<div><svg viewBox="0 0 44 14"><path d="M2 7H42" stroke="${FLOW_U}" stroke-width="7" stroke-linecap="round"/><path d="M2 7H42" stroke="${FLOW}" stroke-width="3" stroke-dasharray="6 8" stroke-linecap="round"/></svg><span>Stroom: hoe dikker, hoe meer</span></div>
+<div><svg viewBox="0 0 44 14"><path d="M2 10Q22 -2 42 10" fill="none" stroke="${FLOW_D}" stroke-width="2.4" stroke-dasharray=".1 6" stroke-linecap="round"/></svg><span>Data: stuursignalen</span></div>
+<div><svg viewBox="0 0 44 14"><path d="M2 7H42" stroke="${CABLE}" stroke-width="2" stroke-dasharray=".1 4" stroke-linecap="round"/></svg><span>Kabels in de grond</span></div>
+<div><svg viewBox="0 0 44 14"><circle cx="22" cy="7" r="6.5" fill="${MKW}"/><circle cx="22" cy="7" r="3.6" fill="${MK}"/><circle cx="22" cy="7" r="1.3" fill="#fff"/></svg><span>Een onderdeel: klik erop om het open te maken</span></div></div>`;
 const bul = a => `<ul class="b">${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
 function renderPanel() {
   const m = S.mode; let h = '';
-  if (m === 'overview') h = `<h2>One system, many parts.</h2>
-<p class="lead">Solar roofs, wind turbines, batteries, chargers and heat pumps don’t work on their own here. They share one cable network and one controller, and together they get more out of a single grid connection.</p>
+  if (m === 'overview') h = `<h2>Eén systeem, veel radertjes.</h2>
+<p class="lead">Zonnedaken, windturbines, batterijen, laadpalen en warmtepompen werken hier niet elk voor zich. Ze delen één kabelnet en één regelaar, en halen samen meer uit één netaansluiting.</p>
 <div class="qs">
-<button data-act="go" data-v="components"><em>1</em><div><b>What is it made of?</b><span>Six components and a controller</span></div></button>
-<button data-act="go" data-v="anatomy"><em>2</em><div><b>How does it fit together?</b><span>Take it apart in five layers</span></div></button>
-<button data-act="go" data-v="ems"><em>3</em><div><b>What does the controller do?</b><span>Three situations, with and without it</span></div></button></div>
-<h3>Reading the model</h3>${legend}
-<p class="note">An illustrative model of a fictional neighbourhood. The power figures are examples, not measurements.</p>`;
-  else if (m === 'components' && !S.sel) h = `<h2>The components</h2><p class="lead">Six components and a controller. Pick one here, in the model, or in the bar along the bottom.</p><div class="clist">${ORDER.map(c => `<button data-act="sel" data-v="${c}"><i></i><div><b>${CAT[c].n}</b><span>${CAT[c].role}</span></div><em>›</em></button>`).join('')}</div><h3>Also in the model</h3><div class="links">${Object.keys(CTX).map(c => `<button data-act="sel" data-v="${c}">${CTX[c].n}</button>`).join('')}</div>`;
+<button data-act="go" data-v="components"><em>1</em><div><b>Waar bestaat het uit?</b><span>Zes onderdelen en een regelaar</span></div></button>
+<button data-act="go" data-v="anatomy"><em>2</em><div><b>Hoe zit het in elkaar?</b><span>Haal het uit elkaar in vijf lagen</span></div></button>
+<button data-act="go" data-v="ems"><em>3</em><div><b>Wat doet de regelaar?</b><span>Drie situaties, met en zonder</span></div></button></div>
+<h3>Zo lees je het model</h3>${legend}
+<p class="note">Een illustratief model van een verzonnen wijk. De vermogens zijn voorbeelden, geen metingen.</p>`;
+  else if (m === 'components' && !S.sel) h = `<h2>De onderdelen</h2><p class="lead">Zes onderdelen en een regelaar. Kies er een hier, in het model of in de balk onderaan.</p><div class="clist">${ORDER.map(c => `<button data-act="sel" data-v="${c}"><i></i><div><b>${CAT[c].n}</b><span>${CAT[c].role}</span></div><em>›</em></button>`).join('')}</div><h3>Ook in het model</h3><div class="links">${Object.keys(CTX).map(c => `<button data-act="sel" data-v="${c}">${CTX[c].n}</button>`).join('')}</div>`;
   else if ((m === 'components' || m === 'anatomy') && S.sel) h = m === 'anatomy' ? anatomyPanel() : detailPanel(S.sel);
   else if (m === 'anatomy') h = anatomyPanel();
   else if (m === 'ems') h = emsPanel();
@@ -1198,35 +1198,35 @@ function renderPanel() {
 }
 function detailPanel(c) {
   const d = CAT[c];
-  if (!d) { const x = CTX[c]; return `<h2>${x.n}</h2><div class="role">${x.role}</div><p class="lead">${x.sys}</p>${c === 'net' ? '<p>Doing more within the same grid connection is the whole point: the controller and the batteries keep the demand on the grid below its limit.</p><div class="row"><button class="btn pri" data-act="go" data-v="ems">See it in the simulation</button></div>' : ''}<div class="row"><button class="btn" data-act="back">← Whole system</button></div>`; }
+  if (!d) { const x = CTX[c]; return `<h2>${x.n}</h2><div class="role">${x.role}</div><p class="lead">${x.sys}</p>${c === 'net' ? '<p>Meer doen binnen dezelfde netaansluiting is waar het om draait: de regelaar en de batterijen houden de vraag op het net onder de grens.</p><div class="row"><button class="btn pri" data-act="go" data-v="ems">Bekijk het in de simulatie</button></div>' : ''}<div class="row"><button class="btn" data-act="back">← Whole system</button></div>`; }
   const i = ORDER.indexOf(c), nx = ORDER[(i + 1) % ORDER.length];
   return `<h2>${d.n}</h2><div class="role">${d.role}</div><p class="lead">${d.sys}</p>
-<div class="mini"><div class="mt"><button data-act="mx" data-v="0" aria-pressed="${!S.miniAuto && S.miniT === 0}">Together</button><button data-act="mx" data-v="1" aria-pressed="${!S.miniAuto && S.miniT === 1}">Apart</button></div><div id="em-miniv">${miniSVG(c, S.miniXp, S.t)}</div></div>
+<div class="mini"><div class="mt"><button data-act="mx" data-v="0" aria-pressed="${!S.miniAuto && S.miniT === 0}">Samen</button><button data-act="mx" data-v="1" aria-pressed="${!S.miniAuto && S.miniT === 1}">Uit elkaar</button></div><div id="em-miniv">${miniSVG(c, S.miniXp, S.t)}</div></div>
 <p class="cap">${d.cap}</p>
-<h3>What it does</h3>${bul(d.b)}
-<h3>In the model</h3><p>${d.anim}</p>
-<h3>Connected to</h3><div class="links">${d.links.map(l => `<button data-act="sel" data-v="${l}"><i></i>${CAT[l].short || CAT[l].n}</button>`).join('')}</div>
-<div class="row">${c === 'ems' ? '<button class="btn pri" data-act="go" data-v="ems">Run the simulation</button>' : ''}<button class="btn" data-act="back">← Whole system</button><button class="btn${c === 'ems' ? '' : ' pri'}" data-act="sel" data-v="${nx}">Next: ${CAT[nx].short || CAT[nx].n} →</button></div>`;
+<h3>Wat het doet</h3>${bul(d.b)}
+<h3>In het model</h3><p>${d.anim}</p>
+<h3>Verbonden met</h3><div class="links">${d.links.map(l => `<button data-act="sel" data-v="${l}"><i></i>${CAT[l].short || CAT[l].n}</button>`).join('')}</div>
+<div class="row">${c === 'ems' ? '<button class="btn pri" data-act="go" data-v="ems">Start de simulatie</button>' : ''}<button class="btn" data-act="back">← Whole system</button><button class="btn${c === 'ems' ? '' : ' pri'}" data-act="sel" data-v="${nx}">Volgende: ${CAT[nx].short || CAT[nx].n} →</button></div>`;
 }
 function anatomyPanel() {
-  const rows = [...LAYERS].sort((a, b) => a.num - b.num).map(l => `<div class="lay${S.layF === l.k ? ' act' : ''}" data-act="layf" data-v="${l.k}"><em>${l.num}</em><div><b>${l.n}</b><span>${l.d}</span></div><input type="checkbox" class="sw" data-lay="${l.k}" ${S.lay[l.k] ? 'checked' : ''} aria-label="Show the ${l.n.toLowerCase()} layer"></div>`).join('');
+  const rows = [...LAYERS].sort((a, b) => a.num - b.num).map(l => `<div class="lay${S.layF === l.k ? ' act' : ''}" data-act="layf" data-v="${l.k}"><em>${l.num}</em><div><b>${l.n}</b><span>${l.d}</span></div><input type="checkbox" class="sw" data-lay="${l.k}" ${S.lay[l.k] ? 'checked' : ''} aria-label="Laag ${l.n.toLowerCase()} tonen"></div>`).join('');
   let sel = '';
-  if (S.sel) { const d = CAT[S.sel] || CTX[S.sel]; sel = `<h3>${d.n}</h3><div class="role">${d.role}</div><p>${d.sys}</p>${CAT[S.sel] ? `<p class="cap">Connected to: ${CAT[S.sel].links.map(l => CAT[l].short || CAT[l].n).join(', ')}. The lines between the layers show how.</p><div class="row"><button class="btn" data-act="detail" data-v="${S.sel}">More about this component</button><button class="btn" data-act="desel">Clear selection</button></div>` : ''}`; }
-  return `<h2>Take it apart</h2><p class="lead">Five layers, one system. Lift them apart and see how power and data run between them.</p>
-<div class="row" style="margin-top:4px"><button class="btn pri" data-act="explode">${S.xpT ? 'Put it back together' : 'Take it apart'}</button></div>
-<div class="em-layers">${rows}</div><p class="cap">Click a layer to highlight it, or switch layers on and off. Click a part in the model to follow its connections.</p>${sel}`;
+  if (S.sel) { const d = CAT[S.sel] || CTX[S.sel]; sel = `<h3>${d.n}</h3><div class="role">${d.role}</div><p>${d.sys}</p>${CAT[S.sel] ? `<p class="cap">Verbonden met: ${CAT[S.sel].links.map(l => CAT[l].short || CAT[l].n).join(', ')}. De lijnen tussen de lagen laten zien hoe.</p><div class="row"><button class="btn" data-act="detail" data-v="${S.sel}">Meer over dit onderdeel</button><button class="btn" data-act="desel">Selectie wissen</button></div>` : ''}`; }
+  return `<h2>Uit elkaar</h2><p class="lead">Vijf lagen, één systeem. Til ze van elkaar en zie hoe stroom en data ertussen lopen.</p>
+<div class="row" style="margin-top:4px"><button class="btn pri" data-act="explode">${S.xpT ? 'Weer in elkaar zetten' : 'Uit elkaar halen'}</button></div>
+<div class="em-layers">${rows}</div><p class="cap">Klik op een laag om hem uit te lichten, of zet lagen aan en uit. Klik op een onderdeel in het model om zijn verbindingen te volgen.</p>${sel}`;
 }
 function emsPanel() {
   const r = solve(SC[S.scen], S.ems);
-  return `<h2>The controller</h2><p class="lead">The energy management system (EMS) sees generation, storage and demand at once, and keeps deciding where the power goes.</p>
-<div class="seg" role="group" aria-label="Situation">${Object.keys(SC).map(k => `<button data-act="scen" data-v="${k}" aria-pressed="${S.scen === k}">${SC[k].n}</button>`).join('')}</div>
-<div class="tog"><div>Controller<span>Switch it off and see what happens</span></div><input type="checkbox" class="sw" id="em-emsT" ${S.ems ? 'checked' : ''} aria-label="Controller on or off"></div>
+  return `<h2>De regelaar</h2><p class="lead">Het energiemanagementsysteem (EMS) overziet opwek, opslag en verbruik tegelijk, en beslist steeds opnieuw waar de stroom heen gaat.</p>
+<div class="seg" role="group" aria-label="Situatie">${Object.keys(SC).map(k => `<button data-act="scen" data-v="${k}" aria-pressed="${S.scen === k}">${SC[k].n}</button>`).join('')}</div>
+<div class="tog"><div>Regelaar<span>Zet hem uit en kijk wat er gebeurt</span></div><input type="checkbox" class="sw" id="em-emsT" ${S.ems ? 'checked' : ''} aria-label="Regelaar aan of uit"></div>
 <div class="gauge">${gaugeSVG()}</div>
-<div class="alert${r.over ? ' w' : ''}">${r.over ? 'Overload: the demand on the grid is more than the connection can carry.' : r.grid < 0 ? 'The surplus flows back to the grid.' : 'Within the grid capacity.' + (r.evReq - r.ev > 1 ? ` The controller shares ${fmt(r.ev)} kW between the chargers instead of the ${fmt(r.evReq)} kW asked for.` : '')}</div>
+<div class="alert${r.over ? ' w' : ''}">${r.over ? 'Overbelast: de vraag op het net is groter dan de aansluiting aankan.' : r.grid < 0 ? 'Het overschot stroomt terug het net op.' : 'Binnen de netcapaciteit.' + (r.evReq - r.ev > 1 ? ` De regelaar verdeelt ${fmt(r.ev)} kW over de laadpalen in plaats van de gevraagde ${fmt(r.evReq)} kW.` : '')}</div>
 <p>${SCTXT[S.scen][S.ems ? 0 : 1]}</p>
 <div class="bars" id="em-bars"></div>
-<p class="sim">Simulated · indicative values</p>
-<h3>What the controller does</h3>${bul(CAT.ems.b)}`;
+<p class="sim">Gesimuleerd · indicatieve waarden</p>
+<h3>Wat de regelaar doet</h3>${bul(CAT.ems.b)}`;
 }
 function gaugeSVG() {
   const cx = 160, cy = 128, R0 = 100; let s = '';
@@ -1234,10 +1234,10 @@ function gaugeSVG() {
   const arcP = (p0, p1, r) => { const a = pt(p0, r), b = pt(p1, r); return `M${r2(a[0])} ${r2(a[1])}A${r} ${r} 0 ${p1 - p0 > 150 ? 1 : 0} 1 ${r2(b[0])} ${r2(b[1])}`; };
   s += `<path d="${arcP(0, 200, R0)}" fill="none" stroke="#E7E9EE" stroke-width="14" stroke-linecap="butt"/><path d="${arcP(100, 200, R0)}" fill="none" stroke="${WARN_W}" stroke-width="14"/><path d="${arcP(0, 100, R0)}" fill="none" stroke="${FLOW_U}" stroke-width="14"/>`;
   for (let p = 0; p <= 200; p += 10) { const M = p % 50 === 0, a = pt(p, R0 - 10), b = pt(p, R0 - (M ? 20 : 15)); s += `<line x1="${r2(a[0])}" y1="${r2(a[1])}" x2="${r2(b[0])}" y2="${r2(b[1])}" stroke="${p === 100 ? INK : M ? INK2 : '#aab0c2'}" stroke-width="${p === 100 ? 2.4 : M ? 1.6 : 1}"/>`; if (M) { const t = pt(p, R0 - 31); s += `<text x="${r2(t[0])}" y="${r2(t[1] + 4)}" text-anchor="middle" font-size="11" fill="${INK2}">${p}%</text>`; } }
-  const l = pt(100, R0 + 13); s += `<text x="${r2(l[0])}" y="${r2(l[1])}" text-anchor="middle" font-size="11" font-weight="600" fill="${INK}">grid capacity</text>`;
+  const l = pt(100, R0 + 13); s += `<text x="${r2(l[0])}" y="${r2(l[1])}" text-anchor="middle" font-size="11" font-weight="600" fill="${INK}">netcapaciteit</text>`;
   s += `<g id="em-ndl" transform="rotate(-120 ${cx} ${cy})"><path d="M${cx - 3.5} ${cy}L${cx} ${cy - R0 + 6}L${cx + 3.5} ${cy}Z" fill="${INK}"/></g><circle cx="${cx}" cy="${cy}" r="9" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="2.5" fill="${MK}"/>`;
-  s += `<text id="em-gv" x="${cx}" y="${cy + 84}" text-anchor="middle" font-size="24" font-weight="600" fill="${INK}">0 kW</text><text id="em-gs" x="${cx}" y="${cy + 102}" text-anchor="middle" font-size="12" fill="${INK2}">of a ${CAPKW} kW grid connection</text>`;
-  return `<svg viewBox="0 0 320 240" role="img" aria-label="Load on the grid connection">${s}</svg>`;
+  s += `<text id="em-gv" x="${cx}" y="${cy + 84}" text-anchor="middle" font-size="24" font-weight="600" fill="${INK}">0 kW</text><text id="em-gs" x="${cx}" y="${cy + 102}" text-anchor="middle" font-size="12" fill="${INK2}">van een netaansluiting van ${CAPKW} kW</text>`;
+  return `<svg viewBox="0 0 320 240" role="img" aria-label="Belasting van de netaansluiting">${s}</svg>`;
 }
 let gNeedle = -120;
 function gaugeUpdate(snap) {
@@ -1246,13 +1246,13 @@ function gaugeUpdate(snap) {
   gNeedle = snap ? tgt : gNeedle + (tgt - gNeedle) * .15;
   n.setAttribute('transform', `rotate(${r2(gNeedle)} 160 128)`);
   const v = root.querySelector('#em-gv'), s2 = root.querySelector('#em-gs');
-  v.textContent = g >= 0 ? `${fmt(g)} kW` : `${fmt(-g)} kW out`; v.setAttribute('fill', g > CAPKW + .5 ? WARN_T : INK);
-  s2.textContent = g >= 0 ? `of a ${CAPKW} kW grid connection` : 'exported to the grid';
+  v.textContent = g >= 0 ? `${fmt(g)} kW` : `${fmt(-g)} kW terug`; v.setAttribute('fill', g > CAPKW + .5 ? WARN_T : INK);
+  s2.textContent = g >= 0 ? `van een netaansluiting van ${CAPKW} kW` : 'teruggeleverd aan het net';
 }
 function barsUpdate() {
   const el = root.querySelector('#em-bars'); if (!el) return; const r = S.sv, mx = 460;
   const row = (n, v, cls = '', lab) => `<div class="bar"><span>${n}</span><div class="t"><i class="${cls}" style="width:${Math.min(100, Math.abs(v) / mx * 100).toFixed(1)}%"></i></div><b>${lab || fmt(v) + ' kW'}</b></div>`;
-  el.innerHTML = row('Solar', r.pv) + row('Wind', r.wind) + row('Buildings', r.bld, 'd') + row('Heat pumps', r.hp, 'd') + row('Charging', r.ev, 'd', `${fmt(r.ev)} kW`) + row(r.bat >= 0 ? 'Battery in' : 'Battery out', r.bat, '', `${fmt(Math.abs(r.bat))} kW`) + row('Battery level', S.soc, '', `${Math.round(S.soc)}%`).replace(/width:[\d.]+%/, `width:${S.soc.toFixed(1)}%`) + row(r.grid >= 0 ? 'From the grid' : 'To the grid', r.grid, r.grid > CAPKW + .5 ? 'o' : '', `${fmt(Math.abs(r.grid))} kW`);
+  el.innerHTML = row('Zon', r.pv) + row('Wind', r.wind) + row('Gebouwen', r.bld, 'd') + row('Warmtepompen', r.hp, 'd') + row('Laden', r.ev, 'd', `${fmt(r.ev)} kW`) + row(r.bat >= 0 ? 'Batterij in' : 'Batterij uit', r.bat, '', `${fmt(Math.abs(r.bat))} kW`) + row('Batterijlading', S.soc, '', `${Math.round(S.soc)}%`).replace(/width:[\d.]+%/, `width:${S.soc.toFixed(1)}%`) + row(r.grid >= 0 ? 'Van het net' : 'Naar het net', r.grid, r.grid > CAPKW + .5 ? 'o' : '', `${fmt(Math.abs(r.grid))} kW`);
 }
 
 panel.addEventListener('click', e => {

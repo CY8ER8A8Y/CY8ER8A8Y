@@ -17,23 +17,23 @@ export type Mode = 'ring-held' | 'carrier-held' | 'locked'
 export const MODES: { id: Mode; label: string; title: string; text: string; held: string }[] = [
   {
     id: 'ring-held',
-    label: 'Reduction',
-    title: 'Ring held still',
-    text: 'The planets roll around the fixed ring and drag the carrier with them — slower, stronger, same direction.',
+    label: 'Vertraging',
+    title: 'Ringwiel vastgezet',
+    text: 'De planeten rollen langs de vaste ring en nemen de drager mee: langzamer, krachtiger, zelfde draairichting.',
     held: 'ring',
   },
   {
     id: 'carrier-held',
-    label: 'Reverse',
-    title: 'Carrier held still',
-    text: 'The planets can only spin in place, so they push the ring around backwards.',
+    label: 'Achteruit',
+    title: 'Drager vastgezet',
+    text: 'De planeten kunnen alleen op hun plek draaien, en duwen de ring daardoor de andere kant op.',
     held: 'carrier',
   },
   {
     id: 'locked',
     label: 'Direct',
-    title: 'Everything locked',
-    text: 'Lock any two members and nothing can move relative to anything else. The whole set turns as one.',
+    title: 'Alles vergrendeld',
+    text: 'Zet twee delen aan elkaar vast en niets kan nog ten opzichte van de rest bewegen. De hele set draait als één geheel.',
     held: 'none',
   },
 ]

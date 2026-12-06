@@ -121,14 +121,14 @@ export function InfoPanel({
   const open = !!part || !!emptyHint
 
   return (
-    <aside className={`xp-panel ${open ? 'is-open' : ''}`} aria-label="Component information" aria-hidden={!open}>
+    <aside className={`xp-panel ${open ? 'is-open' : ''}`} aria-label="Informatie over het onderdeel" aria-hidden={!open}>
       {part ? (
         <div className="xp-panel__inner" key={part.id} aria-live="polite">
           <div className="xp-panel__top">
             <span className="label">
               <span className="label--ink">{String(index + 1).padStart(2, '0')}</span> / {String(parts.length).padStart(2, '0')}
             </span>
-            <button type="button" className="xp-panel__close" onClick={onClose} aria-label="Close component information" tabIndex={open ? 0 : -1}>
+            <button type="button" className="xp-panel__close" onClick={onClose} aria-label="Informatie sluiten" tabIndex={open ? 0 : -1}>
               {Icons.close}
             </button>
           </div>
@@ -136,13 +136,13 @@ export function InfoPanel({
           <p className="xp-panel__text">{part.description}</p>
           {part.spec && <p className="xp-panel__spec label">{part.spec}</p>}
           <div className="xp-panel__nav">
-            <button type="button" onClick={() => onStep(-1)} aria-label="Previous component" tabIndex={open ? 0 : -1}>
+            <button type="button" onClick={() => onStep(-1)} aria-label="Vorig onderdeel" tabIndex={open ? 0 : -1}>
               {Icons.prev}
             </button>
             <span className="xp-panel__progress" aria-hidden="true">
               <span style={{ width: `${((index + 1) / parts.length) * 100}%` }} />
             </span>
-            <button type="button" onClick={() => onStep(1)} aria-label="Next component" tabIndex={open ? 0 : -1}>
+            <button type="button" onClick={() => onStep(1)} aria-label="Volgend onderdeel" tabIndex={open ? 0 : -1}>
               {Icons.next}
             </button>
           </div>
@@ -152,7 +152,7 @@ export function InfoPanel({
           <div className="xp-panel__inner xp-panel__inner--empty">
             <p className="label">{emptyHint}</p>
             <button type="button" className="xp-panel__browse" onClick={() => onStep(1)} tabIndex={open ? 0 : -1}>
-              Browse components {Icons.next}
+              Blader door de onderdelen {Icons.next}
             </button>
           </div>
         )
@@ -170,9 +170,9 @@ export function ExperienceFrame({
   canvas,
   ready,
   poster,
-  exploreLabel = 'Explore inside',
-  assembleLabel = 'Close it up',
-  hint = 'Drag to explore',
+  exploreLabel = 'Kijk binnenin',
+  assembleLabel = 'Weer dicht',
+  hint = 'Sleep om te draaien',
   showExplore = true,
   showMotion = true,
   extraControls,
@@ -256,10 +256,10 @@ export function ExperienceFrame({
         {state.exploded ? (
           <>
             <span className="xp-hint__tap" aria-hidden="true" />
-            <span>Select any component</span>
+            <span>Kies een onderdeel</span>
             {parts.length > 0 && (
               <button type="button" className="xp-hint__browse" onClick={() => state.step(1)} tabIndex={hintVisible ? 0 : -1}>
-                or browse {Icons.next}
+                of blader {Icons.next}
               </button>
             )}
           </>
@@ -282,7 +282,7 @@ export function ExperienceFrame({
 
       {overlay}
 
-      <div className="xp-controls" role="toolbar" aria-label="3D view controls">
+      <div className="xp-controls" role="toolbar" aria-label="Bediening 3D-weergave">
         {showExplore && (
           <button
             type="button"
@@ -296,18 +296,18 @@ export function ExperienceFrame({
         )}
         {extraControls}
         <div className="xp-tools">
-          <IconButton label="Zoom in" onClick={() => zoomBy(0.82)}>
+          <IconButton label="Inzoomen" onClick={() => zoomBy(0.82)}>
             {Icons.plus}
           </IconButton>
-          <IconButton label="Zoom out" onClick={() => zoomBy(1.22)}>
+          <IconButton label="Uitzoomen" onClick={() => zoomBy(1.22)}>
             {Icons.minus}
           </IconButton>
-          <IconButton label="Reset view" onClick={state.reset}>
+          <IconButton label="Beeld herstellen" onClick={state.reset}>
             {Icons.reset}
           </IconButton>
           {showMotion && (
             <IconButton
-              label={state.motion ? 'Pause movement' : 'Play movement'}
+              label={state.motion ? 'Beweging pauzeren' : 'Beweging afspelen'}
               onClick={() => state.setMotion((m) => !m)}
               pressed={!state.motion}
             >

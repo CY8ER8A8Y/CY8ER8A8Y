@@ -9,9 +9,9 @@ import './Gearbox.css'
 const RPM = 60 / (Math.PI * 2)
 
 function formatRatio(r: number) {
-  if (Math.abs(r) < 1e-6) return 'held'
+  if (Math.abs(r) < 1e-6) return 'vast'
   const inv = 1 / r
-  return `1 : ${inv < 0 ? '−' : ''}${Math.abs(inv).toFixed(2).replace(/\.00$/, '')}`
+  return `1 : ${inv < 0 ? '−' : ''}${Math.abs(inv).toFixed(2).replace(/\.00$/, '').replace('.', ',')}`
 }
 
 /**
@@ -33,7 +33,7 @@ export default function GearboxExperience(props: ExperienceComponentProps) {
         const el = els.current[k]
         if (!el) continue
         const v = readout.current[k] * RPM
-        el.textContent = Math.abs(v) < 0.05 ? '0.0' : `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)}`
+        el.textContent = Math.abs(v) < 0.05 ? '0,0' : `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(1).replace('.', ',')}`
         el.dataset.dir = Math.abs(v) < 0.05 ? 'still' : v > 0 ? 'ccw' : 'cw'
       }
     }, 120)
@@ -41,9 +41,9 @@ export default function GearboxExperience(props: ExperienceComponentProps) {
   }, [props.active])
 
   const panel = (
-    <section className="gb-panel" aria-label="Gear set controls">
-      <p className="label">Hold still</p>
-      <div className="gb-modes" role="radiogroup" aria-label="Configuration">
+    <section className="gb-panel" aria-label="Bediening van de tandwielset">
+      <p className="label">Vastzetten</p>
+      <div className="gb-modes" role="radiogroup" aria-label="Configuratie">
         {MODES.map((m) => (
           <button
             key={m.id}
@@ -64,23 +64,23 @@ export default function GearboxExperience(props: ExperienceComponentProps) {
       <dl className="gb-readout">
         {(
           [
-            ['sun', 'Sun · input'],
-            ['carrier', 'Carrier'],
-            ['ring', 'Ring'],
+            ['sun', 'Zon · ingang'],
+            ['carrier', 'Planeetdrager'],
+            ['ring', 'Ringwiel'],
           ] as const
         ).map(([k, label]) => (
           <div key={k} className={current.held === k ? 'is-held' : ''}>
             <dt className="label">{label}</dt>
             <dd>
-              <span ref={(el) => void (els.current[k] = el)}>0.0</span>
-              <small>{current.held === k ? 'held' : 'rpm'}</small>
+              <span ref={(el) => void (els.current[k] = el)}>0,0</span>
+              <small>{current.held === k ? 'vast' : 'tpm'}</small>
             </dd>
           </div>
         ))}
       </dl>
       <div className="gb-foot">
         <label className="gb-speed">
-          <span className="label">Input speed</span>
+          <span className="label">Ingaand toerental</span>
           <input
             type="range"
             min={0}
@@ -88,11 +88,11 @@ export default function GearboxExperience(props: ExperienceComponentProps) {
             step={1}
             value={rpm}
             onChange={(e) => setRpm(Number(e.target.value))}
-            aria-valuetext={`${rpm} rpm`}
+            aria-valuetext={`${rpm} toeren per minuut`}
           />
         </label>
         <p className="gb-ratio">
-          <span className="label">Ratio</span>
+          <span className="label">Overbrenging</span>
           <strong>{formatRatio(output)}</strong>
         </p>
       </div>
@@ -112,8 +112,8 @@ export default function GearboxExperience(props: ExperienceComponentProps) {
       cameraDirection={[0.45, 0.95, 1]}
       shadowY={(exploded) => (exploded ? -3.4 : -1.4)}
       idleSway={0}
-      exploreLabel="Reveal layers"
-      assembleLabel="Close up"
+      exploreLabel="Lagen tonen"
+      assembleLabel="Dichtklappen"
       overlay={panel}
     >
       {({ motion }) => <GearboxModel mode={mode} speed={rpm / RPM} motion={motion} readout={readout} />}

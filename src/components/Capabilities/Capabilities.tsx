@@ -94,11 +94,11 @@ function Gear({ r, teeth, accent = false }: { r: number; teeth: number; accent?:
 }
 
 const ITEMS = [
-  { id: 'explore', verb: 'Explore', text: 'Rotate and inspect objects from every angle.' },
-  { id: 'discover', verb: 'Discover', text: 'Click components to reveal what they are and do.' },
-  { id: 'reveal', verb: 'Reveal', text: 'Expose the structures hidden inside.' },
-  { id: 'compare', verb: 'Compare', text: 'Switch between states, versions and configurations.' },
-  { id: 'experience', verb: 'Experience', text: 'See mechanisms and processes in motion.' },
+  { id: 'explore', verb: 'Draaien', text: 'Bekijk een object van alle kanten, alsof je het in je hand hebt.' },
+  { id: 'discover', verb: 'Aanklikken', text: 'Klik een onderdeel aan en lees wat het is en wat het doet.' },
+  { id: 'reveal', verb: 'Blootleggen', text: 'Haal de lagen eraf en zie wat er binnenin zit.' },
+  { id: 'compare', verb: 'Vergelijken', text: 'Schakel tussen toestanden, versies en uitvoeringen.' },
+  { id: 'experience', verb: 'Aanschouwen', text: 'Zie mechanismen en processen in beweging.' },
 ]
 
 export function Capabilities() {
@@ -106,10 +106,10 @@ export function Capabilities() {
     <section id="capabilities" className="section capabilities" tabIndex={-1} aria-labelledby="capabilities-title">
       <div className="section__index reveal">
         <span className="label label--ink">02</span>
-        <span className="label">Capabilities</span>
+        <span className="label">Mogelijkheden</span>
       </div>
       <h2 id="capabilities-title" className="section-heading capabilities__title reveal">
-        What can be <em>explored.</em>
+        Hoe de vork <em>in de steel zit.</em>
       </h2>
       <ol className="capabilities__list">
         {ITEMS.map((item, i) => (

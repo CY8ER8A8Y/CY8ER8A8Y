@@ -42,7 +42,7 @@ const mix = (a: string, b: string, t: number) => {
   const A = hx(a), B = hx(b)
   return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * sat(t)).toString(16).padStart(2, '0')).join('')
 }
-const fmt = (v: number, d = 1) => v.toFixed(d)
+const fmt = (v: number, d = 1) => v.toFixed(d).replace('.', ',')
 const LN = (a: V3, b: V3, c: string, w: number, ex = '') => {
   const p = P(...a), q = P(...b)
   return `<path d="M${f1(p[0])} ${f1(p[1])}L${f1(q[0])} ${f1(q[1])}" stroke="${c}" stroke-width="${w}" ${ex}/>`
@@ -70,19 +70,19 @@ function sun(t: number, si: number, oi: number) {
 /* ---------- the door ---------- */
 const SW = 0.045, TRL = 0.05, BRL = 0.075, FR = 0.055, FB = 0.03, OV = 0.05
 export const VARIANTS = [
-  { id: '2l', n: 2, name: '2-panel left', side: 'left', max: 4, price: '3,990', p: [1, 0] },
-  { id: '2r', n: 2, name: '2-panel right', side: 'right', max: 4, price: '3,990', p: [0, -1] },
-  { id: '3l', n: 3, name: '3-panel left', side: 'left', max: 6, price: '4,990', p: [1, 0, 0] },
-  { id: '3m', n: 3, name: '3-panel centre', side: 'centre', max: 6, price: '4,990', p: [0, -1, 0] },
-  { id: '3r', n: 3, name: '3-panel right', side: 'right', max: 6, price: '4,990', p: [0, 0, -1] },
-  { id: '4', n: 4, name: '4-panel', side: 'centre', max: 7, price: '5,990', p: [0, -1, 1, 0] },
+  { id: '2l', n: 2, name: '2-delig links', side: 'linker', max: 4, price: '3.990', p: [1, 0] },
+  { id: '2r', n: 2, name: '2-delig rechts', side: 'rechter', max: 4, price: '3.990', p: [0, -1] },
+  { id: '3l', n: 3, name: '3-delig links', side: 'linker', max: 6, price: '4.990', p: [1, 0, 0] },
+  { id: '3m', n: 3, name: '3-delig midden', side: 'middelste', max: 6, price: '4.990', p: [0, -1, 0] },
+  { id: '3r', n: 3, name: '3-delig rechts', side: 'rechter', max: 6, price: '4.990', p: [0, 0, -1] },
+  { id: '4', n: 4, name: '4-delig', side: 'middelste', max: 7, price: '5.990', p: [0, -1, 1, 0] },
 ] as const
 type Variant = (typeof VARIANTS)[number]
 const GLASS = [0.79, 0.71]
 export const COLOURS = [
-  { f: '#1d1e20', s: '#2c2e31', t: '#3b3e42', e: '#5b5f65', name: 'black' },
-  { f: '#383e42', s: '#464d53', t: '#59626a', e: '#7e8890', name: 'anthracite' },
-  { f: '#e9e7e0', s: '#d3d0c6', t: '#f7f6f1', e: '#b9b5aa', name: 'pure white' },
+  { f: '#1d1e20', s: '#2c2e31', t: '#3b3e42', e: '#5b5f65', name: 'zwart' },
+  { f: '#383e42', s: '#464d53', t: '#59626a', e: '#7e8890', name: 'antraciet' },
+  { f: '#e9e7e0', s: '#d3d0c6', t: '#f7f6f1', e: '#b9b5aa', name: 'zuiver wit' },
 ]
 
 interface Pane { x: number; y: number; mv: number; dr: number; d: number; hd: number }
@@ -178,12 +178,12 @@ const DEFS = `<pattern id="sp-pi" width="7" height="7" patternUnits="userSpaceOn
 <radialGradient id="sp-halo"><stop offset="0" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
 <filter id="sp-soft" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation=".9"/></filter>`
 
-const COMPASS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW']
+const COMPASS = ['noorden', 'noordoosten', 'oosten', 'zuidoosten', 'zuiden', 'zuidwesten', 'westen', 'noordwesten']
 const STEPS = [
-  '1 · The existing facade',
-  '2 · Door and window come out',
-  '3 · The steel door is lowered in',
-  '4 · Light falls deep into the room',
+  '1 · De bestaande gevel',
+  '2 · Deur en raam gaan eruit',
+  '3 · De stalen pui zakt op zijn plek',
+  '4 · Het licht valt diep de kamer in',
   '',
 ]
 
@@ -441,8 +441,8 @@ export function mountSchuifpui(root: HTMLElement) {
     DS.innerHTML = s
     const moving = V.p.filter((x) => x).length, fixed = V.n - moving, mp = pans.find((p) => p.mv)!
     q('detailList').innerHTML =
-      `<li><b>Outer track</b> — ${fixed} fixed ${fixed > 1 ? 'panels' : 'panel'} on support blocks.</li>` +
-      `<li><b>Inner track</b> — rollers under ${moving > 1 ? 'the two sliding panels, running in opposite directions' : 'the sliding panel'}, with handle. Moved now: <span class="num">${fmt(mp.d, 2)} m</span>.</li>`
+      `<li><b>Buitenrail</b> — ${fixed} ${fixed > 1 ? 'vaste panelen' : 'vast paneel'} op steunblokken.</li>` +
+      `<li><b>Binnenrail</b> — wieltjes onder ${moving > 1 ? 'de twee schuifpanelen, die tegen elkaar in lopen' : 'het schuifpaneel'}, met greep. Nu verschoven: <span class="num">${fmt(mp.d, 2)} m</span>.</li>`
   }
 
   /* ---------- readouts ---------- */
@@ -452,7 +452,7 @@ export function mountSchuifpui(root: HTMLElement) {
     return { b: { df: dfOf(b), ta: openArea(b), ar: lb.area, dp: lb.depth }, a: { df: dfOf(a), ta: openArea(a), ar: la.area, dp: la.depth } }
   }
   const variantName = () =>
-    V.n === 4 ? '4-panel sliding door, centre panels slide' : `${V.n}-panel sliding door, ${V.side} panel slides`
+    V.n === 4 ? '4-delige schuifpui, middelste panelen schuiven' : `${V.n}-delige schuifpui, ${V.side} paneel schuift`
 
   let seqOn = false, seqPhase = 0
   function readouts(r: ReturnType<typeof scene>) {
@@ -460,29 +460,29 @@ export function mountSchuifpui(root: HTMLElement) {
     q('dim').textContent = `${fmt(g.w, 2)} × ${fmt(g.h, 2)} m · ${ST.name}`
     q('vname').textContent = variantName()
     const pass = sg.filter((s) => s.T === 1).reduce((s, v) => s + v.x1 - v.x0, 0)
-    q('ro').innerHTML = `<b>${fmt(df)}%</b> daylight factor · sun ${sunIn(S) ? `<b>${fmt(lt.area)} m²</b>, ${fmt(lt.depth)} m deep` : '<b>not inside</b>'}`
+    q('ro').innerHTML = `<b>${fmt(df)}%</b> daglichtfactor · zon ${sunIn(S) ? `<b>${fmt(lt.area)} m²</b>, ${fmt(lt.depth)} m diep` : '<b>niet binnen</b>'}`
     const fs = sun(tg.t, tg.si, tg.oi)
     q('sunline').textContent =
       fs.alt > 0
-        ? `Sun ${Math.round(fs.alt / D2R)}° above the horizon, from the ${COMPASS[Math.round(fs.az / D2R / 45) % 8]}${sunIn(fs.S) ? '' : ' · not shining on this facade'}`
-        : 'Sun below the horizon'
+        ? `Zon ${Math.round(fs.alt / D2R)}° boven de horizon, vanuit het ${COMPASS[Math.round(fs.az / D2R / 45) % 8]}${sunIn(fs.S) ? '' : ' · schijnt niet op deze gevel'}`
+        : 'Zon onder de horizon'
     const k = stats(sg, S), ratio = k.a.df / k.b.df
     q('factor').textContent = '×' + fmt(ratio)
     const rows: [string, number, number, string][] = [
-      ['Daylight factor', k.b.df, k.a.df, '%'],
-      ['Glass and opening', k.b.ta, k.a.ta, ' m²'],
-      ['Sunlit floor', k.b.ar, k.a.ar, ' m²'],
-      ['Sun reaches', k.b.dp, k.a.dp, ' m'],
+      ['Daglichtfactor', k.b.df, k.a.df, '%'],
+      ['Glas en opening', k.b.ta, k.a.ta, ' m²'],
+      ['Bezonde vloer', k.b.ar, k.a.ar, ' m²'],
+      ['Zon reikt tot', k.b.dp, k.a.dp, ' m'],
     ]
     q('bars').innerHTML =
       rows
         .map(([l, b, a, u]) => {
           const mx = Math.max(b, a, 1e-6)
-          return `<div class="sp-bar"><div class="sp-bar__k"><span>${l}</span><b class="num">${fmt(b)}${u} → ${fmt(a)}${u}</b></div><div class="sp-bar__t"><span>before</span><div class="sp-bar__track"><i class="is-b" style="width:${((b / mx) * 100).toFixed(1)}%"></i></div></div><div class="sp-bar__t"><span>after</span><div class="sp-bar__track"><i class="is-a" style="width:${((a / mx) * 100).toFixed(1)}%"></i></div></div></div>`
+          return `<div class="sp-bar"><div class="sp-bar__k"><span>${l}</span><b class="num">${fmt(b)}${u} → ${fmt(a)}${u}</b></div><div class="sp-bar__t"><span>voor</span><div class="sp-bar__track"><i class="is-b" style="width:${((b / mx) * 100).toFixed(1)}%"></i></div></div><div class="sp-bar__t"><span>na</span><div class="sp-bar__track"><i class="is-a" style="width:${((a / mx) * 100).toFixed(1)}%"></i></div></div></div>`
         })
-        .join('') + (pass > 0.05 ? `<p class="sp-note num">Clear opening ${fmt(pass, 2)} m</p>` : '')
-    STEPS[4] = V.n === 4 ? '5 · Sliding: the two centre panels run outwards' : '5 · Sliding: the panel runs over the fixed one'
-    q('hint').textContent = seqOn ? STEPS[seqPhase] : st.m < 0.5 ? 'Press play to replace the facade' : 'Drag the door to slide it · ← → keys'
+        .join('') + (pass > 0.05 ? `<p class="sp-note num">Vrije doorgang ${fmt(pass, 2)} m</p>` : '')
+    STEPS[4] = V.n === 4 ? '5 · Schuiven: de twee middelste panelen lopen naar buiten' : '5 · Schuiven: het paneel loopt over het vaste deel'
+    q('hint').textContent = seqOn ? STEPS[seqPhase] : st.m < 0.5 ? 'Druk op afspelen om de gevel te vervangen' : 'Sleep aan de pui om hem te schuiven · ← → toetsen'
     detail(g)
   }
 
@@ -502,7 +502,7 @@ export function mountSchuifpui(root: HTMLElement) {
   }
   const setPlaying = (v: boolean) => {
     root.classList.toggle('is-playing', v)
-    playBtn.setAttribute('aria-label', v ? 'Simulation playing' : 'Play the before / after simulation')
+    playBtn.setAttribute('aria-label', v ? 'Simulatie speelt af' : 'Speel de voor-/na-simulatie af')
   }
   const touch = () => {
     touched = true
@@ -523,7 +523,7 @@ export function mountSchuifpui(root: HTMLElement) {
       f(b.dataset.v!)
     })
   const setPrice = () => {
-    q('price').textContent = `From €${V.price} incl. VAT and fitting · width 2 to ${V.max} m, height 2 to 2.8 m`
+    q('price').textContent = `Vanaf € ${V.price} incl. btw en montage · breedte 2 tot ${V.max} m, hoogte 2 tot 2,8 m`
   }
   setPrice()
   segment('variant', (v) => {

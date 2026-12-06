@@ -11,18 +11,18 @@ export function ProjectShowcase({ onOpen }: { onOpen: (id: string) => void }) {
     <section id="projects" className="section showcase" tabIndex={-1} aria-labelledby="projects-title">
       <div className="section__index reveal">
         <span className="label label--ink">01</span>
-        <span className="label">Selected projects</span>
+        <span className="label">Uit de werkplaats</span>
       </div>
 
       <header className="showcase__head">
         <h2 id="projects-title" className="section-heading reveal">
-          Selected work,
+          Geselecteerd werk,
           <br />
-          <em>opened up.</em>
+          <em>opengeschroefd.</em>
         </h2>
         <p className="showcase__intro reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
-          Client work and self-initiated concepts, each labelled for what it is. Every project opens as a live experience:
-          try it first, read about it after.
+          Opdrachten en eigen concepten, elk eerlijk gelabeld als wat het is. Ieder project opent als werkende ervaring:
+          eerst zelf proberen, daarna pas het verhaal.
         </p>
       </header>
 
@@ -44,20 +44,20 @@ function Exhibit({ project, index, onOpen }: { project: Project; index: number; 
 
   return (
     <article className={`exhibit exhibit--${project.layout}`} aria-labelledby={`${project.id}-title`}>
-      <button type="button" className="exhibit__figure reveal" onClick={open} aria-label={href ? `${project.title} — open the case` : `Open ${project.title} — interactive experience`}>
+      <button type="button" className="exhibit__figure reveal" onClick={open} aria-label={href ? `${project.title} — open de case` : `Open ${project.title} — interactieve ervaring`}>
         <img src={project.preview} alt={project.previewAlt} loading="lazy" decoding="async" />
         <span className="exhibit__fig label" aria-hidden="true">
-          Fig. {n}
+          Prent {n}
         </span>
         <span className="exhibit__live" aria-hidden="true">
           <span className="exhibit__live-dot" />
-          Interactive
+          Interactief
         </span>
         <span className="exhibit__open" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
             <path d="M7 17 17 7M9 7h8v8" />
           </svg>
-          Explore
+          Openmaken
         </span>
       </button>
 
@@ -72,7 +72,7 @@ function Exhibit({ project, index, onOpen }: { project: Project; index: number; 
         </h3>
         <p className="exhibit__subtitle">{project.subtitle}</p>
         <p className="exhibit__desc">{project.description}</p>
-        <ul className="exhibit__tags" aria-label="What you can do">
+        <ul className="exhibit__tags" aria-label="Wat je kunt doen">
           {project.interactions.map((t) => (
             <li key={t} className="label">
               {t}
@@ -91,16 +91,16 @@ function Exhibit({ project, index, onOpen }: { project: Project; index: number; 
                   navigate(href)
                 }}
               >
-                View case
+                Bekijk de case
                 <span aria-hidden="true">→</span>
               </a>
               <button type="button" className="exhibit__cta exhibit__cta--quiet" onClick={() => onOpen(project.id)}>
-                Quick look
+                Even gluren
               </button>
             </>
           ) : (
             <button type="button" className="exhibit__cta" onClick={open}>
-              Open experience
+              Open de ervaring
               <span aria-hidden="true">→</span>
             </button>
           )}

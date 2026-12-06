@@ -24,14 +24,14 @@ export function CaseStudy({ project }: { project: Project }) {
   return (
     <>
       <a className="skip-link" href="#case-live">
-        Skip to the live experience
+        Direct naar de live ervaring
       </a>
       <header className="case-bar">
-        <a href={homeHref()} onClick={linkHandler(homeHref())} aria-label="WEN — home">
+        <a href={homeHref()} onClick={linkHandler(homeHref())} aria-label="WEN — naar de voorpagina">
           <Wordmark />
         </a>
         <a className="case-bar__back" href={homeHref('projects')} onClick={linkHandler(homeHref('projects'))}>
-          <span aria-hidden="true">←</span> All work
+          <span aria-hidden="true">←</span> Al het werk
         </a>
       </header>
 
@@ -52,11 +52,11 @@ export function CaseStudy({ project }: { project: Project }) {
           <p className="case-hero__desc">{project.description}</p>
         </section>
 
-        <section id="case-live" className="case-live" aria-label="Live experience" tabIndex={-1}>
+        <section id="case-live" className="case-live" aria-label="Live ervaring" tabIndex={-1}>
           <div className="case-live__bar">
             <p className="label">
               <span className="case-live__dot" aria-hidden="true" />
-              <span className="label--ink">Live</span> — try it first
+              <span className="label--ink">Live</span> — eerst zelf proberen
             </p>
             {project.experience.instructions && (
               <p className="label case-live__how">{project.experience.instructions.join('  ·  ')}</p>
@@ -70,7 +70,7 @@ export function CaseStudy({ project }: { project: Project }) {
         <section className="case-intro case-grid">
           <dl className="case-facts reveal">
             <div>
-              <dt className="label">Role</dt>
+              <dt className="label">Rol</dt>
               <dd>{cs.role}</dd>
             </div>
             {cs.facts.map((f) => (
@@ -102,7 +102,7 @@ export function CaseStudy({ project }: { project: Project }) {
         <section className="case-wild" aria-labelledby="case-wild-title">
           <div className="case-wild__head case-grid">
             <p className="label case-chapter__n reveal">
-              <span className="label--ink">In use</span>
+              <span className="label--ink">In gebruik</span>
             </p>
             <h2 id="case-wild-title" className="section-heading case-wild__title reveal">
               {cs.integration.heading}
@@ -111,7 +111,7 @@ export function CaseStudy({ project }: { project: Project }) {
               <p>{cs.integration.intro}</p>
               {cs.integration.liveUrl && (
                 <a className="case-wild__live" href={cs.integration.liveUrl} target="_blank" rel="noreferrer">
-                  See it live <span aria-hidden="true">↗</span>
+                  Bekijk het live <span aria-hidden="true">↗</span>
                 </a>
               )}
             </div>
@@ -123,8 +123,8 @@ export function CaseStudy({ project }: { project: Project }) {
           </div>
         </section>
 
-        <nav className="case-next" aria-label="Next project">
-          <p className="label">Next</p>
+        <nav className="case-next" aria-label="Volgend project">
+          <p className="label">Volgende</p>
           <a
             href={next.caseStudy ? caseHref(next.id) : homeHref('projects')}
             onClick={linkHandler(next.caseStudy ? caseHref(next.id) : homeHref('projects'))}
@@ -153,13 +153,13 @@ function Shot({ shot, index, projectId }: { shot: CaseShot; index: number; proje
   const screen = ready ? (
     <img src={shot.src!} alt={shot.alt} loading="lazy" decoding="async" onError={() => setFailed(true)} />
   ) : (
-    <div className="shot__empty" role="img" aria-label={`Placeholder: ${shot.alt}`}>
+    <div className="shot__empty" role="img" aria-label={`Plaatshouder: ${shot.alt}`}>
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
         <rect x="3.5" y="5" width="17" height="14" rx="2" />
         <circle cx="9" cy="10" r="1.6" />
         <path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5" />
       </svg>
-      <span className="label">Screenshot to follow</span>
+      <span className="label">Schermafbeelding volgt</span>
       {import.meta.env.DEV && <span className="shot__dev">public{hintPath}</span>}
     </div>
   )
@@ -184,7 +184,7 @@ function Shot({ shot, index, projectId }: { shot: CaseShot; index: number; proje
         <div className="shot__photo">{screen}</div>
       )}
       <figcaption>
-        <span className="label label--ink">Fig. {String(index + 1).padStart(2, '0')}</span> {shot.caption}
+        <span className="label label--ink">Prent {String(index + 1).padStart(2, '0')}</span> {shot.caption}
       </figcaption>
     </figure>
   )

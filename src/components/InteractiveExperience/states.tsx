@@ -1,6 +1,6 @@
 import type { Experience } from '../../experiences/types'
 
-export function ExperienceLoading({ poster, label = 'Loading experience' }: { poster?: string; label?: string }) {
+export function ExperienceLoading({ poster, label = 'Ervaring laden' }: { poster?: string; label?: string }) {
   return (
     <div className="ie-loading" role="status">
       {poster && <img className="ie-loading__poster" src={poster} alt="" aria-hidden="true" decoding="async" />}
@@ -25,8 +25,8 @@ export function ExperienceFallback({
 }) {
   const text =
     reason === 'webgl'
-      ? (experience.fallback?.text ?? 'This interactive experience needs WebGL, which is not available in this browser.')
-      : 'Something went wrong while loading this experience.'
+      ? (experience.fallback?.text ?? 'Deze interactieve ervaring heeft WebGL nodig, en dat ontbreekt in deze browser.')
+      : 'Er ging iets mis bij het laden van deze ervaring.'
   return (
     <div className="ie-fallback">
       {poster && <img className="ie-fallback__poster" src={poster} alt={title} decoding="async" />}
@@ -35,7 +35,7 @@ export function ExperienceFallback({
         <p>{text}</p>
         {experience.fallback?.href && (
           <a className="ie-fallback__link" href={experience.fallback.href} target="_blank" rel="noreferrer">
-            {experience.fallback.hrefLabel ?? 'Watch instead'} ↗
+            {experience.fallback.hrefLabel ?? 'Bekijk de video'} ↗
           </a>
         )}
       </div>

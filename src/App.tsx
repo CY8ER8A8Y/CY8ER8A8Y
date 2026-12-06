@@ -53,7 +53,7 @@ function Site() {
   return (
     <>
       <a className="skip-link" href="#projects">
-        Skip to projects
+        Direct naar het werk
       </a>
       <main id="top">
         <HeroExperience paused={!!openProject} />

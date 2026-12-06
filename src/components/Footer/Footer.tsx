@@ -13,9 +13,9 @@ export function Footer() {
         <p className="footer__note">
           © {new Date().getFullYear()} {siteConfig.personName} — {siteConfig.tagline}
         </p>
-        <p className="footer__note">Every project is labelled as client work or a self-initiated concept.</p>
+        <p className="footer__note">Elk project is gelabeld als opdracht of als eigen concept.</p>
         <button type="button" className="footer__top label label--ink" onClick={() => scrollToSection('home')}>
-          Back to top ↑
+          Terug naar boven ↑
         </button>
       </div>
     </footer>
