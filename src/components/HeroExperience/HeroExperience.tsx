@@ -3,7 +3,6 @@ import { getProject } from '../../data/projects'
 import { siteConfig } from '../../data/siteConfig'
 import { useInView } from '../../hooks/useInView'
 import { InteractiveExperience } from '../InteractiveExperience/InteractiveExperience'
-import { TileCorners } from '../Delft/Delft'
 import { Wordmark } from '../Wordmark'
 import './HeroExperience.css'
 
@@ -26,10 +25,6 @@ export function HeroExperience({ paused }: { paused: boolean }) {
           Independent practice <span aria-hidden="true">·</span> {siteConfig.location}
         </p>
       </header>
-
-      <span className="hero__frame" aria-hidden="true">
-        <TileCorners />
-      </span>
 
       <div className="hero__stage">
         {project && (
