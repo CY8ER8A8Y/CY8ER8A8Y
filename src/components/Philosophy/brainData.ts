@@ -151,26 +151,26 @@ export interface Mode {
 /** One mode per rung of the ladder. Levels are schematic (0–1). */
 export const MODES: Mode[] = [
   {
-    key: 'lezen',
-    title: 'Lezen',
-    text: 'Je klant leest. Ogen en taalgebieden doen het werk. Hij snapt de woorden, maar ziet je product nog niet voor zich.',
-    act: { visual: 0.6, language: 1, prefrontal: 0.35, hippocampus: 0.2 },
+    key: 'tekst',
+    title: 'Alleen tekst',
+    text: 'Je klant leest een beschrijving. Ogen en taalgebieden doen het werk. Hij snapt de woorden, maar ziet je product nog niet voor zich.',
+    act: { visual: 0.55, language: 1, prefrontal: 0.35, hippocampus: 0.2 },
   },
   {
-    key: 'kijken',
-    title: 'Kijken',
-    text: 'Je klant kijkt. Ogen en oren krijgen meer te doen, maar hij zit achterover. Jij bepaalt het tempo, hij scrolt door.',
-    act: { visual: 1, motion: 1, ventral: 0.6, auditory: 0.85, language: 0.5, hippocampus: 0.25 },
+    key: 'fotos',
+    title: "Foto's met tekst",
+    text: 'De gewone productpagina. Je klant herkent het product en leest erover. Maar een foto laat één kant zien, van buiten, en hij kan er niet omheen lopen.',
+    act: { visual: 0.9, ventral: 0.85, language: 0.7, prefrontal: 0.35, hippocampus: 0.25 },
   },
   {
-    key: 'schema',
-    title: 'Een schema',
-    text: 'Je klant puzzelt. Zijn ruimtelijk inzicht doet mee: wat zit waar. Maar zijn handen liggen stil, en het blijft jouw product.',
-    act: { visual: 0.9, ventral: 0.6, dorsal: 0.65, prefrontal: 0.55, language: 0.3, hippocampus: 0.3 },
+    key: 'video',
+    title: 'Productvideo',
+    text: 'Je klant kijkt. Beweging en geluid zetten meer aan het werk, maar hij zit achterover. Jij bepaalt wat hij ziet en in welk tempo.',
+    act: { visual: 1, motion: 1, ventral: 0.7, auditory: 0.85, language: 0.5, hippocampus: 0.25 },
   },
   {
     key: 'doen',
-    title: 'Zelf doen',
+    title: 'Zelf uit elkaar halen',
     text: 'Je klant doet het zelf. Hij kiest, grijpt, draait en kijkt erin. Een groot deel van zijn brein werkt mee, de hippocampus knoopt het samen, en je product voelt al een beetje als het zijne.',
     act: {
       visual: 1,

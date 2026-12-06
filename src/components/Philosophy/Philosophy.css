@@ -53,8 +53,16 @@
   letter-spacing: -0.01em;
 }
 
-.philosophy__ladder {
+.philosophy__picker {
   grid-column: 6 / span 7;
+}
+
+.philosophy__pick {
+  margin-bottom: 14px;
+  color: #b9c9f4;
+}
+
+.philosophy__ladder {
   border-top: 1px solid var(--line);
 }
 
@@ -67,62 +75,124 @@
   box-sizing: border-box;
   width: 100%;
   cursor: pointer;
-  position: relative;
-  display: flex;
-  align-items: baseline;
-  gap: 24px;
-  padding: 18px 0;
-  font-family: var(--font-serif);
-  font-size: clamp(26px, 3vw, 42px);
-  line-height: 1.1;
+  display: grid;
+  grid-template-columns: 18px auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 14px 18px 4px;
+  color: var(--ink-2);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.philosophy__radio {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(246, 246, 241, 0.55);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.philosophy__no {
   color: var(--ink-3);
 }
 
-.philosophy__ladder s {
-  text-decoration-thickness: 1px;
-  text-decoration-color: rgba(246, 246, 241, 0.5);
+.philosophy__scenario {
+  display: grid;
+  gap: 4px;
 }
 
-.philosophy__ladder .is-answer button {
+.philosophy__stitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.6vw, 36px);
+  line-height: 1.1;
+}
+
+.philosophy__tag {
+  padding: 3px 7px;
+  border: 1px solid rgba(246, 246, 241, 0.35);
+  border-radius: 2px;
   color: var(--paper);
+  font-style: normal;
+  transform: translateY(-4px);
+}
+
+.philosophy__sub {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.philosophy__seen {
+  color: #b9c9f4;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.philosophy__ladder .is-answer .philosophy__stitle {
   font-style: italic;
 }
 
-.philosophy__ladder .is-answer .label {
-  color: #b9c9f4;
+.philosophy__ladder button:hover {
+  background: rgba(246, 246, 241, 0.06);
+  color: var(--paper);
 }
 
-.philosophy__close p {
-  max-width: 22ch;
+.philosophy__ladder button:hover .philosophy__radio {
+  border-color: #f6f6f1;
+}
+
+.philosophy__ladder button[aria-pressed='true'] {
+  background: rgba(246, 246, 241, 0.09);
+  color: var(--paper);
+}
+
+.philosophy__ladder button[aria-pressed='true'] .philosophy__radio {
+  border-color: #f6f6f1;
+  background: #f6f6f1;
+  box-shadow: 0 0 0 3px #1d3587 inset, 0 0 16px 3px rgba(246, 246, 241, 0.4);
+}
+
+.philosophy__ladder button[aria-pressed='true'] .philosophy__sub {
+  color: var(--ink-2);
+}
+
+.philosophy__ladder button[aria-pressed='true'] .philosophy__seen {
+  opacity: 1;
+}
+
+.philosophy__ladder button:focus-visible {
+  outline: 2px solid #b9c9f4;
+  outline-offset: 2px;
 }
 
 .philosophy__close {
-  width: fit-content;
-  max-width: 100%;
+  max-width: 660px;
   margin-top: clamp(80px, 11vw, 160px);
   margin-left: auto;
-  font-size: clamp(24px, 2.6vw, 36px);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-}
-
-.philosophy__close em {
-  font-family: var(--font-serif);
-  font-size: 1.12em;
 }
 
 @media (max-width: 820px) {
   .philosophy__copy,
-  .philosophy__ladder {
+  .philosophy__picker {
     grid-column: 1 / -1;
   }
 
-  .philosophy__ladder {
+  .philosophy__picker {
     margin-top: 32px;
   }
 
   .philosophy__ladder button {
-    gap: 16px;
+    grid-template-columns: 16px 1fr;
+    gap: 6px 14px;
+    padding-right: 8px;
+  }
+
+  .philosophy__no,
+  .philosophy__seen {
+    display: none;
   }
 
   .philosophy__close {
@@ -137,55 +207,10 @@
   color: #1d3587;
 }
 
-/* The ladder doubles as the control for the brain model below. */
-.philosophy__ladder button {
-  transition: color 0.3s ease, padding 0.3s ease;
-}
-
-.philosophy__ladder button::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  margin-top: -5px;
-  border-radius: 50%;
-  background: #f6f6f1;
-  box-shadow: 0 0 18px 4px rgba(246, 246, 241, 0.45);
-  transform: scale(0);
-  transition: transform 0.3s ease;
-}
-
-.philosophy__ladder button:hover {
-  color: rgba(246, 246, 241, 0.75);
-}
-
-.philosophy__ladder button[aria-pressed='true'] {
-  color: var(--paper);
-  padding-left: 30px;
-}
-
-.philosophy__ladder button[aria-pressed='true']::before {
-  transform: scale(1);
-}
-
-.philosophy__ladder button:focus-visible {
-  outline: 2px solid #b9c9f4;
-  outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .philosophy__ladder button,
-  .philosophy__ladder button::before {
-    transition: none;
-  }
-}
-
 /* Close: statement plus a way through to contact. */
 .philosophy__close {
   display: grid;
-  gap: 28px;
+  gap: 22px;
   justify-items: start;
 }
 
@@ -291,6 +316,35 @@
 
 @media (prefers-reduced-motion: reduce) {
   .philosophy__cta {
+    transition: none;
+  }
+}
+
+.philosophy__mission {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 4vw, 58px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  max-width: 16ch;
+}
+
+.philosophy__mission em {
+  font-size: 1em;
+  color: #b9c9f4;
+}
+
+.philosophy__close .philosophy__honest {
+  max-width: 44ch;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .philosophy__ladder button,
+  .philosophy__radio,
+  .philosophy__seen {
     transition: none;
   }
 }

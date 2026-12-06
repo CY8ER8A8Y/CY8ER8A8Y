@@ -5,7 +5,12 @@ import { BrainLab } from './BrainLab'
 import './Philosophy.css'
 import './Brain.css'
 
-const ALTERNATIVES = ['Beschrijf het.', 'Maak er een filmpje van.', 'Teken er nog een schema bij.']
+const SCENARIOS = [
+  { title: 'Alleen tekst', sub: 'Een beschrijving van je product.' },
+  { title: "Productfoto's met tekst", sub: 'De gewone productpagina.', tag: 'Meest gebruikt' },
+  { title: 'Een productvideo', sub: 'Je product in beweging, jij bepaalt het tempo.' },
+  { title: 'Laat ze het zelf uit elkaar halen', sub: 'Interactief 3D. Dit is wat ik maak.' },
+]
 const ANSWER = 3
 
 const STEPS = [
@@ -68,25 +73,38 @@ export function Philosophy() {
             Tekst en foto's spreken maar een paar hersengebieden aan. Een product dat je zelf kunt draaien, openen en uit
             elkaar halen, zet er veel meer aan het werk.
           </p>
-          <p>Kies hiernaast hoe jij je product nu laat zien, en kijk wat er in het hoofd van je klant gebeurt.</p>
+          <p>Kies een scenario: hoe laat jij je product nu zien? Daaronder zie je wat er in het hoofd van je klant gebeurt.</p>
         </div>
 
-        <ol ref={ladder} className="philosophy__ladder" aria-label="Manieren om iets uit te leggen. Kies er een om het model hieronder te veranderen.">
-          {ALTERNATIVES.map((a, i) => (
-            <li key={a} className="reveal" style={{ ['--reveal-delay' as string]: `${i * 120}ms` }}>
-              <button type="button" aria-pressed={mode === i} onClick={() => pick(i)}>
-                <span className="label">{String(i + 1).padStart(2, '0')}</span>
-                <s>{a}</s>
-              </button>
-            </li>
-          ))}
-          <li className="is-answer reveal" style={{ ['--reveal-delay' as string]: '420ms' }}>
-            <button type="button" aria-pressed={mode === ANSWER} onClick={() => pick(ANSWER)}>
-              <span className="label">04</span>
-              <span>Of laat mensen het zelf uit elkaar halen.</span>
-            </button>
-          </li>
-        </ol>
+        <div className="philosophy__picker">
+          <p className="philosophy__pick label reveal" id="scenario-label">
+            Vier scenario's · tik er een aan
+          </p>
+          <ol ref={ladder} className="philosophy__ladder" aria-labelledby="scenario-label">
+            {SCENARIOS.map((s, i) => (
+              <li
+                key={s.title}
+                className={`reveal${i === ANSWER ? ' is-answer' : ''}`}
+                style={{ ['--reveal-delay' as string]: `${i * 110}ms` }}
+              >
+                <button type="button" aria-pressed={mode === i} onClick={() => pick(i)}>
+                  <span className="philosophy__radio" aria-hidden="true" />
+                  <span className="label philosophy__no">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="philosophy__scenario">
+                    <span className="philosophy__stitle">
+                      {s.title}
+                      {s.tag && <span className="philosophy__tag label">{s.tag}</span>}
+                    </span>
+                    <span className="philosophy__sub">{s.sub}</span>
+                  </span>
+                  <span className="philosophy__seen label" aria-hidden="true">
+                    In beeld ↓
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
 
       <BrainLab mode={mode} />
@@ -112,9 +130,14 @@ export function Philosophy() {
       </div>
 
       <div className="philosophy__close reveal">
-        <p>
-          Ik maak interactieve 3D-ervaringen die de <em>binnenkant van jouw product</em> tastbaar maken. Het oogt
-          breekbaar, maar je klant mag er gerust aankomen.
+        <p className="label">Mijn missie</p>
+        <p className="philosophy__mission">
+          De afstand tussen product en klant <em>digitaal verkleinen.</em>
+        </p>
+        <p className="philosophy__honest">
+          Niets gaat boven het echte product in je handen, of een goed gesprek in de showroom. Dat wil ik niet
+          vervangen. Ik zorg dat je klant online al zo dichtbij komt, dat hij die afspraak ook echt wil maken, en
+          weet wat hij komt vasthouden.
         </p>
         <button
           type="button"
