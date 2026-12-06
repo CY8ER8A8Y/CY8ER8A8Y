@@ -1,0 +1,271 @@
+/* Brain network figure in the Philosophy section (cobalt background). */
+.brain {
+  margin-top: clamp(64px, 9vw, 120px);
+}
+
+.brain__layout {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.brain__fig {
+  grid-column: 1 / span 8;
+  position: relative;
+  height: clamp(420px, 64vh, 660px);
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse 60% 55% at 50% 52%, rgba(246, 246, 241, 0.06), transparent 70%);
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.brain__fig:active {
+  cursor: grabbing;
+}
+
+.brain__fig:focus-visible {
+  outline: 2px solid #b9c9f4;
+  outline-offset: 4px;
+}
+
+.brain__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.brain__fig.is-ready .brain__canvas {
+  opacity: 1;
+}
+
+.brain__plate {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  line-height: 1.7;
+  pointer-events: none;
+}
+
+.brain__plate-mode {
+  color: var(--paper);
+}
+
+.brain__hint {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
+  pointer-events: none;
+}
+
+.brain__hint-live {
+  color: var(--paper);
+}
+
+.brain__nogl {
+  position: absolute;
+  inset: auto 18px 18px;
+  max-width: 34ch;
+  color: var(--ink-2);
+}
+
+/* Floating name tag; the engine moves it over the hovered region. */
+.brain__tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.brain__tag[data-show] {
+  opacity: 1;
+}
+
+.brain__tag {
+  margin: -38px 0 0 14px;
+  padding: 5px 9px;
+  background: #f6f6f1;
+  color: #1d3587;
+  border-radius: 2px;
+}
+
+/* Panel */
+.brain__panel {
+  grid-column: 9 / span 4;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brain__count {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+
+.brain__count b {
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  font-size: 64px;
+  line-height: 0.9;
+  color: var(--paper);
+  min-width: 1.1ch;
+}
+
+.brain__mode-text {
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--paper);
+  min-height: 5.8em;
+}
+
+.brain__regions {
+  border-top: 1px solid var(--line);
+}
+
+.brain__regions li {
+  display: grid;
+  grid-template-columns: 1fr 72px;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink-3);
+  cursor: default;
+  transition: color 0.3s ease;
+}
+
+.brain__regions li.is-low {
+  color: var(--ink-2);
+}
+
+.brain__regions li.is-on,
+.brain__regions li.is-hover {
+  color: var(--paper);
+}
+
+.brain__meter {
+  height: 3px;
+  background: rgba(246, 246, 241, 0.12);
+  overflow: hidden;
+}
+
+.brain__meter i {
+  display: block;
+  height: 100%;
+  background: #f6f6f1;
+  transform-origin: left center;
+  transition: transform 0.6s ease;
+}
+
+.brain__info {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  min-height: 4.5em;
+}
+
+.brain__info b {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+/* Sources */
+.brain__sources {
+  margin-top: 22px;
+  max-width: 76ch;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.brain__sources summary {
+  cursor: pointer;
+  list-style: none;
+  color: var(--paper);
+}
+
+.brain__sources summary::-webkit-details-marker {
+  display: none;
+}
+
+.brain__sources summary::after {
+  content: ' +';
+}
+
+.brain__sources[open] summary::after {
+  content: ' −';
+}
+
+.brain__sources summary .label {
+  margin-right: 10px;
+}
+
+.brain__sources p {
+  margin-top: 14px;
+}
+
+.brain__sources ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.brain__sources li {
+  display: grid;
+  gap: 2px;
+}
+
+.brain__sources a {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: rgba(246, 246, 241, 0.4);
+  text-underline-offset: 3px;
+}
+
+.brain__sources a:hover {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 960px) {
+  .brain__fig {
+    grid-column: 1 / -1;
+    height: clamp(340px, 82vw, 520px);
+  }
+
+  .brain__panel {
+    grid-column: 1 / -1;
+  }
+
+  .brain__regions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+
+  .brain__regions li {
+    grid-template-columns: 1fr 40px;
+  }
+
+  .brain__mode-text,
+  .brain__info {
+    min-height: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brain__canvas,
+  .brain__meter i,
+  .brain__regions li {
+    transition: none;
+  }
+}
