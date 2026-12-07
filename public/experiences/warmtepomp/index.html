@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warmtepomp opengewerkt</title>
+<link rel="preload" href="inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
+<style>
+/* Self-hosted (no Google Fonts): Inter Tight variable, also used where Inter was asked for. */
+@font-face{font-family:"Inter Tight";src:url(inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Inter;src:url(inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root.embed .top{display:none}:root.embed .wrap{padding-top:14px}
+#theme{display:none}
+/* VOICE  calm, exact, reassuring: a product breakdown for a homeowner who fears the verbouwing
+   IDEA   an architect's presentation model on a plinth that opens up like a Russian doll
+   PICTURE isometric house: walls go X-ray, floors and roof lift apart, the installer's parts inside
+   COLOUR slate shell, emerald heat pump, coral warm water, cyan cooler water, amber tap water, violet insulation
+   TYPE / LAYOUT Inter Tight titles, Inter body, tabular readouts; figure card + dock, panel beside (stacks < 1100px) */
+:root{color-scheme:light dark;
+--bg:light-dark(#e8ecf1,#0a0e15);--card:light-dark(#f7f9fb,#0f141d);--ink:light-dark(#0f1720,#e7ecf3);--mute:light-dark(#5a6676,#94a1b3);
+--line:light-dark(#d3dae3,#222b39);--chip:light-dark(#ffffff,#161d29);--glass:light-dark(rgba(255,255,255,.72),rgba(18,24,35,.74));
+--edge:light-dark(rgba(30,41,59,.5),rgba(2,5,10,.8));--hl:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16));--faint:light-dark(rgba(30,41,59,.18),rgba(255,255,255,.07));
+--lit:light-dark(#0b1016,#ffffff);--shadow:light-dark(rgba(30,41,59,.28),rgba(0,0,0,.7));
+--shell:#94A3B8;--hp:#10B981;--sup:#F97316;--ret:#0EA5E9;--dhw:#F59E0B;--ins:#8B5CF6;--gas:light-dark(#8b95a3,#6b7482)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.cool{--sup:#0EA5E9;--ret:#F97316}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px max(2vw,14px) 10px;max-width:1700px;margin:0 auto}
+.top h1{font-size:clamp(22px,2.4vw,32px);font-weight:700;letter-spacing:-.02em}
+.top p{margin:3px 0 0;color:var(--mute);font-size:15px}
+.tbtn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:500;flex:none}
+.tbtn:focus-visible,.seg button:focus-visible,.chip:focus-visible,input:focus-visible,.scn button:focus-visible{outline:2px solid var(--hp);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;padding:0 max(2vw,14px) 14px;max-width:1700px;margin:0 auto;width:100%}
+.card{position:relative;background:radial-gradient(120% 90% at 50% 35%,light-dark(#ffffff,#141b27),var(--card) 70%);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.fig{position:relative;height:100%;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.info{-webkit-user-select:text;user-select:text}
+html.dragging,html.dragging *{-webkit-user-select:none!important;user-select:none!important}
+.fig.drag{cursor:grabbing}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.corner{position:absolute;font-size:13px;color:var(--mute);pointer-events:none;z-index:2}
+.tl{top:12px;left:16px;font-weight:600;color:var(--ink)}.tr{top:12px;right:16px;text-align:right}
+.bl{top:32px;left:16px;max-width:40%}.br{top:32px;right:16px;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:500}
+.back{position:absolute;top:34px;left:12px;z-index:5;min-height:40px;padding:7px 14px;font-size:14px}
+.card.hyd .bl{display:none}
+#world{pointer-events:none}#world [data-go],#world [data-part],#world .bk{pointer-events:auto}
+[data-go],[data-part]{cursor:pointer}
+#svg [data-part]{transition:opacity .25s}#svg.focus [data-part]:not(.lit){opacity:.35}
+#svg [data-part].lit{filter:drop-shadow(0 0 3px color-mix(in oklab,var(--hp) 70%,transparent))}
+.chip b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--hp);color:#fff;font-size:12px}
+.info a{color:inherit;text-decoration-color:var(--hp);text-underline-offset:3px}
+.info .seg{margin-top:12px}.info .backin{margin-top:12px;width:100%}
+.info .nb{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--hp);color:#fff;font-size:12px}
+.bk{cursor:pointer}.bk .ring{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+.bk:focus{outline:none}.bk:focus-visible .dot{stroke:var(--lit);stroke-width:.5}
+/* the dock floats inside the figure */
+.dock{position:absolute;left:12px;right:12px;bottom:12px;z-index:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.75fr) minmax(0,1.5fr);gap:6px 18px;
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:10px 16px 12px;box-shadow:0 18px 40px -24px var(--shadow)}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:600}
+.ctl label span{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:30px;accent-color:var(--hp);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.seg button,.chip{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tscale{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:-3px}
+.info{touch-action:auto;cursor:auto;position:absolute;top:58px;right:12px;width:min(360px,calc(100% - 24px));max-height:calc(100% - 58px - var(--dockH,150px) - 22px);overflow:auto;z-index:5;
+  background:var(--glass);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;box-shadow:0 18px 50px -20px var(--shadow)}
+.info h3{font-size:20px;margin:2px 40px 6px 0}
+.info .tag{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--mute)}
+.info .tag i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.info p{margin:8px 0;font-size:14.5px}
+.info h4{margin:12px 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.info ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.info li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:14px}
+.info li b{font-weight:600}
+.info .live{margin-top:10px;padding:9px 12px;border-radius:12px;background:light-dark(rgba(16,185,129,.09),rgba(16,185,129,.12));font-size:13.5px;font-variant-numeric:tabular-nums}
+.info .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--chip);cursor:pointer;font-size:20px;line-height:1}
+/* side panel scrolls on its own */
+.panel{display:grid;gap:12px;align-content:start;overflow:auto;min-height:0;overscroll-behavior:contain;padding-right:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.box h2{font-size:17px;margin-bottom:8px}
+.scn{display:grid;gap:6px}
+.scn button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:1px 10px;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:13px;padding:9px 10px;cursor:pointer;min-height:44px;align-items:center}
+.scn button b{grid-row:span 2;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg);font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:16px}
+.scn button span{font-weight:600;font-size:15px;line-height:1.25}.scn button small{color:var(--mute);font-size:12.5px;line-height:1.3}
+.scn button[aria-pressed=true]{border-color:var(--hp);box-shadow:0 0 0 1px var(--hp) inset}
+.scn button[aria-pressed=true] b{background:var(--hp);color:#fff}
+.season{display:none;margin-top:8px}.season.on{display:flex}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi div{background:var(--bg);border-radius:12px;padding:7px 11px}
+.kpi small{display:block;color:var(--mute);font-size:12px}
+.kpi strong{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .w{grid-column:1/-1}
+.facts{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px}
+.facts li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px}
+.src{font-size:12px;color:var(--mute);margin:8px 0 0}
+.src a{color:inherit}
+.parts{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:7px}.chip i{width:9px;height:9px;border-radius:50%}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;font-size:13.5px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:20px;height:8px;border-radius:4px;display:inline-block;flex:none}
+.cap{color:var(--mute);font-size:12.5px;margin:10px 0 0}
+/* desktop: the whole tool fits the window, nothing to scroll except the side panel */
+@media(min-width:1000px){
+  body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+  .top{flex:none;width:100%}
+  .wrap{flex:1;min-height:0}
+  .card{height:100%;min-height:0}
+}
+@media(min-width:1000px) and (max-height:760px){.top p{display:none}.top{padding-block:8px 8px}}
+/* tablet & phone: figure + controls stick to the top while the info below scrolls */
+@media(max-width:999px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  .card{position:sticky;top:0;z-index:6;height:min(78vh,720px);border-radius:0 0 20px 20px;margin-inline:calc(-1*max(2vw,14px))}
+  .panel{overflow:visible}
+}
+@media(max-width:760px){
+  .top p{display:none}.top h1{font-size:21px}.top{padding-block:10px 8px}
+  .card{height:auto;display:flex;flex-direction:column}
+  .fig{height:44vh;height:44svh;min-height:250px;flex:none}
+  .dock{position:static;gap:4px;border-radius:0;border-width:1px 0 0;box-shadow:none;padding:8px 12px 10px;backdrop-filter:none;background:var(--card)}
+  .dock{grid-template-columns:minmax(0,1fr)}
+  .dock .ctl{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;column-gap:10px}
+  .dock .ctl label{white-space:nowrap;justify-content:flex-start;column-gap:6px;font-size:13px}
+  .dock .ctl .seg{grid-column:1/-1;margin-top:2px}
+  .dock .ctl.cam label{display:none}
+  .dock .seg button{flex:none}.dock .seg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.dock .seg::-webkit-scrollbar{display:none}
+  .tscale{display:none}.bl{display:none}
+  .br{top:auto;bottom:8px;left:12px;right:12px;text-align:left;font-size:12.5px}
+  .tr{max-width:60%}
+  .info{top:8px;left:8px;right:8px;width:auto;max-height:calc(100% - 16px)}
+}
+</style>
+<header class="top">
+  <div>
+    <h1>Wat doet een warmtepomp met je huis?</h1>
+    <p>Open het huis laag voor laag: waar komt elk onderdeel, hoe stroomt de warmte, en wat gebeurt er bij de temperatuur van vandaag?</p>
+  </div>
+  <button class="tbtn" id="theme" aria-label="Wissel licht of donker">Donker</button>
+</header>
+
+<main class="wrap">
+  <div class="card" id="card">
+    <div class="fig" id="fig">
+      <svg id="svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Isometrische doorsnede van een woning met warmtepomp"></svg>
+      <div class="corner tl">Fig. 1</div>
+      <button class="back tbtn" id="back" hidden>← Terug naar het huis</button>
+      <div class="corner tr" id="figTitle">Hybride warmtepomp, opengewerkt</div>
+      <div class="corner bl">Sleep om te verschuiven · scroll of knijp om te zoomen · tik op een baken</div>
+      <div class="corner br" id="readout">…</div>
+      <aside class="info" id="info" hidden></aside>
+    </div>
+    <div class="dock" id="dock">
+      <div class="ctl">
+        <label for="ex">Opengewerkt <span id="exv">0%</span></label>
+        <input id="ex" type="range" min="0" max="100" value="0" step="1">
+        <div class="seg" id="exPre">
+          <button data-e="0">Dicht</button><button data-e="50">X-ray</button><button data-e="100">Uit elkaar</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <label for="temp">Buitentemperatuur <span id="tv">−3 °C</span></label>
+        <input id="temp" type="range" min="-10" max="30" value="-3" step="1">
+        <div class="tscale"><span>−10 °C</span><span>+10</span><span>+30 °C</span></div>
+      </div>
+      <div class="ctl cam">
+        <label>Camera</label>
+        <div class="seg" id="camPre">
+          <button data-c="all" aria-pressed="true">Heel huis</button><button data-c="tech">Techniek</button><button data-c="out">Buitenunit</button><button data-c="floor">Vloer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<aside class="panel">
+  <div class="box">
+    <h2>Kies een scenario</h2>
+    <div class="scn" id="scn">
+      <button data-s="A" aria-pressed="true"><b>A</b><span>Hybride warmtepomp</span><small>Cv-ketel blijft, warmtepomp doet het meeste werk</small></button>
+      <button data-s="B" aria-pressed="false"><b>B</b><span>All-electric + vloerverwarming</span><small>Gas eraf, boilervat, nieuwe vloer met buizen</small></button>
+      <button data-s="C" aria-pressed="false"><b>C</b><span>Winter tegen zomer</span><small>Zelfde installatie als B, ook koelen</small></button>
+    </div>
+    <div class="seg season" id="season">
+      <button data-m="w" aria-pressed="true">Winter: verwarmen</button><button data-m="z" aria-pressed="false">Zomer: koelen</button>
+    </div>
+  </div>
+  <div class="box">
+    <h2 id="liveH">Nu, bij −3 °C</h2>
+    <div class="kpi" id="kpi"></div>
+  </div>
+  <div class="box">
+    <h2 id="partsH">Onderdelen</h2>
+    <div class="parts" id="parts"></div>
+  </div>
+  <div class="box">
+    <h2>Wat betekent dit scenario?</h2>
+    <ul class="facts" id="facts"></ul>
+    <p class="src" id="src"></p>
+  </div>
+  <div class="box">
+    <h2>Kleuren</h2>
+    <div class="legend">
+      <span><i style="background:#94A3B8"></i>Woningschil</span>
+      <span><i style="background:#10B981"></i>Warmtepomp</span>
+      <span><i style="background:#F97316"></i>Warm water</span>
+      <span><i style="background:#0EA5E9"></i>Koeler water</span>
+      <span><i style="background:#F59E0B"></i>Warm tapwater</span>
+      <span><i style="background:#8B5CF6"></i>Isolatie</span>
+    </div>
+    <p class="cap">Model van een tussenwoning van 6,4 × 4,4 m. Leidingen zijn ongeveer twee keer zo dik getekend als in het echt, anders zie je ze niet. COP en aanvoertemperatuur komen uit een vereenvoudigd rekenmodel (50% van het Carnot-rendement, stooklijn radiatoren 55 °C en vloer 35 °C bij −10 °C). Het is een indicatie, geen advies voor jouw woning.</p>
+  </div>
+</aside>
+</main>
+
+<script>
+{
+/* ================= palette → CSS variables per material ================= */
+const MATS={shell:['#c2cad5','#3a4557'],inner:['#e3e7ec','#4b5568'],plinth:['#dfe3e8','#1c222c'],conc:['#c9ced5','#333a45'],screed:['#ddd7cb','#3e3a33'],
+ oak:['#ddcbab','#4a4133'],joist:['#d3bc94','#453a29'],tile:['#7f8b99','#29303a'],ins:['#c9b8fb','#4b3b88'],hp:['#d6f4e8','#1e5e4a'],hpd:['#9fdfc5','#174d3c'],
+ white:['#f6f7f9','#a9b3c0'],metal:['#e2e6ea','#5a6473'],amber:['#fcd48c','#7d5812'],rad:['#fde2ce','#6c4b36'],dark:['#56616f','#1a2029'],pave:['#d2d6db','#2a313b'],
+ fabric:['#cfd5de','#394355'],pcb:['#3f8f6c','#1f4f3d'],wood2:['#c9ad84','#5a4a35']};
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const toh=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>{const p=hx(a),q=hx(b);return toh(p.map((v,i)=>v+(q[i]-v)*t))};
+let css=':root{';
+for(const k in MATS){const[l,d]=MATS[k];css+=`--${k}-t:light-dark(${mix(l,'#ffffff',.42)},${mix(d,'#ffffff',.13)});--${k}-f:light-dark(${l},${d});--${k}-s:light-dark(${mix(l,'#1e293b',.17)},${mix(d,'#000000',.33)});`}
+css+='}';const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+/* ================= projection ================= */
+const AZ=32*Math.PI/180,EL=33*Math.PI/180,ca=Math.cos(AZ),sa=Math.sin(AZ),CE=Math.cos(EL),SE=Math.sin(EL);
+const P=(x,y,z)=>[x*ca-y*sa,-z*CE-(x*sa+y*ca)*SE];
+const dep=(x,y,z)=>(x*sa+y*ca)*CE-z*SE;
+const r2=n=>Math.round(n*100)/100;
+const xy=p=>{const q=P(p[0],p[1],p[2]);return r2(q[0])+','+r2(q[1])};
+const F=(m,f)=>`var(--${m}-${f})`;
+const poly=(pts,fill,ex='')=>`<path d="M${pts.map(xy).join('L')}Z" fill="${fill}"${ex}/>`;
+const ln=(pts,stroke,w=.1,ex='')=>`<path d="M${pts.map(xy).join('L')}" fill="none" stroke="${stroke}" stroke-width="${w}"${ex}/>`;
+const dot=(p,r,fill,ex='')=>{const q=P(...p);return `<circle cx="${r2(q[0])}" cy="${r2(q[1])}" r="${r}" fill="${fill}"${ex}/>`};
+function box(x,y,z,w,d,h,m,o={}){const X=x+w,Y=y+d,Z=z+h;let s='';
+ if(!o.nl)s+=poly([[x,y,z],[x,Y,z],[x,Y,Z],[x,y,Z]],o.sl||F(m,'s'));
+ if(!o.nf)s+=poly([[x,y,z],[X,y,z],[X,y,Z],[x,y,Z]],o.fr||F(m,'f'));
+ if(!o.nt)s+=poly([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],o.tp||F(m,'t'));
+ if(!o.nt&&!o.nf&&o.hl!==false)s+=ln([[x+.05,y,Z],[X,y,Z]],'var(--hl)',Math.min(.14,h*.25),' stroke-linecap="round"');
+ return s}
+const ring=(cx,cy,z,r,a0=0,a1=2*Math.PI,n=32)=>{const o=[];for(let i=0;i<=n;i++){const t=a0+(a1-a0)*i/n;o.push([cx+r*Math.cos(t),cy+r*Math.sin(t),z])}return o};
+const LA=Math.PI-AZ,RA=2*Math.PI-AZ;
+function cyl(cx,cy,z,r,h,m,o={}){const b=ring(cx,cy,z,r,LA,RA,26),t=ring(cx,cy,z+h,r,RA,LA,26);
+ let s=`<path d="M${b.map(xy).join('L')}L${t.map(xy).join('L')}Z" fill="url(#cy-${m})"/>`;
+ if(!o.nt)s+=`<path d="M${ring(cx,cy,z+h,r,0,2*Math.PI,36).map(xy).join('L')}Z" fill="${F(m,'t')}"/>`;return s}
+function dome(cx,cy,z,r,dh,m){const c=P(cx,cy,z),ry=r*SE,ru=dh*CE+ry;
+ return `<path d="M${r2(c[0]-r)},${r2(c[1])}A${r},${r2(ru)} 0 0 1 ${r2(c[0]+r)},${r2(c[1])}A${r},${r2(ry)} 0 0 1 ${r2(c[0]-r)},${r2(c[1])}Z" fill="url(#dm-${m})"/>`}
+// ring in a plane: axis 'x' | 'y' | 'z'
+function ringP(c,ax,r,n=28){const o=[];for(let i=0;i<n;i++){const t=i/n*2*Math.PI,a=r*Math.cos(t),b=r*Math.sin(t);
+ o.push(ax==='x'?[c[0],c[1]+a,c[2]+b]:ax==='y'?[c[0]+a,c[1],c[2]+b]:[c[0]+a,c[1]+b,c[2]])}return o}
+const collar=(c,ax,r,m='metal')=>poly(ringP(c,ax,r),F(m,'f'),' stroke="var(--edge)" stroke-width=".08"')+poly(ringP(c,ax,r*.62),F(m,'s'));
+const screw=(p,r=.42)=>dot(p,r,'var(--edge)')+dot(p,r*.45,'var(--hl)');
+// text laid on a plane: face 'x' (normal −x, read along −y) or 'y' (normal −y, read along +x)
+function ptext(o,face,size,txt,fill,anchor='start'){const q=P(...o);const m=face==='x'?[sa,ca*SE,0,CE]:[ca,-sa*SE,0,CE];
+ return `<text transform="matrix(${m.map(r2).join(' ')} ${r2(q[0])} ${r2(q[1])})" font-size="${size}" fill="${fill}" font-family="Inter Tight,Inter,sans-serif" font-weight="700" text-anchor="${anchor}" stroke="none">${txt}</text>`}
+
+/* ================= model (the truth that drives everything) ================= */
+function model(sc,season,T){
+ const K=273.15,cool=sc==='C'&&season==='z';
+ if(cool){if(T<=22)return{mode:'idle',T,why:'Geen koelvraag onder 23 °C'};
+  const load=Math.min(3.2,3*(T-22)/8),flow=18,Tc=flow-5+K,Th=T+10+K,eer=.4*Tc/(Th-Tc);
+  return{mode:'cool',T,load,flow,eff:eer,elec:load/eer,frac:Math.min(1,load/3),gas:0,aux:0}}
+ if(T>=18)return{mode:'idle',T,why:'Geen warmtevraag, alleen tapwater'};
+ const rad=sc==='A',design=rad?7:4.5,cap0=rad?4:6;
+ const load=design*(18-T)/28;
+ const flow=rad?Math.min(55,Math.max(30,35+(15-T)*.8)):Math.min(35,Math.max(24,25+(15-T)*.4));
+ const Th=flow+3+K,Tc=T-3+K,cop=.5*Th/(Th-Tc);
+ const cap=cap0*Math.min(1.2,Math.max(.6,1+.02*(T-7)));
+ const hp=Math.min(load,cap),rest=load-hp;
+ return{mode:'heat',T,load,flow,eff:cop,hp,elec:hp/cop+(rad?0:rest),gas:rad?rest:0,aux:rad?0:rest,frac:Math.min(1,hp/cap),cap}
+}
+const nl=(n,d=1)=>n.toLocaleString('nl-NL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const deg=t=>(t<0?'−':'')+Math.abs(t)+' °C';
+
+/* ================= layers & explode ================= */
+const FULL={P:0,I:3,S:6,F:9,G:13,O:0,J:22,B:26,U:30,RI:47,RT:56,OF:0,OL:0};
+const HALF={F:1.6,B:2.6,RI:6,RT:9};
+const OFF={};for(const k in FULL)OFF[k]=[0,0,0];
+function setOffsets(e){if(SCN==='hydro')return hydOffsets(e);const k=Math.min(1,e/.5),k2=Math.max(0,(e-.5)/.5);
+ for(const id in FULL){const h=HALF[id]||0;OFF[id]=[0,0,h*k+(FULL[id]-h)*k2]}
+ OFF.RI[1]=5*k2;OFF.RT[1]=7*k2;OFF.OF=[0,-7*k2,6*k2];OFF.OL=[0,0,9.5*k2]}
+const sm=t=>t*t*(3-2*t);
+function hydOffsets(e){const c=sm(Math.min(1,e/.45)),k=sm(Math.max(0,(e-.3)/.7));OFF.HW=[0,0,0];OFF.H0=[0,0,0];
+ OFF.H6=[-64*c,-8*c,4*c];OFF.H1=[-10*k,-26*k,4*k];OFF.H2=[10*k,-26*k,-8*k];OFF.H3=[16*k,-4*k,24*k];OFF.H4=[-4*k,-38*k,12*k];OFF.H5=[-6*k,-42*k,-10*k]}
+const W=p=>{const o=OFF[p[3]||'G'];return[p[0]+o[0],p[1]+o[1],p[2]+o[2]]};
+const shift=id=>{const o=OFF[id];return[o[0]*ca-o[1]*sa,-o[2]*CE-(o[0]*sa+o[1]*ca)*SE]};
+const opac=e=>({front:e<=.5?1-.86*e/.5:.14,floor:e<=.5?1-.58*e/.5:.42,roof:e<=.5?1-.72*e/.5:.28+.5*(e-.5)/.5,rail:Math.max(0,(e-.55)/.45)});
+
+/* slot order (painter's order, back→front, bottom→top). Each slot: static html per anchor, then pipes. */
+const SLOTS_HOUSE=['railB','P','I','S','F','G.a','G.p','G.c','G.q','G.f','O','Ub','J.p','J.c','J.q','B','U.p','U.c','U.q','U.f','RI','RT','rail','bk'];
+let SLOTS=SLOTS_HOUSE,PIPEFIRST={O:1},SCN='house';
+const SLOTS_HYD=['wall','st','h0','hp','hc','hf','bk'];
+let S={},PIPES=[];
+const add=(slot,anchor,s)=>{(S[slot]||(S[slot]={}))[anchor]=(S[slot][anchor]||'')+s};
+
+/* ================= geometry ================= */
+const Z1=3.45,UZ=30.5; // finished floor heights ground / upper
+function windowY(yF,x0,x1,z0,z1,o={}){const d=o.d||.9,w=x1-x0;let s='';
+ s+=poly([[x1,yF,z0],[x1,yF+d,z0],[x1,yF+d,z1],[x1,yF,z1]],F('inner','s'));
+ s+=poly([[x0,yF,z0],[x1,yF,z0],[x1,yF+d,z0],[x0,yF+d,z0]],F('inner','t'));
+ s+=poly([[x0,yF+d,z0],[x1,yF+d,z0],[x1,yF+d,z1],[x0,yF+d,z1]],'url(#glass)');
+ s+=poly([[x0+w*.12,yF+d,z0+.3],[x0+w*.3,yF+d,z0+.3],[x0+w*.55,yF+d,z1-.3],[x0+w*.37,yF+d,z1-.3]],'var(--hl)',' stroke="none" opacity=".35"');
+ const m=(x0+x1)/2;s+=ln([[x0,yF+d,z0],[x1,yF+d,z0],[x1,yF+d,z1],[x0,yF+d,z1],[x0,yF+d,z0]],F('white','s'),.32);
+ if(!o.door)s+=ln([[m,yF+d,z0],[m,yF+d,z1]],F('white','s'),.26);else s+=ln([[x0,yF+d,z0+1.2],[x1,yF+d,z0+1.2]],F('white','s'),.22);
+ if(!o.door)s+=box(x0-.4,yF-.5,z0-.32,w+.8,.5+d,.32,'white',{hl:true});
+ return s}
+function windowX(xF,y0,y1,z0,z1){const d=.9,w=y1-y0;let s='';
+ s+=poly([[xF,y1,z0],[xF+d,y1,z0],[xF+d,y1,z1],[xF,y1,z1]],F('inner','f'));
+ s+=poly([[xF,y0,z0],[xF,y1,z0],[xF+d,y1,z0],[xF+d,y0,z0]],F('inner','t'));
+ s+=poly([[xF+d,y0,z0],[xF+d,y1,z0],[xF+d,y1,z1],[xF+d,y0,z1]],'url(#glass)');
+ s+=poly([[xF+d,y1-w*.12,z0+.3],[xF+d,y1-w*.3,z0+.3],[xF+d,y1-w*.55,z1-.3],[xF+d,y1-w*.37,z1-.3]],'var(--hl)',' stroke="none" opacity=".35"');
+ const m=(y0+y1)/2;s+=ln([[xF+d,y0,z0],[xF+d,y1,z0],[xF+d,y1,z1],[xF+d,y0,z1],[xF+d,y0,z0]],F('white','s'),.32)+ln([[xF+d,m,z0],[xF+d,m,z1]],F('white','s'),.26);
+ s+=box(xF-.5,y0-.4,z0-.32,.5+d,w+.8,.32,'white');return s}
+// wall top with cavity bands: dir 'y' bands across y, 'x' across x; order outer→inner given
+function wallTop(x,y,w,d,z,ax,outerFirst){const b=[['shell'],['ins'],['inner']];if(!outerFirst)b.reverse();let s='';
+ for(let i=0;i<3;i++){const m=b[i][0];if(ax==='y')s+=poly([[x,y+i*d/3,z],[x+w,y+i*d/3,z],[x+w,y+(i+1)*d/3,z],[x,y+(i+1)*d/3,z]],m==='ins'?'var(--ins-f)':F(m,'t'));
+  else s+=poly([[x+i*w/3,y,z],[x+(i+1)*w/3,y,z],[x+(i+1)*w/3,y+d,z],[x+i*w/3,y+d,z]],m==='ins'?'var(--ins-f)':F(m,'t'))}return s}
+
+function build(sc){
+ S={};PIPES=[];const B=sc!=='A';
+ /* ---------- plinth & site (P) ---------- */
+ let s='';
+ const bx0=-10,by0=-21,bw=84,bd=72;
+ s+=`<path d="M${[[bx0-1,by0-1,-4.6],[bx0+bw+1,by0-1,-4.6],[bx0+bw+1,by0+bd+1,-4.6],[bx0-1,by0+bd+1,-4.6]].map(xy).join('L')}Z" fill="var(--shadow)" stroke="none" filter="url(#soft)" transform="translate(0 2.2)"/>`;
+ for(const[fx,fy]of[[bx0+3,by0+3],[bx0+bw-3,by0+3],[bx0+3,by0+bd-3]])s+=cyl(fx,fy,-4.4,1.3,1.4,'dark');
+ s+=box(bx0,by0,-3,bw,bd,3,'plinth');
+ s+=ln([[bx0+2.4,by0+2.4,0],[bx0+bw-2.4,by0+2.4,0],[bx0+bw-2.4,by0+bd-2.4,0],[bx0+2.4,by0+bd-2.4,0],[bx0+2.4,by0+2.4,0]],'var(--faint)',.22);
+ s+=ln([[bx0+2.55,by0+2.55,0],[bx0+bw-2.55,by0+2.55,0]],'var(--hl)',.08);
+ for(const[cx,cy]of[[bx0+1.3,by0+1.3],[bx0+bw-1.3,by0+1.3],[bx0+1.3,by0+bd-1.3],[bx0+bw-1.3,by0+bd-1.3]])s+=screw([cx,cy,0],.4);
+ // ruler on the front face of the plinth: ticks hang from the top edge, every 0.5 m, major per metre
+ for(let x=bx0+4,i=0;x<=bx0+bw-4+.01;x+=5,i++)s+=ln([[x,by0,0],[x,by0,i%2?-.7:-1.4]],i%2?'var(--faint)':'var(--edge)',.12);
+ // label plate (rule lines stand for engraved text)
+ s+=box(bx0+3.5,by0+3.4,0,12,4,.18,'metal');for(let i=0;i<3;i++)s+=ln([[bx0+4.6,by0+4.4+i*1,.19],[bx0+(i?11:13.8),by0+4.4+i*1,.19]],'var(--faint)',.18);
+ s+=screw([bx0+4.1,by0+3.9,.19],.25)+screw([bx0+14.9,by0+3.9,.19],.25);
+ // pavers under the outdoor unit
+ for(let j=3;j>=0;j--)for(let i=4;i>=0;i--)s+=box(39.6+i*4.2,-19.4+j*4.2,0,4,4,.3,'pave',{hl:true});
+ // lawn strip & path to garden door
+ for(let j=0;j<3;j++)s+=box(27,-6.4+j*2.1,0,10,2,.25,'pave');
+ // foundation / ground floor slab (stays put)
+ s+=box(0,0,0,64,44,2,'conc');
+ for(let x=8;x<64;x+=8)s+=ln([[x,0,0],[x,0,2]],'var(--faint)',.1);
+ add('P','P',s);
+ // guide rails (front-left and front-right corners, back-left)
+ /* ---------- floor build-up ---------- */
+ if(B){s=box(3,3,2,58,38,.6,'ins');for(let x=15;x<61;x+=12)s+=ln([[x,3,2.6],[x,41,2.6]],'rgba(0,0,0,.18)',.08);for(let y=15;y<41;y+=12)s+=ln([[3,y,2.6],[61,y,2.6]],'rgba(0,0,0,.18)',.08);add('I','I',s)}
+ const sz=B?2.6:2,sh=Z1-.15-sz;
+ s=box(3,3,sz,58,38,sh,'screed');
+ if(B){const zt=sz+sh;s+=poly([[3,3,zt],[61,3,zt],[61,3.3,zt],[3,3.3,zt]],'var(--ins-f)')+poly([[3,3,zt],[3.3,3,zt],[3.3,41,zt],[3,41,zt]],'var(--ins-f)');}
+ add('S','S',s);
+ s=box(3,3,Z1-.15,58,38,.15,'oak');
+ for(let y=4.8;y<41;y+=1.8)s+=ln([[3,y,Z1],[52,y,Z1]],'rgba(60,40,10,.16)',.06);
+ for(let y=4.8,i=0;y<41;y+=1.8,i++){const x=6+((i*7.3)%11);for(let xx=x;xx<51;xx+=12)s+=ln([[xx,y-1.8,Z1],[xx,y,Z1]],'rgba(60,40,10,.14)',.06)}
+ s+=ln([[52,3,Z1],[52,41,Z1]],'var(--edge)',.08);
+ for(let y=6;y<41;y+=3)s+=ln([[52,y,Z1],[61,y,Z1]],'var(--faint)',.08);for(let x=55;x<61;x+=3)s+=ln([[x,3,Z1],[x,41,Z1]],'var(--faint)',.08);
+ add('F','F',s);
+
+ /* ---------- ground storey walls (G.a back, G.f front) ---------- */
+ s='';
+ s+=box(0,41,0,61,3,28,'inner',{nt:1,nl:1});s+=wallTop(0,41,61,3,28,'y',false);
+ s+=poly([[0,41,0],[0,44,0],[0,44,28],[0,41,28]],F('shell','s'));
+ s+=windowY(41,10,24,14,23)+windowY(41,32,42,14,23);
+ s+=box(61,3,0,3,41,28,'inner',{nt:1,nf:1});s+=wallTop(61,3,3,41,28,'x',false);
+ s+=poly([[61,3,0],[62,3,0],[62,3,28],[61,3,28]],F('inner','f'))+poly([[62,3,0],[63,3,0],[63,3,28],[62,3,28]],'var(--ins-f)')+poly([[63,3,0],[64,3,0],[64,3,28],[63,3,28]],F('shell','f'));
+ // skirting boards
+ s+=box(3,40.7,Z1,58,.3,.7,'white',{nl:1})+box(60.7,3,Z1,.3,37.7,.7,'white',{nf:1});
+ add('G.a','G',s);
+ s='';
+ s+=box(0,3,0,3,38,28,'shell',{nf:1,nt:1})+wallTop(0,3,3,38,28,'x',true);
+ s+=windowX(-.001,16,30,10,22).replace(/inner/g,'shell');
+ s+=box(0,0,0,64,3,28,'shell',{nt:1})+wallTop(0,0,64,3,28,'y',true);
+ s+=windowY(-.001,6,20,10,22)+windowY(-.001,26,34,Z1,23,{door:1})+windowY(-.001,42,48,15,22);
+ // brick coursing on the facade: rule lines run edge to edge
+ for(let z=1.2;z<28;z+=1.2)s+=ln([[0,0,z],[64,0,z]],'rgba(30,41,59,.07)',.06);
+ s+=collarWall();
+ add('G.f','G',s);
+
+ /* ---------- ground contents (sorted by depth) ---------- */
+ const items=[];const it=(p,svg)=>items.push([dep(...p),svg]);
+ // thermostat
+ it([30,40.9,15],box(29.4,40.6,14.4,1.4,.4,1.6,'white')+poly(ringP([30.1,40.59,15.2],'y',.45),F('white','s'))+dot([30.1,40.58,15.2],.12,'var(--hp)'));
+ if(!B){ // radiators on the back wall
+  it([17,40.3,9],radiator(10.5,23.5,39.6,6.2,12.2,'y'));it([37,40.3,9],radiator(32.5,41.5,39.6,6.2,12.2,'y'));
+  // gas meter
+  it([60.3,7.5,8.5],box(59.4,6,6.5,1.6,3,4,'metal')+poly([[59.39,6.6,8.4],[59.39,8.4,8.4],[59.39,8.4,9.8],[59.39,6.6,9.8]],'var(--dark-f)')+ln([[59.38,6.9,9.1],[59.38,8.1,9.1]],'var(--hl)',.12));
+  // existing boiler with concentric flue into the right wall
+  it([59.5,19.5,17.8],boiler());
+ }else{
+  it([56.6,21.5,10],tank());
+  it([60.5,37.3,8],manifold());
+  // capped gas stub + tag
+  it([60.4,7,4.6],cyl(60.4,7,Z1,.32,1.6,'metal')+cyl(60.4,7,Z1+1.6,.46,.5,'dark')+box(60.85,6.2,6.4,.12,1.6,1.1,'amber')+ln([[60.84,6.4,7.1],[60.84,7.6,7.1]],'rgba(0,0,0,.35)',.1)+ln([[60.84,6.4,6.75],[60.84,7.3,6.75]],'rgba(0,0,0,.35)',.1));
+ }
+ it([59,12.75,15.5],'<g data-go="hydro">'+hydro()+'</g>');
+ // sofa + side table (lived-in)
+ it([25,24.5,5],sofa(17,22,30,27));
+ it([33,24.5,5],cyl(33,24.6,Z1,.9,2.6,'wood2')+cyl(33,24.6,Z1+2.6,1.3,.25,'oak'));
+ items.sort((a,b)=>b[0]-a[0]);add('G.c','G',items.map(i=>i[1]).join(''));
+
+ /* ---------- outdoor unit (O, OF front panel, OL lid) ---------- */
+ outdoor();
+
+ /* ---------- upper storey ---------- */
+ s='';
+ s+=box(0,41,28,61,3,28,'inner',{nt:1,nl:1})+wallTop(0,41,61,3,56,'y',false);
+ s+=poly([[0,41,28],[0,44,28],[0,44,56],[0,41,56]],F('shell','s'));
+ s+=windowY(41,8,22,38,51);
+ s+=box(61,3,28,3,41,28,'inner',{nt:1,nf:1})+wallTop(61,3,3,41,56,'x',false);
+ s+=poly([[61,3,28],[62,3,28],[62,3,56],[61,3,56]],F('inner','f'))+poly([[62,3,28],[63,3,28],[63,3,56],[62,3,56]],'var(--ins-f)')+poly([[63,3,28],[64,3,28],[64,3,56],[63,3,56]],F('shell','f'));
+ s+=windowX(60.999,12,24,38,51).replace(/inner-f/,'inner-s');
+ // right gable inner face
+ s+=poly([[61,3,56],[61,22,72.4],[61,41,56]],F('inner','s'))+poly([[61,3,56],[64,3,56],[64,22,72.4],[61,22,72.4]],F('shell','t'));
+ s+=box(3,40.7,UZ,58,.3,.7,'white',{nl:1})+box(60.7,3,UZ,.3,37.7,.7,'white',{nf:1});
+ add('Ub','U',s);
+ // joists (far first)
+ s='';for(let x=58;x>=4;x-=6)s+=box(x,3,28,.7,38,2.2,'joist');
+ add('J.c','J',s);
+ s=box(3,3,30.2,58,38,.3,'oak');for(let y=4.4;y<41;y+=1.4)s+=ln([[3,y,30.5],[61,y,30.5]],'rgba(60,40,10,.16)',.06);
+ for(let x=4.35;x<61;x+=6)for(let y=5.1;y<41;y+=1.4)s+=dot([x,y,30.5],.07,'rgba(60,40,10,.35)');
+ add('B','B',s);
+ const ui=[];const ut=(p,svg)=>ui.push([dep(...p),svg]);
+ ut([15,40.3,35],radiator(B?6.5:9,B?22.5:21,B?39.2:39.6,32.2,B?37.2:38.2,'y',B));
+ ut([60.4,32,34],radiator(27,36,60,32.2,37.6,'x'));
+ ut([45,40,34],basin());
+ ut([34,32,32],bed());
+ ui.sort((a,b)=>b[0]-a[0]);add('U.c','U',ui.map(i=>i[1]).join(''));
+ s=box(0,3,28,3,38,28,'shell',{nf:1,nt:1})+wallTop(0,3,3,38,56,'x',true)+windowX(-.001,15,29,38,50).replace(/inner/g,'shell');
+ {const pt=Math.tan(35*Math.PI/180),zr=y=>56+(y<=22?(y+1.5):(45.5-y))*pt;s+=poly([[0,0,56],[0,0,zr(0)+2.9],[0,22,zr(22)+2.9],[0,44,zr(44)+2.9],[0,44,56]],F('shell','s'))}
+ s+=poly([[0,3,56],[0,41,56],[0,22,72.4]],F('shell','s'))+poly([[0,3,56],[3,3,56],[3,22,72.4],[0,22,72.4]],F('shell','t'));
+ s+=box(0,0,28,64,3,28,'shell',{nt:1})+wallTop(0,0,64,3,56,'y',true)+windowY(-.001,8,22,38,50)+windowY(-.001,34,48,38,50);
+ for(let z=29.2;z<56;z+=1.2)s+=ln([[0,0,z],[64,0,z]],'rgba(30,41,59,.07)',.06);
+ add('U.f','U',s);
+ roof();
+ pipes(B);
+}
+function collarWall(){let s='';s+=poly(ringP([58.4,-.02,13],'y',1.9),F('white','f'),' stroke="var(--edge)" stroke-width=".08"')+poly(ringP([58.4,-.03,13],'y',1.35),'var(--dark-f)');return s}
+function radiator(a,b,yF,z0,z1,ax,lt){let s='';const d=lt?1.6:1.1;
+ if(ax==='y'){s+=box(a,yF,z0,b-a,d,z1-z0,'rad');for(let x=a+.5;x<b-.2;x+=.55)s+=ln([[x,yF,z0+.25],[x,yF,z1-.25]],'rgba(120,60,20,.22)',.07);
+  for(let x=a+.4;x<b-.2;x+=.55)s+=ln([[x,yF+.25,z1],[x,yF+d-.2,z1]],'rgba(120,60,20,.25)',.07);
+  s+=cyl(a-.35,yF+.5,z0-.2,.32,1,'white')+cyl(a-.35,yF+.5,z0+.8,.42,.7,'white')+cyl(b+.3,yF+.5,z0-.2,.28,.8,'metal');}
+ else{s+=box(yF,a,z0,d,b-a,z1-z0,'rad');for(let y=a+.5;y<b-.2;y+=.55)s+=ln([[yF,y,z0+.25],[yF,y,z1-.25]],'rgba(120,60,20,.22)',.07);
+  s+=cyl(yF+.4,a-.35,z0-.2,.32,1,'white')+cyl(yF+.4,a-.35,z0+.8,.42,.7,'white')+cyl(yF+.4,b+.3,z0-.2,.28,.8,'metal');}
+ return s}
+function hydro(){let s='';const x=57,y=10,z=11,w=4,d=5.5,h=9;
+ s+=box(x,y,z,w,d,h,'white');
+ s+=poly([[x,y,z+h-.5],[x,y+d,z+h-.5],[x,y+d,z+h],[x,y,z+h]],'var(--hp)');
+ s+=poly([[x,y,z+h-.5],[x+w,y,z+h-.5],[x+w,y,z+h],[x,y,z+h]],'var(--hp)');
+ // display (lit accent) shows live flow temperature
+ s+=poly([[x-.01,y+1,z+6.2],[x-.01,y+3.6,z+6.2],[x-.01,y+3.6,z+7.8],[x-.01,y+1,z+7.8]],'var(--dark-f)');
+ s+=`<g id="dispT">${ptext([x-.02,y+3.35,z+7.35],'x',1.05,'41°','var(--lit)')}</g>`;
+ s+=dot([x-.02,y+4.4,z+7.2],.22,'var(--hp)');
+ // pressure gauge
+ s+=poly(ringP([x-.02,y+4.2,z+3.4],'x',.75),F('white','s'))+poly(ringP([x-.03,y+4.2,z+3.4],'x',.55),'var(--white-t)')+ln([[x-.04,y+4.2,z+3.4],[x-.04,y+3.85,z+3.65]],'var(--edge)',.09);
+ // vent slots (closed) and corner screws
+ for(let i=0;i<5;i++){const yy=y+1+i*.75;s+=poly([[x-.01,yy,z+.8],[x-.01,yy+.42,z+.8],[x-.01,yy+.42,z+2.2],[x-.01,yy,z+2.2]],'var(--white-s)')}
+ for(const[yy,zz]of[[y+.4,z+.4],[y+d-.4,z+.4],[y+.4,z+h-.9],[y+d-.4,z+h-.9]])s+=screw([x-.02,yy,zz],.17);
+ s+=ln([[x,y+d*.5,z+.15],[x,y+d*.5,z+h-.6]],'var(--faint)',.06);
+ return s}
+function boiler(){let s='';s+=box(58,17,14,3,5,7.5,'metal');s+=cyl(59.5,19.5,21.5,.62,3.4,'metal')+cyl(59.5,19.5,24.9,.75,.5,'white');
+ s+=poly([[57.99,18,18.6],[57.99,20.4,18.6],[57.99,20.4,19.8],[57.99,18,19.8]],'var(--dark-f)')+dot([57.98,20.9,19.2],.2,'var(--sup)');
+ for(let i=0;i<3;i++)s+=ln([[57.98,18.2,15+i*.8],[57.98,21,15+i*.8]],'var(--faint)',.08);return s}
+function tank(){const cx=56.6,cy=21.5,z=Z1,r=3,h=13.6;let s='';
+ for(const a of[0,2.1,4.2]){const lx=cx+2.1*Math.cos(a),ly=cy+2.1*Math.sin(a);s+=cyl(lx,ly,z,.3,.5,'dark')}
+ s+=cyl(cx,cy,z+.5,r,h,'amber',{nt:1})+dome(cx,cy,z+.5+h,r,1.4,'amber');
+ // bands where the sheet-metal sections join: follow the cross-section
+ for(const zz of[z+4.8,z+9.3])s+=ln(ring(cx,cy,zz,r,LA,RA,26),'rgba(90,50,0,.28)',.09);
+ // label plate on the curved face (rule lines)
+ const a0=-Math.PI/2-.25,a1=-Math.PI/2+.35;const lp=t=>[cx+(r+.02)*Math.cos(t),cy+(r+.02)*Math.sin(t)];
+ const pl=[];for(let i=0;i<=6;i++)pl.push(lp(a0+(a1-a0)*i/6));
+ s+=`<path d="M${pl.map(p=>xy([p[0],p[1],z+7.2])).join('L')}L${pl.slice().reverse().map(p=>xy([p[0],p[1],z+10.4])).join('L')}Z" fill="var(--white-t)"/>`;
+ for(let k=0;k<3;k++)s+=ln(pl.slice(1,k===2?4:6).map(p=>[p[0],p[1],z+9.6-k*.8]),'var(--faint)',.12);
+ s+=dot([cx+(r+.02)*Math.cos(-Math.PI/2+.7),cy+(r+.02)*Math.sin(-Math.PI/2+.7),z+12.4],.28,'var(--sup)');
+ return s}
+function manifold(){let s='';s+=box(60.6,34,4.6,.35,6.6,7.4,'metal');
+ return s}
+function sofa(x0,y0,x1,y1){let s='';s+=box(x0,y1-1.3,Z1+.4,x1-x0,1.3,4.6,'fabric');s+=box(x0,y0,Z1+.4,1.3,y1-y0-1.3,3,'fabric');s+=box(x1-1.3,y0,Z1+.4,1.3,y1-y0-1.3,3,'fabric');
+ s+=box(x0+1.3,y0,Z1+.4,x1-x0-2.6,y1-y0-1.3,1.8,'fabric');for(let x=x0+1.3+(x1-x0-2.6)/3;x<x1-1.4;x+=(x1-x0-2.6)/3)s+=ln([[x,y0,Z1+2.2],[x,y1-1.3,Z1+2.2]],'var(--faint)',.08);
+ for(const[fx,fy]of[[x0+.5,y0+.5],[x1-.5,y0+.5]])s+=cyl(fx,fy,Z1,.22,.4,'dark');return s}
+function basin(){let s='';s+=box(42,39,UZ,6,2,7.4,'white');s+=ln([[42,39,UZ+3.7],[48,39,UZ+3.7]],'var(--faint)',.08);s+=dot([44.8,38.99,UZ+5.6],.13,'var(--edge)')+dot([45.2,38.99,UZ+5.6],.13,'var(--edge)');
+ s+=poly(ring(45,40,UZ+7.41,1.6,0,2*Math.PI,28),'var(--white-s)');s+=cyl(45,40.6,UZ+7.4,.22,1.2,'amber')+box(44.75,39.6,UZ+8.4,.5,1.2,.3,'amber');
+ s+=poly([[42.6,40.98,UZ+10],[47.4,40.98,UZ+10],[47.4,40.98,UZ+16],[42.6,40.98,UZ+16]],'url(#glass)');return s}
+function bed(){let s='';const x0=27,x1=40,y0=27,y1=40.6;s+=box(x0,y0,UZ,x1-x0,y1-y0,1.6,'wood2');s+=box(x0+.3,y0+.3,UZ+1.6,x1-x0-.6,y1-y0-.9,1.6,'white');
+ s+=box(x0,y1-.6,UZ,x1-x0,.6,5.2,'wood2');s+=box(x0+1,y1-3.4,UZ+3.2,4.8,2.6,.8,'white')+box(x1-5.8,y1-3.4,UZ+3.2,4.8,2.6,.8,'white');
+ s+=box(x0+.2,y0+.1,UZ+1.6,x1-x0-.4,7.5,1.75,'fabric');return s}
+
+/* ---------- outdoor unit ---------- */
+function outdoor(){let s='';const x=43,y=-13,w=12,z=2.1;
+ s+=box(41.5,-15.5,.3,15,9,.8,'conc');
+ for(const fx of[44,53.4])for(const fy of[-12.6,-9.6])s+=box(fx,fy,1.1,1,1,.6,'dark');
+ s+=box(43.4,-12.8,1.7,11.2,.6,.4,'metal')+box(43.4,-9.6,1.7,11.2,.6,.4,'metal');
+ // body (static): base pan, back coil, left coil, partition, compressor, PCB, fan
+ s+=box(x,y,z,w,4.4,.4,'hp');
+ s+=box(x,-9.4,z+.4,8,.8,7.8,'hpd');for(let xx=x+.25;xx<x+8;xx+=.32)s+=ln([[xx,-9.4,z+.5],[xx,-9.4,z+8.1]],'rgba(0,40,25,.25)',.05);
+ s+=box(x,y,z+.4,.8,3.6,7.8,'hpd');for(let yy=y+.25;yy<y+3.6;yy+=.32)s+=ln([[x,yy,z+.5],[x,yy,z+8.1]],'rgba(0,40,25,.25)',.05);
+ s+=box(51,-12.6,z+.4,.25,3.6,7.8,'metal');
+ s+=box(51.25,-9.4,z+.4,3.75,.8,7.8,'hp');
+ s+=box(54.5,y,z+.4,.5,3.6,7.8,'hp',{nl:1});
+ // compressor + accumulator (in the right chamber)
+ s+=cyl(53.9,-10.9,z+.4,.5,3.6,'hpd')+dome(53.9,-10.9,z+4,.5,.3,'hpd');
+ s+=cyl(52.8,-11.2,z+.4,1.05,4,'hpd')+dome(52.8,-11.2,z+4.4,1.05,.7,'hpd')+box(52.3,-12.4,z+3.2,1,.4,.8,'dark');
+ s+=box(51.6,-12.4,z+6,3,2.4,1.6,'metal')+box(51.9,-12.41,z+6.4,2,0,.9,'hpd',{nl:1,nt:1});
+ // fan motor bracket + motor
+ s+=box(46.8,-10.6,z+.4,.4,.4,7.6,'dark')+box(47.2,-10.6,z+.4,.4,.4,7.6,'dark');
+ s+=`<g id="fan"></g>`;
+ add('O','O',s);
+ // front panel with the fan opening (evenodd hole), grille rings and spokes, valve cover
+ const fy=-13.4,cx=47.2,cz=z+4.2,R=3.1;let f='';
+ const out=[[x,fy,z],[x+w,fy,z],[x+w,fy,z+8.2],[x,fy,z+8.2]].map(xy);
+ const hole=ringP([cx,fy,cz],'y',R,40).map(xy);
+ f+=`<path d="M${out.join('L')}Z M${hole.join('L')}Z" fill-rule="evenodd" fill="var(--hp-f)"/>`;
+ f+=poly([[x,fy,z],[x,fy+.4,z],[x,fy+.4,z+8.2],[x,fy,z+8.2]],F('hp','s'));
+ for(const rr of[R,R*.75,R*.5,R*.25])f+=poly(ringP([cx,fy-.05,cz],'y',rr,40),'none',` stroke="var(--edge)" stroke-width="${rr===R?.16:.09}"`);
+ for(let i=0;i<8;i++){const t=i/8*Math.PI*2;f+=ln([[cx+R*.25*Math.cos(t),fy-.05,cz+R*.25*Math.sin(t)],[cx+R*Math.cos(t),fy-.05,cz+R*Math.sin(t)]],'var(--edge)',.08)}
+ f+=poly(ringP([cx,fy-.06,cz],'y',.45),'var(--hp)');
+ f+=poly([[51.3,fy-.01,z+.6],[54.6,fy-.01,z+.6],[54.6,fy-.01,z+7.6],[51.3,fy-.01,z+7.6]],'var(--hpd-f)');
+ for(let zz=z+1.2;zz<z+7.3;zz+=.7)f+=ln([[51.6,fy-.02,zz],[54.3,fy-.02,zz]],'rgba(0,40,25,.22)',.07);
+ for(const[px,pz]of[[x+.4,z+.4],[x+w-.4,z+.4],[x+.4,z+7.8],[x+w-.4,z+7.8]])f+=screw([px,fy-.03,pz],.16);
+ f+=poly([[x,fy,z+8.2],[x+w,fy,z+8.2],[x+w,fy+.4,z+8.2],[x,fy+.4,z+8.2]],F('hp','t'));
+ add('O','OF',f);
+ let l=box(x-.1,-13.5,z+8.2,w+.2,4.6,.45,'hp');for(let xx=x+1;xx<x+w;xx+=2.2)l+=ln([[xx,-13.5,z+8.65],[xx,-8.9,z+8.65]],'var(--faint)',.07);
+ l+=screw([x+.4,-13.1,z+8.66],.16)+screw([x+w-.4,-13.1,z+8.66],.16);
+ add('O','OL',l);
+ // service valves (on the right side of the body; flare nuts)
+ add('O','O',collar([55.25,-11.6,3.2],'x',.6)+collar([55.25,-10.4,4.8],'x',.75));
+}
+
+/* ---------- roof ---------- */
+function roof(){const pitch=Math.tan(35*Math.PI/180),zr=y=>56+(y<=22?(y+1.5):(45.5-y))*pitch,R=22;
+ let s='';const t=2.2;
+ // back slope insulation (barely visible), then front slope with rafters
+ s+=poly([[0,R,zr(R)+t],[64,R,zr(R)+t],[64,44,zr(44)+t],[0,44,zr(44)+t]],'var(--ins-t)');
+ s+='<g class="riend">'+poly([[0,R,zr(R)],[0,44,zr(44)],[0,44,zr(44)+t],[0,R,zr(R)+t]],'var(--ins-s)')+poly([[0,0,zr(0)],[0,R,zr(R)],[0,R,zr(R)+t],[0,0,zr(0)+t]],'var(--ins-s)')+'</g>';
+ s+=poly([[0,0,zr(0)],[64,0,zr(0)],[64,0,zr(0)+t],[0,0,zr(0)+t]],'var(--ins-f)');
+ s+=poly([[0,0,zr(0)+t],[64,0,zr(0)+t],[64,R,zr(R)+t],[0,R,zr(R)+t]],'var(--ins-t)');
+ for(let x=0;x<64;x+=6){s+=poly([[x,0,zr(0)+t+.01],[x+.7,0,zr(0)+t+.01],[x+.7,R,zr(R)+t+.01],[x,R,zr(R)+t+.01]],F('joist','t'));
+  s+=poly([[x,0,zr(0)],[x+.7,0,zr(0)],[x+.7,0,zr(0)+t],[x,0,zr(0)+t]],F('joist','f'))}
+ s+=ln([[0,R,zr(R)+t],[64,R,zr(R)+t]],'var(--hl)',.1);
+ add('RI','RI',s);
+ s='';const g=.7;
+ s+=poly([[-1.5,R,zr(R)+t+g+.8],[65.5,R,zr(R)+t+g+.8],[65.5,45.5,zr(45.5)+t+g+.8],[-1.5,45.5,zr(45.5)+t+g+.8]],F('tile','t'));
+ s+=poly([[-1.5,R,zr(R)+t+g],[-1.5,45.5,zr(45.5)+t+g],[-1.5,45.5,zr(45.5)+t+g+.8],[-1.5,R,zr(R)+t+g+.8]],F('tile','s'));
+ s+=poly([[-1.5,-1.5,zr(-1.5)+t+g],[-1.5,R,zr(R)+t+g],[-1.5,R,zr(R)+t+g+.8],[-1.5,-1.5,zr(-1.5)+t+g+.8]],F('tile','s'));
+ s+=poly([[-1.5,-1.5,zr(-1.5)+t+g],[65.5,-1.5,zr(-1.5)+t+g],[65.5,-1.5,zr(-1.5)+t+g+.8],[-1.5,-1.5,zr(-1.5)+t+g+.8]],F('tile','f'));
+ const top=y=>zr(y)+t+g+.8;
+ s+=poly([[-1.5,-1.5,top(-1.5)],[65.5,-1.5,top(-1.5)],[65.5,R,top(R)],[-1.5,R,top(R)]],F('tile','t'));
+ for(let y=-.2,i=0;y<R-.5;y+=1.55,i++){s+=ln([[-1.5,y,top(y)],[65.5,y,top(y)]],'rgba(0,0,0,.22)',.09);
+  for(let x=-1.5+(i%2?1.2:2.4);x<65.4;x+=2.4)s+=ln([[x,y,top(y)],[x,Math.min(y+1.55,R),top(Math.min(y+1.55,R))]],'rgba(0,0,0,.12)',.06)}
+ // ridge cap (curved, shaded as a cylinder along x) and half-round gutter
+ const rc=P(-1.5,R,top(R)),rd=P(65.5,R,top(R));
+ s+=`<path d="M${r2(rc[0])},${r2(rc[1])}L${r2(rd[0])},${r2(rd[1])}" stroke="var(--tile-s)" stroke-width="1.5" stroke-linecap="round"/><path d="M${r2(rc[0])},${r2(rc[1]-.35)}L${r2(rd[0])},${r2(rd[1]-.35)}" stroke="var(--tile-t)" stroke-width=".5" stroke-linecap="round"/>`;
+ const g0=P(-1.5,-2.2,zr(-1.5)+t+g-.1),g1=P(65.5,-2.2,zr(-1.5)+t+g-.1);
+ s+=`<path d="M${r2(g0[0])},${r2(g0[1])}L${r2(g1[0])},${r2(g1[1])}" stroke="var(--metal-s)" stroke-width="1.1" stroke-linecap="round"/><path d="M${r2(g0[0])},${r2(g0[1]-.3)}L${r2(g1[0])},${r2(g1[1]-.3)}" stroke="var(--hl)" stroke-width=".25" stroke-linecap="round"/>`;
+ add('RT','RT',s);
+}
+
+/* ---------- pipes ---------- */
+function pipe(slot,kind,r,pts,o={}){if(o.cable)kind='cable';PIPES.push({slot,kind,r,pts,dir:o.dir||1,flow:o.flow!==false,draw:o.draw!==false,grp:o.grp||kind,el:null})}
+function pipes(B){
+ const g='G';
+ // refrigerant: exterior runs drawn before the unit body; gas line deeper so first
+ pipe('O','ref',.56,[[55.25,-10.4,4.8,'O'],[59,-10.4,4.8,'O'],[59,-.9,4.8,'O'],[59,-.9,13,g],[59,0,13,g]],{grp:'gas'});
+ pipe('O','ref',.42,[[55.25,-11.6,3.2,'O'],[57.8,-11.6,3.2,'O'],[57.8,-.9,3.2,'O'],[57.8,-.9,13,g],[57.8,0,13,g]],{grp:'liq'});
+ pipe('G.q','ref',.56,[[59,0,13,g],[59,10,13,g]],{grp:'gas'});
+ pipe('G.q','ref',.42,[[57.8,0,13,g],[57.8,10,13,g]],{grp:'liq'});
+ add('G.q','G',collar([59,9.98,13],'y',.75)+collar([57.8,9.98,13],'y',.6)+poly(ringP([58.4,3.02,13],'y',1.7),F('white','f'),' stroke="var(--edge)" stroke-width=".08"'));
+ const Zs=Z1;
+ if(!B){
+  // hybrid: hydro → boiler → radiators; return → hydro
+  pipe('G.p','sup',.33,[[58.4,14.6,11,g],[58.4,14.6,8.6,g],[58.4,18.6,8.6,g],[58.4,18.6,14,g]]);
+  pipe('G.p','ret',.33,[[21,39.2,6.2,g],[21,39.2,4.3,g],[59.4,39.2,4.3,g],[59.4,12.6,4.3,g],[59.4,12.6,11,g]]);
+  pipe('G.p','sup',.33,[[60.4,21.2,14,g],[60.4,21.2,5.3,g],[60.4,40.3,5.3,g],[11,40.3,5.3,g],[11,40.3,6.2,g]]);
+  pipe('G.p','sup',.33,[[33,40.3,5.3,g],[33,40.3,6.2,g]],{flow:false});
+  pipe('G.p','ret',.33,[[41.8,39.2,6.2,g],[41.8,39.2,4.3,g]],{flow:false});
+  pipe('G.p','gas',.3,[[60.6,6.8,Zs,g],[60.6,6.8,6.5,g]],{flow:false});
+  pipe('G.p','gas',.3,[[60.6,8.4,6.5,g],[60.6,8.4,5.9,g],[60.6,19.8,5.9,g],[60.6,19.8,14,g]],{flow:false});
+  // DHW from the combi boiler up to the bathroom
+  pipe('G.q','dhw',.3,[[58.6,17.8,14,g],[58.6,17.8,12.5,g],[56.6,17.8,12.5,g],[56.6,21.5,12.5,g],[56.6,21.5,28,g],[56.6,21.5,28,'J']],{flow:false});
+ }else{
+  pipe('G.p','sup',.33,[[60.4,14.8,11,g],[60.4,14.8,5.3,g],[60.4,32.6,5.3,g],[60.4,32.6,10,g],[60.4,34.3,10,g]]);
+  pipe('G.p','ret',.33,[[60.4,34.3,7,g],[60.4,33.8,7,g],[59.4,33.8,7,g],[59.4,33.8,4.3,g],[59.4,12.6,4.3,g],[59.4,12.6,11,g]]);
+  pipe('G.p','sup',.3,[[58,14.2,11,g],[58,14.2,8,g],[58,18.9,8,g]]);
+  pipe('G.p','ret',.3,[[57.3,18.55,6.5,g],[57.3,13.6,6.5,g],[57.3,13.6,11,g]]);
+  add('G.c','G','');
+  // manifold bars
+  pipe('G.c','sup',.36,[[60.4,34.3,10,g],[60.4,40.3,10,g]],{flow:false});
+  pipe('G.c','ret',.36,[[60.4,34.3,7,g],[60.4,40.3,7,g]],{flow:false});
+  // DHW from the cylinder top
+  pipe('G.q','dhw',.3,[[56.6,21.5,Z1+15.4,g],[56.6,21.5,28,g],[56.6,21.5,28,'J']],{flow:false});
+  ufh();
+ }
+ // risers to the upper floor (at y 27/28), through the joists, boards, to two radiators
+ pipe('G.p','sup',.33,[[60.4,27,5.3,g],[60.4,27,28,g],[60.4,27,28,'J'],[60.4,27,29.85,'J']],{grp:'usup'});
+ pipe('G.p','ret',.33,[[59.4,28,29.85,'J'],[59.4,28,28,'J'],[59.4,28,28,g],[59.4,28,4.3,g]],{grp:'uret'});
+ pipe('J.p','sup',.33,[[60.4,27,29.85,'J'],[60.4,40.3,29.85,'J']],{grp:'usup'});
+ pipe('J.p','ret',.33,[[59.4,39.3,29.85,'J'],[59.4,28,29.85,'J']],{grp:'uret'});
+ pipe('J.q','sup',.33,[[60.4,40.3,29.85,'J'],[9.5,40.3,29.85,'J'],[9.5,40.3,30.2,'J'],[9.5,40.3,30.2,'B']],{grp:'usup'});
+ pipe('J.q','ret',.33,[[20.6,39.3,30.2,'B'],[20.6,39.3,30.2,'J'],[20.6,39.3,29.85,'J'],[59.4,39.3,29.85,'J']],{grp:'uret'});
+ pipe('B','sup',.33,[[9.5,40.3,30.2,'B'],[9.5,40.3,30.5,'B'],[9.5,40.3,30.5,'U']],{flow:false});
+ pipe('B','ret',.33,[[20.6,39.3,30.5,'U'],[20.6,39.3,30.5,'B'],[20.6,39.3,30.2,'B']],{flow:false});
+ pipe('U.p','sup',.33,[[B?6.15:8.65,40.3,30.5,'U'],[B?6.15:8.65,40.3,32,'U']],{flow:false});
+ pipe('U.p','sup',.33,[[9.5,40.3,30.5,'U'],[9.5,40.3,31.4,'U'],[B?6.15:8.65,40.3,31.4,'U']],{flow:false});
+ pipe('U.p','ret',.33,[[20.6,39.3,31.6,'U'],[20.6,39.3,30.5,'U']],{flow:false});
+ // branch to the right-wall radiator
+ pipe('J.p','sup',.3,[[60.4,26.6,29.85,'J'],[60.4,26.6,30.2,'J'],[60.4,26.6,30.2,'B']],{flow:false});
+ pipe('B','sup',.3,[[60.4,26.6,30.2,'B'],[60.4,26.6,30.5,'U']],{flow:false});
+ pipe('U.p','sup',.3,[[60.4,26.6,30.5,'U'],[60.4,26.6,32,'U']],{flow:false});
+ // DHW in the joists to the basin
+ pipe('J.p','dhw',.28,[[56.6,21.5,29.4,'J'],[56.6,37.9,29.4,'J']],{flow:false});
+ pipe('J.q','dhw',.28,[[56.6,37.9,29.4,'J'],[56.6,37.9,29.85,'J'],[45,37.9,29.85,'J'],[45,37.9,30.2,'J'],[45,37.9,30.2,'B']],{flow:false});
+ pipe('B','dhw',.28,[[45,37.9,30.2,'B'],[45,37.9,30.5,'U']],{flow:false});
+ pipe('U.c','dhw',.28,[[45,37.9,30.5,'U'],[45,38.98,31.2,'U']],{flow:false});
+ pipe('J.p','dhw',.28,[[56.6,21.5,28,'J'],[56.6,21.5,29.4,'J']],{flow:false});
+ // floor rosettes where pipes pass the boards
+ for(const[x,y]of[[9.5,40.3],[20.6,39.3],[60.4,26.6],[45,37.9]])add('U.p','U',poly(ringP([x,y,UZ+.01],'z',.6),F('white','f')));
+}
+// underfloor heating: three loops, bifilar meander, feeders in a channel beside the utility
+function offsetPath(pts,d){const out=[];const n=pts.length;
+ const seg=i=>{const a=pts[i],b=pts[i+1],dx=Math.sign(b[0]-a[0]),dy=Math.sign(b[1]-a[1]);return[-dy*d,dx*d]};
+ for(let i=0;i<n;i++){if(i===0){const o=seg(0);out.push([pts[0][0]+o[0],pts[0][1]+o[1]])}else if(i===n-1){const o=seg(n-2);out.push([pts[i][0]+o[0],pts[i][1]+o[1]])}
+  else{const o1=seg(i-1),o2=seg(i);out.push([pts[i][0]+o1[0]+o2[0],pts[i][1]+o1[1]+o2[1]])}}return out}
+let UFH=[];
+function ufh(){UFH=[];const s=1.5,x0=4,x1=47;const zones=[40.5,27.5,14.5];
+ const tails=[[59.2,39.6],[60.4,38.8],[59.2,37.6],[60.4,36.8],[59.2,35.6],[60.4,34.8]];
+ const zt=Z1-.15-.01; // top of the screed
+ let mf='';
+ zones.forEach((y1,k)=>{
+  const rows=[y1-1.5,y1-4.5,y1-7.5,y1-10.5];const c=[[x1+.8,rows[0]]];
+  rows.forEach((y,i)=>{if(i%2===0){c.push([x0+s,y]);if(i<3)c.push([x0+s,rows[i+1]])}else{c.push([x1-s,y]);if(i<3)c.push([x1-s,rows[i+1]])}});
+  const supL=offsetPath(c,s/2),retL=offsetPath(c,-s/2);
+  const ent=supL[0],ex=retL[0];
+  const cs=48.6+2*k*.8,cr=48.6+(2*k+1)*.8,ts=tails[2*k],tr=tails[2*k+1];
+  const feedS=[[ts[0],ts[1]],[cs,ts[1]],[cs,ent[1]],[ent[0],ent[1]]];
+  const feedR=[[ex[0],ex[1]],[cr,ex[1]],[cr,tr[1]],[tr[0],tr[1]]];
+  const loop=[...feedS,...supL.slice(1),...retL.slice().reverse().slice(0,-1),...feedR];
+  UFH.push(loop.map(p=>[p[0],p[1],zt]));
+  // tails: down from the manifold bars to the screed (stretch through finish)
+  const st=[[ts[0],ts[1],10,'G'],[ts[0],ts[1],Z1,'G'],[ts[0],ts[1],Z1-.15,'F'],[ts[0],ts[1],Z1-.15,'S'],[ts[0],ts[1],zt,'S']];
+  const rt=[[tr[0],tr[1],zt,'S'],[tr[0],tr[1],Z1-.15,'S'],[tr[0],tr[1],Z1-.15,'F'],[tr[0],tr[1],Z1,'G'],[tr[0],tr[1],7,'G']];
+  pipe('G.c','sup',.22,[[60.4,ts[1],10,'G'],[ts[0],ts[1],10,'G'],st[1]],{flow:false});
+  pipe('F','sup',.22,[st[1],st[2]],{flow:false});pipe('S','sup',.22,[st[3],st[4]],{flow:false});
+  pipe('S','ret',.22,[rt[0],rt[1]],{flow:false});pipe('F','ret',.22,[rt[2],rt[3]],{flow:false});pipe('G.c','ret',.22,[rt[3],rt[4]],{flow:false});
+  mf+=cyl(ts[0],ts[1]-.0,10.3,.24,.9,'white')+poly(ringP([ts[0],ts[1],11.2],'z',.24),'var(--sup)');
+ });
+ // feeder + loop pipes drawn as temperature gradient (supply colour → return colour)
+ let g='';const K=6;
+ UFH.forEach(loop=>{let L=0;const cum=[0];for(let i=1;i<loop.length;i++){L+=Math.hypot(loop[i][0]-loop[i-1][0],loop[i][1]-loop[i-1][1]);cum.push(L)}
+  const pass=(w,col)=>{let o='';for(let i=1;i<loop.length;i++){const t=(cum[i-1]+cum[i])/2/L;o+=`<path d="M${xy(loop[i-1])}L${xy(loop[i])}" stroke="${col(t)}" stroke-width="${w}"/>`}return o};
+  g+=`<g fill="none" stroke-linecap="round" stroke-linejoin="round">`+pass(.58,()=> 'var(--edge)')+pass(.44,t=>`color-mix(in oklab, var(--sup) ${Math.round((1-t)*100)}%, var(--ret))`)+pass(.12,()=> 'rgba(255,255,255,.45)')+`</g>`;
+  pipe('S','ufh',.22,loop.map(p=>[p[0],p[1],p[2],'S']),{draw:false});
+ });
+ add('S','S',g);
+ add('G.c','G',mf);
+}
+
+
+/* ================= detail scene: the indoor unit taken apart (units: cm) ================= */
+let GID=0;
+function hull(pts){pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+ for(const q of pts){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=0)lo.pop();lo.push(q)}
+ for(const q of pts.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}return lo.slice(0,-1).concat(up.slice(0,-1))}
+// cylinder lying along y (pump motor, gauge body): silhouette = hull of both end rings, shaded across its axis
+function cylY(cx,y0,y1,cz,r,m,o={}){const a=ringP([cx,y0,cz],'y',r,36),b=ringP([cx,y1,cz],'y',r,36);const H=hull([...a,...b].map(q=>P(...q)));
+ const ax=[-sa,-ca*SE],L=Math.hypot(ax[0],ax[1]),n=[-ax[1]/L,ax[0]/L],c=P(cx,(y0+y1)/2,cz),id='gy'+(GID++);
+ let s=`<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${r2(c[0]-n[0]*r)}" y1="${r2(c[1]-n[1]*r)}" x2="${r2(c[0]+n[0]*r)}" y2="${r2(c[1]+n[1]*r)}"><stop offset="0" style="stop-color:var(--${m}-s)"/><stop offset=".62" style="stop-color:var(--${m}-t)"/><stop offset="1" style="stop-color:var(--${m}-f)"/></linearGradient></defs>`;
+ s+=`<path d="M${H.map(q=>r2(q[0])+','+r2(q[1])).join('L')}Z" fill="url(#${id})"/>`;if(!o.nc)s+=poly(a,o.cap||F(m,'f'));return s}
+let DISP={o:[56.98,13.4,17.75],face:'x',size:.95};
+const GAUGE={c:[22,4.48,24],R:3.2};
+const gaugeAng=b=>(225-b/4*270)*Math.PI/180;
+function buildHydro(){S={};PIPES=[];GID=0;DISP={o:[15.5,-1.53,64.6],face:'y',size:4.6};
+ let s='';
+ /* wall, floor and a soft shadow (fixed) */
+ s+=box(-78,-46,-34,150,90,3,'plinth');
+ s+=`<path d="M${[[-6,-6,-31],[52,-6,-31],[52,44,-31],[-6,44,-31]].map(xy).join('L')}Z" fill="var(--shadow)" stroke="none" filter="url(#soft)" opacity=".6"/>`;
+ s+=box(-78,41,-31,150,3,128,'inner',{nl:1,nt:1});s+=box(-78,40.2,-31,150,.8,7,'white',{nl:1});
+ for(const x of[-60,-30,60])s+=ln([[x,41,-31],[x,41,97]],'var(--faint)',.12);
+ add('wall','HW',s);
+ /* connection stubs below the chassis: refrigerant flare nuts, water ball valves */
+ s='';
+ for(const[x,y,r,m]of[[8,35.5,.8,'hp'],[8,33,.55,'hp']])s+=collar([x,y,-14],'z',r*1.9,'metal');
+ for(const[x,y,c]of[[28,36.5,'var(--sup)'],[36,33,'var(--ret)']]){s+=box(x-1.7,y-1.7,-9.5,3.4,3.4,3.4,'metal');s+=box(x-.4,y-6.5,-7.6,.8,5,.8,'dark',{tp:c,fr:c})}
+ add('st','H0',s);
+ /* chassis: bottom plate, back plate, right side, rails, label */
+ s=box(0,0,0,45,37,1.5,'white')+box(0,37,1.5,45,1.5,88.5,'white',{nl:1})+box(43.8,0,1.5,1.2,37,88.5,'white',{nf:1});
+ s+=box(3,36.4,4,1.4,.6,80,'metal')+box(40.6,36.4,4,1.4,.6,80,'metal');
+ for(const z of[10,30,50,70])s+=screw([3.7,36.38,z],.35)+screw([41.3,36.38,z],.35);
+ s+=box(28,36.6,78,10,.4,6,'metal');for(let i=0;i<3;i++)s+=ln([[29,36.58,82.6-i*1.5],[i?35:37,36.58,82.6-i*1.5]],'var(--faint)',.2);
+ for(const[x,y,r]of[[8,35.5,1.3],[8,33,1.1],[28,36.5,1.8],[36,33,1.8]])s+=poly(ringP([x,y,1.51],'z',r),'var(--dark-f)');
+ // air vent + safety valve on the supply, flow sensor on the supply riser (fixed to the chassis)
+ s+=`<g data-part="6">`+cyl(21,36.5,66,.9,1.6,'amber')+cyl(21,36.5,67.6,1.3,3,'metal')+cyl(21,36.5,70.6,.5,.8,'dark')+`</g>`;
+ add('h0','H0',s);
+ /* pipes: refrigerant up to the plate heat exchanger, water through pump and out */
+ pipe('hp','ref',.8,[[8,35.5,-14,'H0'],[8,35.5,58,'H0'],[8,30,58,'H1']],{grp:'gas'});
+ pipe('hp','ref',.55,[[8,33,-14,'H0'],[8,33,34,'H0'],[8,30,34,'H1']],{grp:'liq'});
+ pipe('hp','sup',1.1,[[14,30,58,'H1'],[14,36.5,58,'H0'],[14,36.5,66,'H0'],[28,36.5,66,'H0'],[28,36.5,-12,'H0']]);
+ pipe('hp','ret',1.1,[[36,33,-12,'H0'],[36,33,8,'H0'],[36,27,8,'H2'],[36,27,10,'H2']]);
+ pipe('hp','ret',1.1,[[36,27,19,'H2'],[36,27,22,'H2'],[36,33,22,'H0'],[36,33,26,'H0'],[14,33,26,'H0'],[14,33,34,'H0'],[14,30,34,'H1']]);
+ pipe('hp','ret',.5,[[36,33,26,'H0'],[36,33,50,'H0'],[36,26,50,'H3'],[36,26,54,'H3']],{flow:false});
+ pipe('hp','gas',.22,[[28,35.3,31,'H0'],[22,35.3,31,'H0'],[22,9,31,'H5'],[22,9,24,'H5'],[22,7.2,24,'H5']],{flow:false});
+ pipe('hp','gas',.3,[[25,6.5,70,'H4'],[25,6.5,64,'H4'],[30,24,22,'H2'],[34,24,19,'H2']],{flow:false,cable:1});
+ add('hp','H0',`<g data-part="7">`+box(26.2,34.4,33,3.6,3.2,6,'hpd')+box(27.2,33.9,38.2,1.6,.6,1.4,'dark')+`</g>`);
+ add('hp','H0',`<g data-part="6">`+box(19.8,34.2,60.4,2.6,2.6,4,'metal')+cyl(21.1,34.4,64.4,.8,1.2,'amber')+`</g>`);
+ /* components, painted far → near */
+ const it=[];const put=(p,a,svg)=>{it.push([dep(...p),a,svg])};
+ // 3 expansion vessel
+ {let v=cyl(36,26,54,.8,2.2,'metal')+cyl(36,26,56,6,22,'white',{nt:1})+dome(36,26,78,6,3.2,'white');
+  for(const z of[62,72])v+=ln(ring(36,26,z,6,LA,RA,26),'var(--faint)',.18);
+  v+=ln(ring(36,26,67,6.05,LA,RA,26),'var(--metal-s)',.7);
+  v+=cyl(36,26,80.6,.45,1.4,'metal')+cyl(36,26,82,.7,.6,'dark');
+  const a0=-Math.PI/2-.35,a1=-Math.PI/2+.45,pl=[];for(let i=0;i<=6;i++){const t=a0+(a1-a0)*i/6;pl.push([36+6.03*Math.cos(t),26+6.03*Math.sin(t)])}
+  v+=`<path d="M${pl.map(q=>xy([q[0],q[1],58.5])).join('L')}L${pl.slice().reverse().map(q=>xy([q[0],q[1],65.5])).join('L')}Z" fill="var(--white-t)"/>`;
+  for(let k=0;k<3;k++)v+=ln(pl.slice(1,k===2?4:6).map(q=>[q[0],q[1],64-k*1.6]),'var(--faint)',.2);
+  put([36,26,66],'H3',`<g data-part="3">${v}</g>`)}
+ // 1 plate heat exchanger: plates stacked along y, chevron pattern on the end plate
+ {let v=box(5,18,30,12,12,32,'metal');
+  for(let y=18.5;y<30;y+=.5)v+=ln([[5,y,30],[5,y,62]],'rgba(0,0,0,.16)',.08)+ln([[5,y,62],[17,y,62]],'rgba(0,0,0,.14)',.07);
+  v+=box(5,17,30,12,1,32,'metal');
+  for(let z=32.5;z<60;z+=2.6)v+=ln([[5,17,z],[11,17,z+2],[17,17,z]],'rgba(0,0,0,.18)',.12);
+  for(const[x,z]of[[6.2,31.2],[15.8,31.2],[6.2,60.8],[15.8,60.8]])v+=screw([x,16.98,z],.38);
+  put([11,24,46],'H1',`<g data-part="1">${v}</g>`)}
+ // 2 circulation pump: cast housing on the return, wet-rotor motor facing front
+ {let v=collar([36,27,9.95],'z',1.9)+box(32,23,10,8,8,9,'dark')+collar([36,27,19.05],'z',1.9);
+  v+=cylY(36,14,23,14.5,4.2,'white')+poly(ringP([36,13.96,14.5],'y',3.1),'var(--white-t)')+poly(ringP([36,13.95,14.5],'y',1.2),'var(--hp)',' stroke="none"');
+  for(let i=0;i<6;i++){const t=i/6*Math.PI*2;v+=dot([36+2.3*Math.cos(t),13.94,14.5+2.3*Math.sin(t)],.28,i<4?'var(--hp)':'var(--faint)')}
+  v+=box(33.4,16,18.4,5.2,5,2.4,'white');for(let i=0;i<3;i++)v+=ln([[34,16+i*1.4+.7,20.8],[38,16+i*1.4+.7,20.8]],'var(--faint)',.14);
+  for(let y=15;y<22.5;y+=1.2)v+=ln(ringP([36,y,14.5],'y',4.21,36).filter(q=>q[2]<14.5-1),'var(--faint)',.1);
+  put([36,20,15],'H2',`<g data-part="2">${v}</g>`)}
+ // 5 controller: board with chips, capacitors, relays and terminal strip in a metal box
+ {let v=box(20,6,70,22,10,16,'metal');
+  v+=poly([[21,5.98,71],[41,5.98,71],[41,5.98,85],[21,5.98,85]],'var(--pcb-f)');
+  for(let x=22;x<41;x+=2.4)v+=ln([[x,5.97,74.2],[x,5.97,84.2]],'rgba(255,255,255,.12)',.12);
+  v+=box(27,5.2,77.5,5,.8,5,'dark')+box(34.5,5.4,80,3,.6,2.4,'dark')+box(34.5,5.4,76.2,3,.6,2.4,'dark')+box(22.2,4.8,79,3.4,1.2,3.4,'white');
+  for(const[x,z]of[[23.2,76],[25,76],[38.8,83],[38.8,80.6]])v+=cylY(x,4.6,5.98,z,.7,'dark');
+  for(let x=21.6;x<40.6;x+=1.6){v+=box(x,5,71.3,1.4,1,1.8,'hp');v+=dot([x+.7,4.98,72.2],.3,'var(--edge)')}
+  for(let x=27.5;x<32;x+=.8)v+=ln([[x,5.18,82.5],[x,5.18,83.2]],'var(--hl)',.12);
+  v+=screw([20.8,5.97,85.3],.4)+screw([41.2,5.97,85.3],.4);
+  put([31,11,78],'H4',`<g data-part="5">${v}</g>`)}
+ // 4 pressure gauge: dial 0–4 bar, green band 1–2 bar, live needle
+ {const[gx,gy,gz]=GAUGE.c,R=GAUGE.R;let v=cylY(gx,gy,gy+2.4,gz,R+.5,'metal')+poly(ringP([gx,gy-.01,gz],'y',R,40),'var(--white-t)');
+  const pt=(t,r)=>[gx+r*Math.cos(t),gy-.02,gz+r*Math.sin(t)];
+  const band=[];for(let i=0;i<=12;i++)band.push(pt(gaugeAng(1+i/12),R*.78));v+=ln(band,'var(--hp)',.5);
+  for(let i=0;i<=16;i++){const t=gaugeAng(i/4),mj=i%4===0;v+=ln([pt(t,R*(mj?.62:.72)),pt(t,R*.9)],'var(--edge)',mj?.2:.1)}
+  v+=`<g id="gNeedle"></g>`+dot([gx,gy-.04,gz],.38,'var(--dark-f)');
+  put([gx,gy,gz],'H5',`<g data-part="4">${v}</g>`)}
+ it.sort((a,b)=>b[0]-a[0]);for(const[,a,v]of it)add('hc',a,v);
+ /* front cover with display, gauge opening and trim (slides off to the left) */
+ {const fy=-1.5;let v=box(0,fy,0,45,38.5,90,'white',{nf:1});
+  const out=[[0,fy,0],[45,fy,0],[45,fy,90],[0,fy,90]].map(xy),hole=ringP([22,fy,24],'y',4.1,40).map(xy);
+  v+=`<path d="M${out.join('L')}Z M${hole.join('L')}Z" fill-rule="evenodd" fill="var(--white-f)"/>`;
+  v+=poly(ringP([22,fy-.01,24],'y',4.6,40),'none',' stroke="var(--edge)" stroke-width=".25"');
+  v+=poly([[0,fy-.01,84],[45,fy-.01,84],[45,fy-.01,86],[0,fy-.01,86]],'var(--hp)',' stroke="none"');
+  v+=poly([[13,fy-.01,61],[32,fy-.01,61],[32,fy-.01,70],[13,fy-.01,70]],'var(--dark-f)');
+  v+=`<g id="dispT"></g>`+dot([35,fy-.02,65.5],.55,'var(--hp)');
+  for(let i=0;i<8;i++){const x=9+i*3.6;v+=poly([[x,fy-.01,4],[x+1.6,fy-.01,4],[x+1.6,fy-.01,11],[x,fy-.01,11]],'var(--white-s)')}
+  for(const[x,z]of[[2.2,2.2],[42.8,2.2],[2.2,80],[42.8,80]])v+=screw([x,fy-.02,z],.45);
+  v+=ln([[0,fy,90],[45,fy,90]],'var(--hl)',.3);
+  add('hf','H6',v)}
+}
+const HYD=()=>{const cool=st8.sc==='C'&&st8.season==='z';return[
+ {id:'h1',n:1,name:'Platenwisselaar',col:'#10B981',p:[11,16.9,57,'H1'],
+  what:cool?'In de zomer werkt hij andersom: het koudemiddel verdampt hier en haalt warmte uit het cv-water. Dat water gaat koel de vloer in.':'Een pakket dunne roestvrijstalen platen, aan elkaar gesoldeerd. Koudemiddel en cv-water stromen om en om tussen de platen, in tegengestelde richting, zonder elkaar te raken. Het hete koudemiddelgas condenseert en geeft zijn warmte af aan het water.',
+  real:[['〰','<b>Twee circuits:</b> groen = koudemiddel van de buitenunit, oranje/blauw = cv-water. Ze mengen nooit.'],['📐','<b>Maat:</b> ongeveer een dik boek, maar met een groot plaatoppervlak.']]},
+ {id:'h2',n:2,name:'Circulatiepomp',col:'#0EA5E9',p:[36,13.8,19,'H2'],
+  what:'Pompt het cv-water rond door radiatoren of vloer en terug. Een moderne pomp past zijn toerental zelf aan de vraag aan.',
+  real:[['⚡','<b>Verbruik:</b> meestal tientallen watt, een fractie van de compressor.'],['🔇','<b>Geluid:</b> een zacht gezoem; dit is het enige bewegende deel in de binnenkast.']]},
+ {id:'h3',n:3,name:'Expansievat',col:'#94A3B8',p:[36,19.6,74,'H3'],
+  what:'Water zet uit als het warmer wordt. In het vat zit een rubberen membraan met lucht erachter. Die lucht veert mee, zodat de druk in het systeem niet te hoog oploopt.',
+  real:[['🔧','<b>Onderhoud:</b> de voordruk wordt bij een onderhoudsbeurt gecontroleerd.']]},
+ {id:'h4',n:4,name:'Manometer',col:'#94A3B8',p:[22,4.3,28.4,'H5'],
+  what:'Laat de waterdruk in het cv-systeem zien. Bij een koude installatie staat hij meestal tussen 1 en 2 bar (het groene vlak).',
+  real:[['👀','<b>Zelf checken:</b> zakt de druk steeds verder, dan lekt er ergens water of zit er lucht in het systeem.']]},
+ {id:'h5',n:5,name:'Regelaar',col:'#10B981',p:[31,4.6,86.5,'H4'],
+  what:cool?'Bij koelen houdt hij het water net boven het dauwpunt, zodat er geen vocht op de vloer neerslaat.':'Het brein. Hij krijgt de buitentemperatuur van een voeler (vaak in de buitenunit) en kiest met de stooklijn hoe warm het water moet zijn: hoe kouder buiten, hoe warmer het water. Zo blijft de watertemperatuur zo laag mogelijk en de COP zo hoog mogelijk.',
+  real:[['🎛','<b>Stuurt:</b> de compressor buiten, de pomp, en bij een boiler de omschakeling naar tapwater.'],['📱','<b>Instellen:</b> de stooklijn stelt de installateur in; vaak kun je hem later bijstellen via het display of een app.']]},
+ {id:'h6',n:6,name:'Ontluchter en overstort',col:'#F59E0B',p:[21,36.5,72.4,'H0'],
+  what:'Bovenop de aanvoer zit een automatische ontluchter: lucht die zich daar verzamelt, kan ontsnappen. Ernaast zit het overstortventiel, dat opengaat als de druk te hoog wordt (meestal bij 3 bar).',
+  real:[['🛡','<b>Veiligheid:</b> het overstortventiel voorkomt schade bij overdruk.']]},
+ {id:'h7',n:7,name:'Debietsensor',col:'#10B981',p:[28,33.8,40.4,'H0'],
+  what:'Meet of er genoeg water door de platenwisselaar stroomt. Stroomt er te weinig, dan stopt de warmtepomp, om de wisselaar te beschermen tegen oververhitting of bevriezen bij het ontdooien.',
+  real:[['🔌','<b>Bedraad:</b> de sensor hangt aan de regelaar, net als de pomp.']]},
+ {id:'h8',n:8,name:'Aansluitingen',col:'#94A3B8',p:[24,30,-10,'H0'],
+  what:'Onderaan komen vier leidingen binnen: twee koudemiddelleidingen van de buitenunit (groen) en de aanvoer en retour van het cv-water, met afsluiters.',
+  real:[['🔧','<b>Afsluiters:</b> zo kan de unit los voor onderhoud zonder de hele installatie leeg te laten lopen.'],['📜','<b>Koudemiddel:</b> aansluiten alleen door een F-gassen-gecertificeerde installateur.']]}]};
+function hydLive(id,M){if(M.mode==='idle')return M.why;
+ if(id==='h1')return M.mode==='cool'?`Nu: het water koelt hier af tot ${M.flow} °C`:`Nu: ${nl(M.hp)} kW warmte van koudemiddel naar water`;
+ if(id==='h2')return `Nu: pomp op ongeveer ${Math.round(35+65*M.frac)}%`;
+ if(id==='h4')return `Nu: ongeveer ${nl(barOf(M))} bar`;
+ if(id==='h5')return M.mode==='cool'?`Koelen: koelwater ${M.flow} °C`:`Stooklijn nu: ${deg(M.T)} buiten → ${Math.round(M.flow)} °C aanvoer`;
+ if(id==='h7')return 'Nu: genoeg doorstroming, de warmtepomp mag draaien';
+ return `Nu: ${M.mode==='cool'?'koelen':'verwarmen'} bij ${deg(M.T)} buiten`}
+const barOf=M=>1.3+Math.max(0,((M.flow||20)-20))*.012;
+
+/* ================= SVG assembly ================= */
+const svg=document.getElementById('svg');
+const defs=()=>{let d='<defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>';
+ d+='<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="light-dark(#cfe0ee,#2a3a4f)" style="stop-color:light-dark(#cfe0ee,#2a3a4f)"/><stop offset="1" style="stop-color:light-dark(#8fa9c0,#121c29)"/></linearGradient>';
+ for(const m in MATS){d+=`<linearGradient id="cy-${m}" x1="0" x2="1"><stop offset="0" style="stop-color:var(--${m}-s)"/><stop offset=".64" style="stop-color:var(--${m}-t)"/><stop offset="1" style="stop-color:var(--${m}-f)"/></linearGradient>`;
+  d+=`<radialGradient id="dm-${m}" cx=".62" cy=".35" r=".8"><stop offset="0" style="stop-color:var(--${m}-t)"/><stop offset=".7" style="stop-color:var(--${m}-f)"/><stop offset="1" style="stop-color:var(--${m}-s)"/></radialGradient>`}
+ return d+'</defs>'};
+const KCOL={cable:'var(--dark-f)',sup:'var(--sup)',ret:'var(--ret)',ref:'var(--hp)',dhw:'var(--dhw)',gas:'var(--gas)',ufh:'var(--sup)'};
+const PCOL={sup:'color-mix(in oklab,var(--sup) 35%,#fff)',ret:'color-mix(in oklab,var(--ret) 35%,#fff)',ref:'color-mix(in oklab,var(--hp) 30%,#fff)',dhw:'#fff',ufh:'rgba(255,255,255,.92)'};
+let SL={},ANCH=[];
+function mount(){let h=defs()+'<g id="world" stroke="var(--edge)" stroke-width=".1" stroke-linejoin="round">';
+ for(const sl of SLOTS){h+=`<g data-slot="${sl}">`;const pf=PIPEFIRST[sl];
+  if(pf)h+=`<g data-pipes></g>`;
+  const an=S[sl]||{};for(const a in an)h+=`<g data-anchor="${a}">${an[a]}</g>`;
+  if(!pf)h+=`<g data-pipes></g>`;h+='</g>'}
+ h+='</g>';svg.innerHTML=h;
+ SL={};ANCH=[...svg.querySelectorAll('[data-anchor]')];
+ for(const g of svg.querySelectorAll('[data-slot]'))SL[g.dataset.slot]=g;
+ for(const p of PIPES){const host=SL[p.slot].querySelector('[data-pipes]');const g=document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('fill','none');g.setAttribute('stroke-linecap','round');g.setAttribute('stroke-linejoin','round');
+  if(p.draw)g.innerHTML=`<path stroke="var(--edge)" stroke-width="${r2(p.r*2+.2)}"/><path stroke="${KCOL[p.kind]}" stroke-width="${r2(p.r*2)}"/><path stroke="rgba(255,255,255,.5)" stroke-width="${r2(p.r*.55)}" transform="translate(${r2(-p.r*.2)} ${r2(-p.r*.38)})"/>`;
+  g.innerHTML+=`<g data-pp fill="${PCOL[p.kind]||'#fff'}" stroke="none"></g>`;host.appendChild(g);p.el=g;p.paths=[...g.querySelectorAll(':scope>path')];p.pp=g.querySelector('[data-pp]');p.dots=[]}
+ fanEl=svg.querySelector('#fan');dispEl=svg.querySelector('#dispT');
+ // guide rails & beacons are built in their slots each frame
+}
+let fanEl,dispEl;
+
+/* per-frame layout of explode-dependent things */
+function layout(e){setOffsets(e);const op=opac(e);
+ for(const g of ANCH){const a=g.dataset.anchor,t=shift(a);g.setAttribute('transform',`translate(${r2(t[0])} ${r2(t[1])})`)}
+ const set=(sl,an,v)=>{const g=SL[sl]&&SL[sl].querySelector(`[data-anchor="${an}"]`);if(g)g.setAttribute('opacity',r2(v))};
+ if(SCN==='house'){SL['G.f'].setAttribute('opacity',r2(op.front));SL['U.f'].setAttribute('opacity',r2(op.front));
+ SL['F'].setAttribute('opacity',r2(op.floor));SL['B'].setAttribute('opacity',r2(op.floor));
+ SL['RI'].setAttribute('opacity',r2(op.roof));SL['RT'].setAttribute('opacity',r2(op.roof))}
+ for(const p of PIPES){const w=p.pts.map(W);p.cur=w;p.scr=w.map(q=>P(...q));let L=0;p.cum=[0];
+  for(let i=1;i<w.length;i++){L+=Math.hypot(w[i][0]-w[i-1][0],w[i][1]-w[i-1][1],w[i][2]-w[i-1][2]);p.cum.push(L)}p.len=L;
+  if(p.draw){const d='M'+p.scr.map(q=>r2(q[0])+','+r2(q[1])).join('L');for(const el of p.paths)el.setAttribute('d',d)}}
+ for(const g of svg.querySelectorAll('.riend'))g.setAttribute('opacity',r2(Math.min(1,e/.3)));
+ if(SCN==='house')rails(e,op.rail);
+}
+function rails(e,o){const host=SL.rail,back=SL.railB;
+ if(o<=0){host.querySelector('[data-pipes]').innerHTML='';back.querySelector('[data-pipes]').innerHTML='';return}
+ const stack=[['P',0,0],['S',2,Z1-.15],['F',Z1-.15,Z1],['G',0,28],['J',28,30.2],['B',30.2,30.5],['U',28,56]];
+ const mk=(x,y)=>{let s='';const pts=[];for(const[id,z0,z1]of stack){const a=W([x,y,z0,id]),b=W([x,y,z1,id]);pts.push(a,b)}
+  s+=`<path d="M${xy(pts[0])}L${xy(pts[pts.length-1])}" stroke="var(--shell)" stroke-width=".12" fill="none" opacity="${r2(o*.8)}"/>`;
+  for(const q of pts)s+=dot(q,.32,'var(--shell)',` opacity="${r2(o)}"`);return s};
+ host.querySelector('[data-pipes]').innerHTML=mk(0,0)+mk(64,0);back.querySelector('[data-pipes]').innerHTML=mk(0,44)}
+
+/* particles + fan + readout per animation frame */
+let flowPhase=0,fanAng=0;
+function particles(dt,M){const active=M.mode!=='idle',sp=active?2.2+7*M.frac:0;flowPhase+=dt*sp;const cool=M.mode==='cool';
+ const gap=2.4;
+ for(const p of PIPES){if(!p.flow||!p.len){hideDots(p,0);continue}
+  let dir=p.dir;if(p.grp==='liq')dir=cool?1:-1;if(p.grp==='gas')dir=cool?-1:1;
+  if(!active){hideDots(p,0);continue}
+  const ph=((dir*flowPhase)%gap+gap)%gap;let n=0;
+  for(let s=ph;s<p.len;s+=gap){const q=at(p,dir>0?s:p.len-s);let c=p.dots[n];
+   if(!c){c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',r2(Math.max(.16,p.r*.5)));p.pp.appendChild(c);p.dots.push(c)}
+   c.setAttribute('cx',r2(q[0]));c.setAttribute('cy',r2(q[1]));c.style.display='';n++}
+  hideDots(p,n)}}
+function hideDots(p,n){for(let i=n;i<p.dots.length;i++)p.dots[i].style.display='none'}
+function at(p,s){let i=1;while(i<p.cum.length-1&&p.cum[i]<s)i++;const a=p.cur[i-1],b=p.cur[i],L=p.cum[i]-p.cum[i-1]||1,t=Math.max(0,Math.min(1,(s-p.cum[i-1])/L));
+ return P(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t)}
+function fan(dt,M){if(!fanEl)return;const sp=M.mode==='idle'?0:2+9*M.frac;fanAng+=dt*sp;const cx=47.2,fy=-12.4,cz=6.3,R=2.9;let s='';
+ for(let i=0;i<3;i++){const a=fanAng+i*2.094;const pts=[];for(let k=0;k<=8;k++){const t=a+k/8*.9;pts.push([cx+R*Math.cos(t),fy,cz+R*Math.sin(t)])}
+  for(let k=8;k>=0;k--){const t=a+k/8*.5-.08;pts.push([cx+.55*Math.cos(t),fy,cz+.55*Math.sin(t)])}
+  s+=poly(pts,'var(--hpd-f)',' stroke="var(--edge)" stroke-width=".07"')}
+ s+=poly(ringP([cx,fy-.02,cz],'y',.62),'var(--dark-f)');fanEl.innerHTML=s}
+
+/* ================= camera ================= */
+const fig=document.getElementById('fig');
+let cam=null,camMode='all',free=null;
+function rectOf(pts,pad=.12){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const p of pts){const q=P(...W(p));a=Math.min(a,q[0]);b=Math.min(b,q[1]);c=Math.max(c,q[0]);d=Math.max(d,q[1])}
+ const w=c-a,h=d-b;return fitAspect([a-w*pad,b-h*pad,w*(1+2*pad),h*(1+2*pad)])}
+const dockEl=document.getElementById('dock');
+let INS=null;function insets(){if(INS)return INS;const over=getComputedStyle(dockEl).position==='absolute';const dh=over?dockEl.offsetHeight+18:6;document.getElementById('card').style.setProperty('--dockH',dockEl.offsetHeight+'px');
+ const inf=document.getElementById('info'),side=over&&!inf.hidden&&fig.clientWidth>700?inf.offsetWidth+20:0;return INS=[over?52:30,dh,0,side]}
+function fitAspect(r){const cw=fig.clientWidth||800,ch=fig.clientHeight||600,[t,b,l,rt]=insets(),vw=Math.max(160,cw-l-rt),vh=Math.max(120,ch-t-b),ar=vw/vh;let[x,y,w,h]=r;
+ if(w/h<ar){const nw=h*ar;x-=(nw-w)/2;w=nw}else{const nh=w/ar;y-=(nh-h)/2;h=nh}const k=w/vw;return[x-l*k,y-t*k,cw*k,ch*k]}
+const corners=(x0,y0,z0,x1,y1,z1,a)=>[[x0,y0,z0,a],[x1,y0,z0,a],[x0,y1,z0,a],[x1,y1,z0,a],[x0,y0,z1,a],[x1,y0,z1,a],[x0,y1,z1,a],[x1,y1,z1,a]];
+function camTarget(){if(camMode==='free'&&free)return free;
+ if(SCN==='hydro')return rectOf([...corners(0,0,-16,45,40,90,'H0'),...corners(0,-1.5,0,45,37,90,'H6'),...corners(5,17,30,17,30,62,'H1'),...corners(32,14,10,40,31,21,'H2'),...corners(30,20,54,42,32,84,'H3'),...corners(20,4,70,42,16,86,'H4'),...corners(18,4,20,26,7,28,'H5')],.05);
+ if(camMode==='tech')return rectOf([...corners(50,3,0,64,30,26,'G')],.1);
+ if(camMode==='out')return rectOf([...corners(40,-16,0,62,3,18,'O'),...corners(54,0,10,62,4,16,'G')],.12);
+ if(camMode==='floor')return rectOf([...corners(0,0,0,64,44,4,'P'),...corners(0,0,2,64,44,3.3,'S'),...corners(0,0,3,64,44,3.6,'F')],.06);
+ return rectOf([...corners(-10,-21,-4,74,51,0,'P'),...corners(0,0,0,64,44,28,'G'),[-1.5,22,74,'RT'],[65.5,22,74,'RT'],[0,44,56,'U'],[0,-1.5,57,'RT'],...corners(43,-13,0,55,-9,11,'OL')],.04)}
+
+/* ================= state & UI ================= */
+const st8={sc:'A',season:'w',T:-3,e:0,eT:0,ev:0};
+const $=id=>document.getElementById(id);
+function applyScenario(){const B=st8.sc!=='A';if(SCN==='hydro'){update();facts();parts();for(const b of $('scn').children)b.setAttribute('aria-pressed',b.dataset.s===st8.sc);$('season').classList.toggle('on',st8.sc==='C');if(openId)openHyd(openId);return}build(st8.sc);mount();layout(st8.e);beacons();
+ for(const b of $('scn').children)b.setAttribute('aria-pressed',b.dataset.s===st8.sc);
+ $('season').classList.toggle('on',st8.sc==='C');
+ $('figTitle').textContent={A:'Hybride warmtepomp, opengewerkt',B:'All-electric met vloerverwarming',C:st8.season==='z'?'Zomer: de vloer koelt':'Winter: de vloer verwarmt'}[st8.sc];
+ facts();parts();update(true)}
+function setSeason(m){st8.season=m;for(const b of $('season').children)b.setAttribute('aria-pressed',b.dataset.m===m);
+ st8.T=m==='z'?28:-3;$('temp').value=st8.T;applyScenario()}
+
+const FACTS={
+ A:[['−60%','Gemiddeld 60% minder gas dan met alleen een cv-ketel. Nieuwer onderzoek voor RVO komt op 70%.'],['1–2 dagen','Buitenunit, muurdoorvoer en binnenunit erbij. Radiatoren en leidingen blijven.'],['± €6.000','Indicatie voor een hybride warmtepomp, vóór subsidie (ISDE).'],['Ketel blijft','De cv-ketel springt bij in de kou en maakt je warme tapwater.']],
+ B:[['100%','Gasvrij: de gasaansluiting wordt afgesloten.'],['+14 cm','Nieuwe vloeropbouw: 6 cm isolatie, 6,5 cm dekvloer met buizen, 1,5 cm afwerking. Dunne-laagsystemen kunnen vanaf ± 2 cm.'],['Weken','Leidingen leggen gaat snel, maar de dekvloer moet weken drogen voor de afwerkvloer erop mag.'],['± €12.000','Indicatie voor een all-electric warmtepomp, vóór subsidie, zonder de nieuwe vloer.']],
+ C:[['Omkeren','Een vierwegklep draait de koudemiddelkringloop om. De vloer neemt dan warmte op uit je kamers.'],['± 18 °C','Koelwater blijft boven het dauwpunt, anders slaat er vocht neer op de vloer.'],['Geen airco','Vloerkoeling haalt een paar graden van de piek af. Het voelt rustiger dan een airco, maar koelt minder hard.'],['Zelfde kast','Geen extra apparaten: dezelfde buitenunit, binnenunit en verdeler als in B.']]};
+const SRC='Bronnen: <a target="_blank" rel="noreferrer" href="https://www.rvo.nl/node/56787">RVO</a>, <a target="_blank" rel="noreferrer" href="https://solarmagazine.nl/nieuws-zonne-energie/i39123/besparing-hybride-warmtepomp-blijkt-uit-nieuw-onderzoek-groter-dan-verwacht">RVO/W/E-onderzoek 2024</a>, <a target="_blank" rel="noreferrer" href="https://www.gaslicht.com/veelgestelde-vragen/warmtepomp">prijzen via Milieu Centraal</a>, <a target="_blank" rel="noreferrer" href="https://vasco.eu/files/downloads/leaflet-noppensysteem/Leaflet_VASCO_Noppensysteem_NL.pdf">Vasco (dekvloer)</a>, <a target="_blank" rel="noreferrer" href="https://iplo.nl/regelgeving/regels-voor-activiteiten/technische-bouwactiviteit/nieuwbouw/rijksregels/geluid-bouwwerkinstallaties/">IPLO (geluid)</a>.';
+function facts(){$('facts').innerHTML=FACTS[st8.sc].map(([k,t])=>`<li><span style="color:var(--hp)">●</span><span><b>${k}</b> · ${t}</span></li>`).join('');$('src').innerHTML=SRC}
+
+/* hotspot content */
+const HS=()=>{const B=st8.sc!=='A',C=st8.sc==='C',cool=C&&st8.season==='z';const h=[
+ {id:'out',name:'Buitenunit',col:'#10B981',p:[49,-13.6,10.6,'O'],need:0,cam:'out',
+  what:cool?'In de zomer werkt hij als een airco-buitendeel: de warmte die de vloer uit je kamers haalt, blaast de ventilator naar buiten.':'Een ventilator trekt buitenlucht langs een lamellenblok. Daarin verdampt koudemiddel al ver onder nul, zodat het warmte uit de lucht opneemt. De compressor perst het gas samen tot het heet genoeg is voor je cv-water.',
+  real:[['🔊','<b>Geluid:</b> wettelijk max. 40 dB(A) op de perceelgrens met de buren. Dat is ongeveer een stille bibliotheek.'],['🧱','<b>Plaats:</b> op tegels of een betonpoer met rubberen trillingsdempers, met vrije ruimte voor de luchtstroom.'],['⏱','<b>Tijd:</b> plaatsen en aansluiten binnen een dag. Geen sloopwerk.']]},
+ {id:'wall',name:'Muurdoorvoer',col:'#10B981',p:[58.4,-.2,13,'G'],need:0,cam:'out',
+  what:'Twee geïsoleerde koperleidingen (vloeistof en gas) gaan door één gat in de spouwmuur naar binnen, samen met de stuurkabel.',
+  real:[['⭘','<b>Boring:</b> één kernboring van Ø 65 mm, licht aflopend naar buiten.'],['🛡','<b>Afdichting:</b> een mantelbuis en afdichting sluiten de spouw weer luchtdicht af, met een rozet aan beide kanten.'],['📜','<b>Wie:</b> alleen een F-gassen-gecertificeerde installateur mag koudemiddelleidingen aansluiten.'],['⏱','<b>Tijd:</b> ongeveer een uur boren.']]},
+ {id:'hydro',name:'Binnenunit',col:'#10B981',p:[57,12.75,20.6,'G'],need:.5,cam:'tech',
+  what:'Hier geeft het hete koudemiddel zijn warmte af aan het cv-water, via een platenwisselaar. In de kast zitten ook de circulatiepomp, een expansievat, de manometer en de regelaar die de watertemperatuur op het weer afstemt.',
+  real:[['📐','<b>Maat:</b> ongeveer 45 × 40 × 90 cm, aan de wand.'],['🔇','<b>Geluid:</b> de compressor staat buiten. Binnen hoor je hooguit de pomp.'],['⏱','<b>Tijd:</b> ophangen en aansluiten op de bestaande leidingen in ongeveer een halve dag.']]},
+ B?{id:'dhw',name:'Tapwaterboiler',col:'#F59E0B',p:[56.6,18.5,Z1+12,'G'],need:.5,cam:'tech',
+  what:'Een geïsoleerd vat van 200 liter. Een spiraal met water uit de warmtepomp verwarmt het tapwater tot ongeveer 50–55 °C. Eens per week warmt hij kort op tot 60 °C tegen legionella.',
+  real:[['📐','<b>Maat:</b> ongeveer Ø 60 × 140 cm. Vol weegt hij zo’n 250 kg, dus een stevige vloer.'],['📍','<b>Plaats:</b> vaak precies waar de cv-ketel hing.'],['⏱','<b>Tijd:</b> een halve tot hele dag.']]}
+ :{id:'dhw',name:'Bestaande cv-ketel',col:'#94A3B8',p:[58,19.5,21.6,'G'],need:.5,cam:'tech',
+  what:'Je HR-ketel blijft hangen. De warmtepomp levert de basis. Bij strenge kou, of als de radiatoren heel heet water vragen, springt de ketel bij. Hij maakt ook je warme tapwater.',
+  real:[['🔧','<b>Aanpassing:</b> de warmtepomp komt in de retourleiding vóór de ketel.'],['⏱','<b>Tijd:</b> onderdeel van de 1–2 dagen voor het hele hybride systeem.']]},
+ B?{id:'man',name:'Verdeler vloerverwarming',col:'#F97316',p:[60.4,37.3,12.4,'G'],need:.5,cam:'tech',
+  what:'Hier splitst het aanvoerwater zich over de groepen van de vloer. Elke groep heeft een debietmeter, zodat iedere ruimte genoeg warm (of koel) water krijgt.',
+  real:[['〰','<b>Buis:</b> kunststof buis van Ø 16 mm, om de 15 cm gelegd.'],['🌡','<b>Temperatuur:</b> 25–35 °C aanvoer bij verwarmen, rond 18 °C bij koelen.'],['⏱','<b>Tijd:</b> verdeler plaatsen in een paar uur.']]}
+ :{id:'man',name:'Radiatoren',col:'#F97316',p:[17,39.6,12.6,'G'],need:.5,cam:'all',
+  what:'Je bestaande radiatoren blijven hangen. Hoe lager de watertemperatuur die ze nodig hebben, hoe zuiniger de warmtepomp draait.',
+  real:[['🌡','<b>Watertemperatuur:</b> tot 55 °C bij −10 °C in dit model. Een te kleine radiator vervangen kan de COP verhogen.'],['⏱','<b>Tijd:</b> geen werk aan de radiatoren nodig.']]},
+ B?{id:'floor',name:'Vloeropbouw',col:'#8B5CF6',p:[24,22,Z1-.16,'S'],need:1,cam:'floor',
+  what:'De oude dekvloer gaat eruit. Op het beton komt isolatie, daarop de buizen, en die worden ingegoten in een nieuwe dekvloer. De vloer wordt zo één grote, lauwe radiator.',
+  real:[['📏','<b>Opbouw:</b> 6 cm isolatie, 6,5 cm dekvloer met buizen, 1,5 cm afwerking. Samen 14 cm, dus deuren moeten vaak worden ingekort.'],['🧱','<b>Rand:</b> een randisolatiestrook langs alle muren laat de dekvloer uitzetten.'],['⏱','<b>Tijd:</b> leggen in 1–2 dagen. Daarna moet de dekvloer enkele weken drogen.']]}:null,
+ {id:'ins',name:'Dak- en spouwisolatie',col:'#8B5CF6',p:[20,8,56+9.5*Math.tan(35*Math.PI/180)+2.25,'RI'],need:.5,cam:'all',
+  what:'Minder warmteverlies betekent een lagere watertemperatuur, en dus een hogere COP. Daarom isoleer je vóór of tegelijk met de warmtepomp.',
+  real:[['🧱','<b>Spouwmuur:</b> isolatie wordt via kleine gaatjes in de voegen ingeblazen, meestal in één dag.'],['🏠','<b>Dak:</b> isolatie aan de binnenkant tussen de spanten.'],['📉','<b>Effect:</b> in dit model geeft de beter geïsoleerde all-electric woning ook een kleinere warmtevraag.']]}];
+ return h.filter(Boolean)};
+let HOT=[],openId=null;
+function beacons(){HOT=SCN==='hydro'?HYD():HS();const host=SL.bk.querySelector('[data-pipes]');
+ host.innerHTML=HOT.map(h=>`<g class="bk" data-id="${h.id}" tabindex="0" role="button" aria-label="${h.name}"><circle class="ring" r="1" fill="none" stroke="${h.col}" stroke-width=".35"/><circle class="hit" r="3" fill="transparent" stroke="none"/><circle class="dot" r="1" fill="${h.col}" stroke="#fff" stroke-width=".35"/>${h.n?`<text class="num" text-anchor="middle" dominant-baseline="central" fill="#fff" stroke="none" font-family="Inter,sans-serif" font-weight="700">${h.n}</text>`:''}</g>`).join('');
+ placeBeacons()}
+function placeBeacons(){const k=cam?cam[2]/(fig.clientWidth||800):.12;
+ for(const g of SL.bk.querySelectorAll('.bk')){const h=HOT.find(x=>x.id===g.dataset.id);const q=P(...W(h.p));
+  g.setAttribute('transform',`translate(${r2(q[0])} ${r2(q[1])})`);
+  g.querySelector('.dot').setAttribute('r',r2(7*k));g.querySelector('.ring').setAttribute('r',r2(7*k));g.querySelector('.hit').setAttribute('r',r2(22*k));
+  g.querySelector('.dot').setAttribute('stroke-width',r2(2*k));g.querySelector('.ring').setAttribute('stroke-width',r2(2*k));
+  const nt=g.querySelector('.num');if(nt){nt.setAttribute('font-size',r2(11*k));g.querySelector('.dot').setAttribute('r',r2(10*k));g.querySelector('.ring').setAttribute('r',r2(10*k))}}}
+function parts(){const hy=SCN==='hydro';$('partsH').textContent=hy?'Onderdelen van de binnenunit':'Onderdelen';
+ $('parts').innerHTML=(hy?HYD():HS()).map(h=>`<button class="chip" data-id="${h.id}" aria-pressed="${openId===h.id}">${h.n?`<b>${h.n}</b>`:`<i style="background:${h.col}"></i>`}${h.name}</button>`).join('')+(hy?'<button class="chip" data-back>← Terug naar het huis</button>':'')}
+function liveLine(id,M){if(M.mode==='idle')return M.why;
+ if(id==='out')return M.mode==='cool'?`Nu: ventilator op ${Math.round(M.frac*100)}%, koelrendement EER ${nl(M.eff)}`:`Nu: compressor op ${Math.round(M.frac*100)}%, COP ${nl(M.eff)}: uit 1 kWh stroom maakt hij ${nl(M.eff)} kWh warmte`;
+ if(id==='hydro'||id==='man')return `Nu: aanvoer ${Math.round(M.flow)} °C bij ${deg(M.T)} buiten`;
+ if(id==='dhw'&&st8.sc==='A')return M.gas>0?`Nu: ketel springt bij met ${nl(M.gas)} kW`:'Nu: ketel staat uit, de warmtepomp doet alles';
+ if(id==='ins'||id==='floor')return `Nu: warmtevraag ${nl(M.load)} kW bij ${deg(M.T)} buiten`;
+ return `Nu: koudemiddel stroomt, compressor op ${Math.round(M.frac*100)}%`}
+function openInfo(id){if(SCN==='house'&&id==='hydro')return enterHydro();if(SCN==='hydro')return openHyd(id);const h=HOT.find(x=>x.id===id);if(!h)return;openId=id;const M=model(st8.sc,st8.season,st8.T);
+ $('info').innerHTML=`<button class="x" aria-label="Sluiten">×</button><span class="tag"><i style="background:${h.col}"></i>${{out:'Buiten',wall:'Gevel',hydro:'Technische ruimte',dhw:'Technische ruimte',man:'Woonkamer',floor:'Begane grond',ins:'Schil'}[id]}</span><h3>${h.name}</h3><p>${h.what}</p><h4>Wat merk je ervan in huis</h4><ul>${h.real.map(([i,t])=>`<li><span aria-hidden="true">${i}</span><span>${t}</span></li>`).join('')}</ul><div class="live" id="liveL">${liveLine(id,M)}</div>`;
+ $('info').hidden=false;INS=null;$('info').querySelector('.x').onclick=closeInfo;
+ if(st8.eT<h.need)setExplode(h.need);setCam(h.cam);parts()}
+function closeInfo(){$('info').hidden=true;INS=null;openId=null;parts();markPart()}
+function markPart(n){for(const g of svg.querySelectorAll('[data-part]'))g.classList.toggle('lit',!!n&&g.dataset.part==n);svg.classList.toggle('focus',!!n)}
+function openHyd(id){const M=model(st8.sc,st8.season,st8.T),L=HYD();let h=L.find(x=>x.id===id);openId=id;
+ if(!h){ // overview
+  $('info').innerHTML=`<button class="x" aria-label="Sluiten">×</button><span class="tag"><i style="background:var(--hp)"></i>Technische ruimte</span><h3>Binnenunit, uit elkaar</h3><p>Hier geeft het hete koudemiddel zijn warmte af aan het cv-water, via een platenwisselaar. In de kast zitten ook de circulatiepomp, een expansievat, de manometer en de regelaar die de watertemperatuur op het weer afstemt.</p><h4>Tik op een nummer</h4><ul>${L.map(x=>`<li><span aria-hidden="true"><b class="nb">${x.n}</b></span><span><a href="#" data-h="${x.id}">${x.name}</a></span></li>`).join('')}</ul><div class="live" id="liveL">${M.mode==='idle'?M.why:`Nu: aanvoer ${Math.round(M.flow)} °C bij ${deg(M.T)} buiten`}</div><button class="tbtn backin" data-back>← Terug naar het huis</button>`;
+  markPart()}
+ else{$('info').innerHTML=`<button class="x" aria-label="Sluiten">×</button><span class="tag"><i style="background:${h.col}"></i>Binnenunit · onderdeel ${h.n}</span><h3>${h.name}</h3><p>${h.what}</p>${h.real?`<ul>${h.real.map(([i,t])=>`<li><span aria-hidden="true">${i}</span><span>${t}</span></li>`).join('')}</ul>`:''}<div class="live" id="liveL">${hydLive(id,M)}</div><div class="seg"><button data-h="ov">← Alle onderdelen</button>${h.n<8?`<button data-h="h${h.n+1}">Volgende →</button>`:''}</div>`;
+  markPart(h.n);if(st8.eT<1)setExplode(1)}
+ $('info').hidden=false;INS=null;$('info').querySelector('.x').onclick=closeInfo;parts()}
+let saved=null;
+function swapScene(fn){svg.style.transition=reduce?'none':'opacity .22s';svg.style.opacity=0;setTimeout(()=>{fn();svg.style.opacity=1},reduce?0:230)}
+function enterHydro(){if(SCN==='hydro')return;saved={e:st8.eT,cam:camMode};$('info').hidden=true;
+ swapScene(()=>{SCN='hydro';SLOTS=SLOTS_HYD;PIPEFIRST={};buildHydro();mount();st8.e=0;st8.ev=0;lastE=-1;layout(0);beacons();
+  $('card').classList.add('hyd');$('back').hidden=false;$('figTitle').textContent='Binnenunit, uit elkaar';
+  camMode='all';cam=null;setCam('all');update();setExplode(1,1);if(fig.clientWidth>700)openHyd('ov');else parts()})}
+function exitHydro(){if(SCN!=='hydro')return;$('info').hidden=true;openId=null;
+ swapScene(()=>{SCN='house';SLOTS=SLOTS_HOUSE;PIPEFIRST={O:1};$('card').classList.remove('hyd');$('back').hidden=true;
+  st8.e=saved?saved.e:.5;st8.ev=0;lastE=-1;applyScenario();setExplode(saved?saved.e:.5,1);cam=null;setCam('tech')})}
+
+function update(force){const M=model(st8.sc,st8.season,st8.T);
+ document.documentElement.classList.toggle('cool',M.mode==='cool');
+ $('tv').textContent=deg(st8.T);$('liveH').textContent='Nu, bij '+deg(st8.T);
+ let r;if(M.mode==='idle')r=`${deg(st8.T)} buiten · ${M.why.toLowerCase()}`;
+ else if(M.mode==='cool')r=`${deg(st8.T)} buiten · koelwater ${M.flow} °C · EER ${nl(M.eff)}`;
+ else r=`${deg(st8.T)} buiten · aanvoer ${Math.round(M.flow)} °C · COP ${nl(M.eff)}${M.gas>.05?' · ketel springt bij':M.aux>.05?' · element springt bij':''}`;
+ $('readout').textContent=r;
+ const k=[];if(M.mode==='idle'){k.push(['Status',M.why,1])}
+ else{k.push([M.mode==='cool'?'Koelvermogen':'Warmtevraag',nl(M.load)+' kW']);k.push([M.mode==='cool'?'EER':'COP',nl(M.eff)]);
+  k.push([M.mode==='cool'?'Koelwater':'Aanvoer',Math.round(M.flow)+' °C']);k.push(['Stroom',nl(M.elec)+' kW']);
+  if(st8.sc==='A')k.push(['Gasketel',M.gas>.05?nl(M.gas)+' kW bij':'uit',1]);else if(M.mode==='heat')k.push(['Elektrisch element',M.aux>.05?nl(M.aux)+' kW bij':'uit',1]);}
+ $('kpi').innerHTML=k.map(([a,b,w])=>`<div${w?' class="w"':''}><small>${a}</small><strong>${b}</strong></div>`).join('');
+ if(dispEl)dispEl.innerHTML=ptext(DISP.o,DISP.face,DISP.size,M.mode==='idle'?'– –':Math.round(M.flow)+'°','var(--lit)');
+ {const nd=svg.querySelector('#gNeedle');if(nd){const t=gaugeAng(barOf(M)),[gx,gy,gz]=GAUGE.c,R=GAUGE.R;nd.innerHTML=ln([[gx-.6*R*Math.cos(t)*.25,gy-.05,gz-.6*R*Math.sin(t)*.25],[gx+R*.82*Math.cos(t),gy-.05,gz+R*.82*Math.sin(t)]],'#e11d48',.28,' stroke-linecap="round"')}}
+ if(openId&&$('liveL'))$('liveL').textContent=SCN==='hydro'?(HYD().some(x=>x.id===openId)?hydLive(openId,M):(M.mode==='idle'?M.why:`Nu: aanvoer ${Math.round(M.flow)} °C bij ${deg(M.T)} buiten`)):liveLine(openId,M);
+ if(reduce){particles(0.0001,M);fan(0,M)}}
+
+function setExplode(v,auto){if(!auto)st8.touched=1;st8.eT=v;$('ex').value=Math.round(v*100);$('exv').textContent=Math.round(v*100)+'%';
+ for(const b of $('exPre').children)b.setAttribute('aria-pressed',+b.dataset.e===Math.round(v*100))}
+function setCam(m){camMode=m;for(const b of $('camPre').children)b.setAttribute('aria-pressed',b.dataset.c===m)}
+
+/* ================= events ================= */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('ex').addEventListener('input',e=>setExplode(e.target.value/100));
+$('exPre').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setExplode(b.dataset.e/100)});
+$('camPre').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&SCN==='hydro'&&b.dataset.c!=='all'){exitHydro();setTimeout(()=>setCam(b.dataset.c),260);return}if(b){setCam(b.dataset.c);if(b.dataset.c==='floor'&&st8.eT<1)setExplode(1)}});
+$('temp').addEventListener('input',e=>{st8.T=+e.target.value;update()});
+$('scn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st8.sc=b.dataset.s;if(st8.sc!=='C'&&st8.season==='z'){st8.season='w';st8.T=-3;$('temp').value=-3;for(const x of $('season').children)x.setAttribute('aria-pressed',x.dataset.m==='w')}
+ closeInfo();applyScenario()});
+$('season').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setSeason(b.dataset.m)});
+$('parts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-back'))return exitHydro();openInfo(b.dataset.id)});
+$('info').addEventListener('click',e=>{const a=e.target.closest('[data-h],[data-back]');if(!a)return;e.preventDefault();if(a.hasAttribute('data-back'))return exitHydro();openHyd(a.dataset.h)});
+$('back').addEventListener('click',exitHydro);
+$('theme').addEventListener('click',()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ r.dataset.theme=dark?'light':'dark';$('theme').textContent=dark?'Donker':'Licht'});
+{const dark=matchMedia('(prefers-color-scheme: dark)').matches;$('theme').textContent=dark?'Licht':'Donker'}
+// pan / zoom / pinch / beacon taps
+const ptrs=new Map();let downAt=null,moved=false,pinch0=null;
+fig.addEventListener('pointerdown',e=>{if(e.target.closest('.info,button'))return;e.preventDefault();getSelection().removeAllRanges();document.documentElement.classList.add('dragging');fig.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);downAt=[e.clientX,e.clientY,e.target];moved=false;
+ if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch0={d:Math.hypot(a[0]-b[0],a[1]-b[1]),r:cam.slice()}}});
+fig.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+ if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>5)moved=true;if(!moved)return;fig.classList.add('drag');
+ const k=cam[2]/fig.clientWidth;
+ if(ptrs.size===1){cam[0]-=(e.clientX-prev[0])*k;cam[1]-=(e.clientY-prev[1])*k;free=cam.slice();camMode='free';setCam('free')}
+ else if(ptrs.size===2&&pinch0){const[a,b]=[...ptrs.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const f=Math.max(.15,Math.min(4,pinch0.d/d));
+  const r=pinch0.r;const cx=r[0]+r[2]/2,cy=r[1]+r[3]/2;cam=[cx-r[2]*f/2,cy-r[3]*f/2,r[2]*f,r[3]*f];free=cam.slice();camMode='free';setCam('free')}});
+const up=e=>{ptrs.delete(e.pointerId);fig.classList.remove('drag');if(!ptrs.size)document.documentElement.classList.remove('dragging');if(ptrs.size<2)pinch0=null;
+ if(!moved&&downAt&&downAt[2].closest){const g=downAt[2].closest('.bk');if(g)openInfo(g.dataset.id);else{const go=downAt[2].closest('[data-go]');if(go)openInfo(go.dataset.go);else if(SCN==='hydro'){const pt=downAt[2].closest('[data-part]');if(pt)openHyd('h'+pt.dataset.part)}}}downAt=null};
+fig.addEventListener('pointerup',up);fig.addEventListener('pointercancel',up);
+fig.addEventListener('wheel',e=>{if(e.target.closest('.info'))return;e.preventDefault();const rc=fig.getBoundingClientRect(),px=(e.clientX-rc.left)/rc.width,py=(e.clientY-rc.top)/rc.height;
+ const f=Math.exp(e.deltaY*.0015),wx=cam[0]+px*cam[2],wy=cam[1]+py*cam[3];cam=[wx-px*cam[2]*f,wy-py*cam[3]*f,cam[2]*f,cam[3]*f];free=cam.slice();camMode='free';setCam('free')},{passive:false});
+svg.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.bk');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openInfo(g.dataset.id)}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('info').hidden)closeInfo();else exitHydro()}});
+{const ro=new ResizeObserver(()=>{INS=null;if(cam){const t=camTarget();if(camMode!=='free')cam=t.slice()}});ro.observe(fig);ro.observe(dockEl)}
+
+/* ================= loop ================= */
+let last=performance.now(),visible=true,lastE=-1;
+new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(fig);
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ // critically damped spring toward the explode target
+ if(reduce){st8.e=st8.eT;st8.ev=0}else{const w=7,x=st8.e-st8.eT;const a=-w*w*x-2*w*st8.ev;st8.ev+=a*dt;st8.e+=st8.ev*dt;if(Math.abs(st8.e-st8.eT)<1e-4&&Math.abs(st8.ev)<1e-3){st8.e=st8.eT;st8.ev=0}}
+ if(Math.abs(st8.e-lastE)>1e-4){layout(Math.max(0,Math.min(1,st8.e)));lastE=st8.e}
+ const t=camTarget();if(!cam||!cam.every(Number.isFinite))cam=t.slice();else if(camMode!=='free'){const k=reduce?1:1-Math.exp(-dt*5);for(let i=0;i<4;i++)cam[i]+=(t[i]-cam[i])*k}
+ svg.setAttribute('viewBox',cam.map(r2).join(' '));placeBeacons();
+ if(visible&&!document.hidden&&!reduce){const M=model(st8.sc,st8.season,st8.T);particles(dt,M);fan(dt,M)}
+ requestAnimationFrame(frame)}
+applyScenario();setExplode(0,1);
+if(!reduce)setTimeout(()=>{if(!st8.touched&&SCN==='house')setExplode(.5,1)},1400);
+requestAnimationFrame(frame);
+window.__st=st8;window.__set=(o)=>{Object.assign(st8,o);if(o.sc)applyScenario();if('eT'in o)setExplode(o.eT);if('T'in o){$('temp').value=o.T;update()}if(o.cam)setCam(o.cam);if(o.season)setSeason(o.season);if(o.open)openInfo(o.open);if(o.hydro)enterHydro();if(o.part)setTimeout(()=>openHyd(o.part),400)};
+}
+</script>
+</body>
+</html>

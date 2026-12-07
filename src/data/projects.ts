@@ -234,6 +234,26 @@ export const projects: Project[] = [
       instructions: ['Sleep om te verschuiven, shift-slepen om te draaien', 'Klik op een onderdeel', 'Probeer de tabs Lagen en Regelaar'],
     },
   },
+  {
+    id: 'warmtepomp',
+    title: 'De warmtepomp, opengewerkt',
+    subtitle: 'Een tussenwoning die laag voor laag opengaat.',
+    description:
+      'Wie aan een warmtepomp denkt, ziet vooral een verbouwing. Hier open je het huis zelf: muren worden doorzichtig, vloeren en dak tillen op, en je ziet waar de buitenunit, de binnenunit en de leidingen komen. Kies hybride of all-electric, draai aan de buitentemperatuur en kijk hoe het rendement en het water in de leidingen meeveranderen.',
+    status: 'Concept · Eigen initiatief',
+    year: '2026',
+    interactions: ['Openwerken', 'Scenario kiezen', 'Buitentemperatuur', 'Onderdelen kiezen'],
+    layout: 'offset',
+    preview: '/images/projects/warmtepomp.jpg',
+    previewAlt: 'Isometrische doorsnede van een tussenwoning met een warmtepomp, waarvan de lagen uit elkaar zijn getild en de leidingen oranje en blauw oplichten.',
+    experience: {
+      source: { kind: 'iframe', src: '/experiences/warmtepomp/index.html' },
+      poster: '/images/projects/warmtepomp.jpg',
+      webgl: false,
+      layout: 'app',
+      instructions: ['Schuif om het huis open te werken', 'Verander de buitentemperatuur', 'Tik op een baken voor uitleg'],
+    },
+  },
 ]
 
 export const getProject = (id: string) => projects.find((p) => p.id === id)
