@@ -1,6 +1,6 @@
-# BLOWITUP — Interactive 3D for the web
+# BLOW IT UP — Interactive 3D for the web
 
-The portfolio site of Wen, an independent creative in the Netherlands who makes the inside of things interactive. The brand is **BLOWITUP** (blowitup.nl), after the exploded view: every part of a product pulled loose so you see what sits where. The wordmark is the name in plain text, no logo; the favicon is a small exploded square. Wen stays the person in the copy (“Ik ben Wen”); the watch dial keeps Wen’s signature.
+The portfolio site of Wen, an independent creative in the Netherlands who makes the inside of things interactive. The brand is **BLOW IT UP** (blowitup.nl), after the exploded view: every part of a product pulled loose so you see what sits where. The wordmark is the name in plain text, no logo; the favicon is a small exploded square. Wen stays the person in the copy (“Ik ben Wen”); the watch dial keeps Wen’s signature.
 
 One scrolling page: a live 3D hero, the work, capabilities, the three-step way of working (Werkwijze), about and contact. A floating dock handles navigation.
 
@@ -229,6 +229,6 @@ The build output is a static site in `dist/`, so any static host works.
 
 Before going live:
 
-1. Set `domain`, `email` and `linkedin` in `src/data/siteConfig.ts`. Fill in `legal.kvk` (and `legal.btw`, `legal.address` if needed): the footer then shows the line “BLOWITUP is een handelsnaam van 555 Studios · KvK …” that a Dutch business site needs.
+1. Set `domain`, `email` and `linkedin` in `src/data/siteConfig.ts`. Fill in `legal.kvk` (and `legal.btw`, `legal.address` if needed): the footer then shows the line “BLOW IT UP is een handelsnaam van 555 Studios · KvK …” that a Dutch business site needs.
 2. Run `npm run build && npm run preview` and click through everything.
 3. After deploying, check the social preview with a link-preview tool. It uses `public/images/og-image.jpg`.

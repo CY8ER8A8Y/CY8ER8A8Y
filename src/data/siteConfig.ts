@@ -11,7 +11,7 @@
  */
 export const siteConfig = {
   /** Brand / wordmark. */
-  name: 'BLOWITUP',
+  name: 'BLOW IT UP',
   /** Hero heading. */
   tagline: 'Jouw product zit slim in elkaar. Ik zorg dat iedereen dat in één oogopslag ziet.',
   /** Short line in the footer. */
@@ -31,7 +31,7 @@ export const siteConfig = {
 
   /**
    * Legal details for the footer, as registered at the KvK. The line
-   * "BLOWITUP is een handelsnaam van …" only appears once `kvk` is filled in;
+   * "BLOW IT UP is een handelsnaam van …" only appears once `kvk` is filled in;
    * `btw` and `address` are added to it when present. Never put in
    * placeholder numbers.
    */
@@ -46,7 +46,7 @@ export const siteConfig = {
     address: '',
   },
   statement:
-    'Geen dikke handleidingen of eindeloze verkoopgesprekken. BLOWITUP haalt complexe producten visueel open, zodat de binnenkant voor zichzelf spreekt.',
+    'Geen dikke handleidingen of eindeloze verkoopgesprekken. BLOW IT UP haalt complexe producten visueel open, zodat de binnenkant voor zichzelf spreekt.',
 
   /**
    * Portrait for the About section. Put an image in /public/images/
