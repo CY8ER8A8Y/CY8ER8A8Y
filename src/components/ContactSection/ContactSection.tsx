@@ -1,5 +1,5 @@
 import { siteConfig } from '../../data/siteConfig'
-import { Sprig } from '../Delft/Delft'
+import { ScanRule } from '../Scanner/Scanner'
 import './ContactSection.css'
 
 export function ContactSection() {
@@ -11,7 +11,7 @@ export function ContactSection() {
         <span className="label">Contact</span>
       </div>
 
-      <Sprig className="contact__sprig reveal" />
+      <ScanRule className="contact__rule reveal" />
       <h2 id="contact-title" className="contact__title reveal">
         Iets dat het
         <br />

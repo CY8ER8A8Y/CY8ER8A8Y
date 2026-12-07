@@ -1,5 +1,5 @@
 import { siteConfig } from '../../data/siteConfig'
-import { TileCorners } from '../Delft/Delft'
+import { ScanFrame } from '../Scanner/Scanner'
 import './About.css'
 
 export function About() {
@@ -15,8 +15,8 @@ export function About() {
           {siteConfig.portrait ? (
             <img src={siteConfig.portrait} alt={`Portret van ${siteConfig.personName}`} loading="lazy" decoding="async" />
           ) : (
-            <div className="about__placeholder tile-frame" aria-hidden="true">
-              <TileCorners />
+            <div className="about__placeholder" aria-hidden="true">
+              <ScanFrame reticle tag="ID // 01" />
               <span className="label">{siteConfig.personName}</span>
             </div>
           )}
@@ -38,8 +38,8 @@ export function About() {
               hetzelfde kunt doen. Met de muis, en zonder dat er een schroefje zoekraakt.
             </p>
             <p>
-              Waarom de naam <strong>{siteConfig.name}</strong>? Zo zeg je het, niet zo schrijf je het: uit elkaar. En dat
-              is precies wat ik doe. Ik haal een product net zo lang uit mekaar tot jij ziet hoe het in elkaar zit.
+              Waarom de naam <strong>{siteConfig.name}</strong>? Omdat ik doe wat een scanner doet: door de buitenkant
+              heen kijken, tot jij ziet hoe een product in elkaar zit.
             </p>
             <p className="about__sign">Geen groot bureau en geen lagen ertussen. Alleen ik, aan de werkbank.</p>
           </div>

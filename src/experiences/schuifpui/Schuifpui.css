@@ -98,11 +98,9 @@
   width: min(380px, 52%);
   height: 48px;
   padding: 0 16px 0 6px;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--surface);
-  box-shadow:
-    0 0 0 1px var(--line) inset,
-    0 10px 30px rgba(var(--shadow), 0.08);
+  box-shadow: 0 0 0 1px var(--line) inset;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
@@ -117,8 +115,8 @@
   flex: none;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  background: var(--delft);
+  border-radius: 0;
+  background: var(--cobalt);
   color: var(--paper);
   transition: transform 0.3s var(--ease-out);
 }
@@ -141,14 +139,14 @@
   gap: 10px;
   height: 48px;
   padding: 0 22px 0 18px;
-  border-radius: 999px;
-  background: var(--delft);
+  border-radius: 0;
+  background: var(--cobalt);
   color: var(--paper);
   font-size: 15px;
   font-weight: 500;
   white-space: nowrap;
   transform: translate(-50%, -50%);
-  box-shadow: 0 14px 36px rgba(var(--shadow), 0.22);
+  box-shadow: none;
   transition:
     opacity 0.4s ease,
     transform 0.6s var(--ease-out);
@@ -221,10 +219,10 @@
   flex: 1 1 auto;
   height: 34px;
   padding: 0 10px;
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--ink-3);
@@ -238,7 +236,7 @@
 }
 
 .sp-tabs button[aria-selected='true'] {
-  background: var(--delft);
+  background: var(--cobalt);
   color: var(--paper);
 }
 
@@ -260,7 +258,7 @@
 .sp-field__label {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
@@ -298,13 +296,13 @@
 
 .sp input[type='range']::-webkit-slider-runnable-track {
   height: 2px;
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--line-strong);
 }
 
 .sp input[type='range']::-moz-range-track {
   height: 2px;
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--line-strong);
 }
 
@@ -313,8 +311,8 @@
   width: 16px;
   height: 16px;
   margin-top: -7px;
-  border-radius: 50%;
-  background: var(--delft);
+  border-radius: 0;
+  background: var(--cobalt);
   box-shadow: 0 0 0 4px var(--paper);
 }
 
@@ -322,8 +320,8 @@
   width: 16px;
   height: 16px;
   border: 0;
-  border-radius: 50%;
-  background: var(--delft);
+  border-radius: 0;
+  background: var(--cobalt);
   box-shadow: 0 0 0 4px var(--paper);
 }
 
@@ -340,7 +338,7 @@
 
 .sp-seg button,
 .sp-variants button {
-  border-radius: 10px;
+  border-radius: 0;
   box-shadow: 0 0 0 1px var(--line-strong) inset;
   transition:
     background 0.2s ease,
@@ -367,7 +365,7 @@
 
 .sp-seg button[aria-pressed='true'],
 .sp-variants button[aria-pressed='true'] {
-  background: var(--delft);
+  background: var(--cobalt);
   color: var(--paper);
   box-shadow: none;
 }
@@ -375,7 +373,7 @@
 .sp-swatch {
   width: 11px;
   height: 11px;
-  border-radius: 50%;
+  border-radius: 0;
   box-shadow: 0 0 0 1px rgba(128, 128, 128, 0.6);
 }
 
@@ -401,7 +399,7 @@
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 400;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   opacity: 0.6;
 }
@@ -420,11 +418,11 @@
 }
 
 .sp-factor b {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: 64px;
   line-height: 0.9;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.02em;
 }
 
 .sp-factor span {
@@ -465,14 +463,14 @@
   margin-top: 5px;
   font-family: var(--font-mono);
   font-size: 10px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
 .sp-bar__track {
   height: 6px;
-  border-radius: 3px;
+  border-radius: 0;
   background: var(--paper-3);
   overflow: hidden;
 }
@@ -480,7 +478,7 @@
 .sp-bar__track i {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: 0;
   transition: width 0.35s var(--ease-out);
 }
 
@@ -534,7 +532,7 @@
   width: 11px;
   height: 11px;
   margin-right: 7px;
-  border-radius: 3px;
+  border-radius: 0;
   vertical-align: -1px;
 }
 

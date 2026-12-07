@@ -1,16 +1,16 @@
-/* Inverted: glaze-white on cobalt, over a faint wall of tiles. */
+/* Inverted: the scanner monitor. Black screen, faint measuring grid. */
 .philosophy {
-  --tile: clamp(96px, 11vw, 150px);
+  --grid: clamp(96px, 11vw, 150px);
   background:
-    repeating-linear-gradient(90deg, rgba(246, 246, 241, 0.055) 0 1px, transparent 1px var(--tile)),
-    repeating-linear-gradient(0deg, rgba(246, 246, 241, 0.055) 0 1px, transparent 1px var(--tile)),
-    radial-gradient(ellipse 80% 60% at 30% 20%, #2343a0, transparent 70%),
-    #1d3587;
+    repeating-linear-gradient(90deg, rgba(246, 248, 250, 0.055) 0 1px, transparent 1px var(--grid)),
+    repeating-linear-gradient(0deg, rgba(246, 248, 250, 0.055) 0 1px, transparent 1px var(--grid)),
+    radial-gradient(ellipse 80% 60% at 30% 20%, #1d2228, transparent 70%),
+    #111315;
   color: var(--paper);
-  --delft: #f6f6f1;
-  --line: rgba(246, 246, 241, 0.16);
-  --ink-2: rgba(246, 246, 241, 0.7);
-  --ink-3: rgba(246, 246, 241, 0.45);
+  --cobalt: #f6f8fa;
+  --line: rgba(246, 248, 250, 0.16);
+  --ink-2: rgba(246, 248, 250, 0.7);
+  --ink-3: rgba(246, 248, 250, 0.45);
 }
 
 .philosophy .label--ink {
@@ -18,16 +18,16 @@
 }
 
 .philosophy__title {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: clamp(48px, 8.4vw, 136px);
   line-height: 0.94;
-  letter-spacing: -0.012em;
-  color: var(--delft);
+  letter-spacing: -0.02em;
+  color: var(--cobalt);
 }
 
 .philosophy__title em {
-  color: #b9c9f4;
+  color: #9db5ff;
 }
 
 .philosophy__grid {
@@ -59,7 +59,7 @@
 
 .philosophy__pick {
   margin-bottom: 14px;
-  color: #b9c9f4;
+  color: #9db5ff;
 }
 
 .philosophy__ladder {
@@ -87,8 +87,8 @@
 .philosophy__radio {
   width: 16px;
   height: 16px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(246, 246, 241, 0.55);
+  border-radius: 0;
+  border: 1.5px solid rgba(246, 248, 250, 0.55);
   transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
@@ -106,15 +106,15 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 14px;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(24px, 2.6vw, 36px);
   line-height: 1.1;
 }
 
 .philosophy__tag {
   padding: 3px 7px;
-  border: 1px solid rgba(246, 246, 241, 0.35);
-  border-radius: 2px;
+  border: 1px solid rgba(246, 248, 250, 0.35);
+  border-radius: 0;
   color: var(--paper);
   font-style: normal;
   transform: translateY(-4px);
@@ -126,33 +126,33 @@
 }
 
 .philosophy__seen {
-  color: #b9c9f4;
+  color: #9db5ff;
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
 .philosophy__ladder .is-answer .philosophy__stitle {
-  font-style: italic;
+  font-style: normal;
 }
 
 .philosophy__ladder button:hover {
-  background: rgba(246, 246, 241, 0.06);
+  background: rgba(246, 248, 250, 0.06);
   color: var(--paper);
 }
 
 .philosophy__ladder button:hover .philosophy__radio {
-  border-color: #f6f6f1;
+  border-color: #f6f8fa;
 }
 
 .philosophy__ladder button[aria-pressed='true'] {
-  background: rgba(246, 246, 241, 0.09);
+  background: rgba(246, 248, 250, 0.09);
   color: var(--paper);
 }
 
 .philosophy__ladder button[aria-pressed='true'] .philosophy__radio {
-  border-color: #f6f6f1;
-  background: #f6f6f1;
-  box-shadow: 0 0 0 3px #1d3587 inset, 0 0 16px 3px rgba(246, 246, 241, 0.4);
+  border-color: #f6f8fa;
+  background: #f6f8fa;
+  box-shadow: 0 0 0 3px #111315 inset;
 }
 
 .philosophy__ladder button[aria-pressed='true'] .philosophy__sub {
@@ -164,7 +164,7 @@
 }
 
 .philosophy__ladder button:focus-visible {
-  outline: 2px solid #b9c9f4;
+  outline: 2px solid #9db5ff;
   outline-offset: 2px;
 }
 
@@ -200,11 +200,11 @@
   }
 }
 
-/* --delft is white in here, so the site-wide selection (delft on paper)
+/* --cobalt is white in here, so the site-wide selection (cobalt on paper)
    would turn white on white. Invert it: paper highlight, cobalt text. */
 .philosophy ::selection {
-  background: #f6f6f1;
-  color: #1d3587;
+  background: #f6f8fa;
+  color: #111315;
 }
 
 /* Close: statement plus a way through to contact. */
@@ -221,24 +221,37 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 22px;
-  border-radius: 999px;
-  background: #f6f6f1;
-  color: #1d3587;
-  font-size: 16px;
-  letter-spacing: 0;
+  padding: 13px 20px;
+  border: 1px solid #000;
+  border-radius: 0;
+  background: var(--orange);
+  color: #111315;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   line-height: 1;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.55),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.35);
 }
 
 .philosophy__cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+  background: #fff;
+  color: #111315;
+}
+
+.philosophy__cta:active {
+  transform: translate(1px, 1px);
+  box-shadow:
+    inset 1px 1px 0 rgba(0, 0, 0, 0.35),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .philosophy__cta:focus-visible {
-  outline: 2px solid #b9c9f4;
-  outline-offset: 4px;
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
 }
 
 /* From brain to checkout: the business case under the model. */
@@ -247,15 +260,15 @@
 }
 
 .sales__title {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: clamp(40px, 5.6vw, 84px);
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 .sales__title em {
-  color: #b9c9f4;
+  color: #9db5ff;
 }
 
 .sales__steps {
@@ -274,15 +287,15 @@
 }
 
 .sales__num {
-  font-family: var(--font-sc);
+  font-family: var(--font-display);
   font-size: 22px;
-  color: #b9c9f4;
+  color: #9db5ff;
 }
 
 .sales__steps h4 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-style: italic;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: normal;
   font-size: clamp(28px, 2.6vw, 38px);
   line-height: 1.05;
   color: var(--paper);
@@ -321,16 +334,17 @@
 }
 
 .philosophy__mission {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(34px, 4vw, 58px);
   line-height: 1.02;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   max-width: 16ch;
 }
 
 .philosophy__mission em {
+  font-style: normal;
   font-size: 1em;
-  color: #b9c9f4;
+  color: #9db5ff;
 }
 
 .philosophy__close .philosophy__honest {

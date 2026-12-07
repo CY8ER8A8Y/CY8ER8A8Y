@@ -1,6 +1,6 @@
 import { siteConfig } from '../../data/siteConfig'
 import { scrollToSection } from '../NavigationDock/NavigationDock'
-import { Dots } from '../Delft/Delft'
+import { ScanMark } from '../Scanner/Scanner'
 import { Wordmark } from '../Wordmark'
 import './Footer.css'
 
@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="footer">
       <div className="footer__row">
         <Wordmark />
-        <Dots className="footer__dots" />
+        <ScanMark className="footer__dots" />
         <p className="footer__note">
           © {new Date().getFullYear()} {siteConfig.name} — {siteConfig.tagline}
         </p>

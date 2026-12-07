@@ -33,13 +33,13 @@
 .wordmark {
   display: inline-flex;
   gap: 0.42em;
-  font-family: var(--font-sc);
-  font-weight: 400;
-  font-size: 21px;
-  letter-spacing: 0.14em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
   line-height: 1;
   white-space: nowrap;
-  color: var(--delft);
+  color: var(--ink);
 }
 
 .hero__brand {
@@ -79,12 +79,12 @@
 }
 
 .hero__title {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: clamp(32px, 2.9vw, 44px);
   line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--delft);
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .hero__statement {
@@ -123,5 +123,21 @@
   .hero__statement {
     font-size: 14px;
     margin-top: 6px;
+  }
+}
+
+/* Scanner frame around the object, clear of the header and the intro. */
+.hero__scan {
+  inset: 84px max(var(--gutter), calc(50% - 380px)) 160px;
+  z-index: 2;
+}
+
+.hero__title {
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 720px) {
+  .hero__scan {
+    inset: 190px var(--gutter) 96px;
   }
 }

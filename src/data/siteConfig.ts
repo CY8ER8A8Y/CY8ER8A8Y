@@ -11,14 +11,14 @@
  */
 export const siteConfig = {
   /** Brand / wordmark. */
-  name: 'Uitmekaar',
+  name: 'X-RAYER',
   /** Pay-off. Used as the hero heading and in the footer. */
   tagline: 'Laag voor laag.',
   /** Person name used in copy ("Ik ben Wen."). */
   personName: 'Wen',
 
   /** Public domain, without trailing slash. Used for canonical + social tags. */
-  domain: 'https://uitmekaar.nl',
+  domain: 'https://x-rayer.nl',
 
   /** e.g. 'hello@yourdomain.nl' — leave empty until you have one. */
   email: 'wenyaovanwieringen@gmail.com',
@@ -29,7 +29,7 @@ export const siteConfig = {
 
   /**
    * Legal details for the footer, as registered at the KvK. The line
-   * "Uitmekaar is een handelsnaam van …" only appears once `kvk` is filled in;
+   * "X-RAYER is een handelsnaam van …" only appears once `kvk` is filled in;
    * `btw` and `address` are added to it when present. Never put in
    * placeholder numbers.
    */

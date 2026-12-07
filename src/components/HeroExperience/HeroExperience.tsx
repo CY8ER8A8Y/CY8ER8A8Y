@@ -3,6 +3,7 @@ import { getProject } from '../../data/projects'
 import { siteConfig } from '../../data/siteConfig'
 import { useInView } from '../../hooks/useInView'
 import { InteractiveExperience } from '../InteractiveExperience/InteractiveExperience'
+import { ScanFrame } from '../Scanner/Scanner'
 import { Wordmark } from '../Wordmark'
 import './HeroExperience.css'
 
@@ -27,6 +28,7 @@ export function HeroExperience({ paused }: { paused: boolean }) {
       </header>
 
       <div className="hero__stage">
+        <ScanFrame className="hero__scan" tag="Object view" />
         {project && (
           <InteractiveExperience
             experience={project.experience}

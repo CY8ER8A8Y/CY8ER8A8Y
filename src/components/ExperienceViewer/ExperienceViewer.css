@@ -54,12 +54,12 @@
 
 .viewer__title {
   margin-top: 6px;
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: clamp(26px, 2.6vw, 38px);
   line-height: 1;
-  letter-spacing: -0.015em;
-  color: var(--delft);
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .viewer__instructions {
@@ -69,23 +69,12 @@
 }
 
 .viewer__close {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   height: 40px;
   padding: 0 12px 0 16px;
-  border-radius: 999px;
-  background: var(--surface);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 0 0 1px var(--line) inset;
-  font-size: 14px;
-  font-weight: 500;
-  transition: background 0.2s ease;
 }
 
 .viewer__close:hover {
-  background: #fff;
+  background: var(--ink);
 }
 
 .viewer__stage {

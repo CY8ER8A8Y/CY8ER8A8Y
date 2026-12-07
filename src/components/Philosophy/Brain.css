@@ -15,7 +15,7 @@
   position: relative;
   height: clamp(420px, 64vh, 660px);
   border: 1px solid var(--line);
-  background: radial-gradient(ellipse 60% 55% at 50% 52%, rgba(246, 246, 241, 0.06), transparent 70%);
+  background: radial-gradient(ellipse 60% 55% at 50% 52%, rgba(246, 248, 250, 0.06), transparent 70%);
   overflow: hidden;
   touch-action: pan-y;
   cursor: grab;
@@ -26,7 +26,7 @@
 }
 
 .brain__fig:focus-visible {
-  outline: 2px solid #b9c9f4;
+  outline: 2px solid #9db5ff;
   outline-offset: 4px;
 }
 
@@ -91,9 +91,9 @@
 .brain__tag {
   margin: -38px 0 0 14px;
   padding: 5px 9px;
-  background: #f6f6f1;
-  color: #1d3587;
-  border-radius: 2px;
+  background: #f6f8fa;
+  color: #111315;
+  border-radius: 0;
 }
 
 /* Panel */
@@ -188,7 +188,7 @@
 .brain__sources a {
   color: var(--paper);
   text-decoration: underline;
-  text-decoration-color: rgba(246, 246, 241, 0.4);
+  text-decoration-color: rgba(246, 248, 250, 0.4);
   text-underline-offset: 3px;
 }
 

@@ -4,6 +4,7 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { hasWebGL } from '../../hooks/useWebGLSupport'
 import { MODES, REGIONS, SOURCES, DRAG_BOOST, type RegionId } from './brainData'
 import type { BrainHandle } from './brainEngine'
+import { ScanFrame } from '../Scanner/Scanner'
 
 interface Props {
   mode: number
@@ -81,6 +82,7 @@ export function BrainLab({ mode }: Props) {
               {String(mode + 1).padStart(2, '0')} · {current.title}
             </span>
           </p>
+          <ScanFrame className="brain__scan" />
           <span ref={label} className="brain__tag label" aria-hidden="true">
             {info?.name}
           </span>

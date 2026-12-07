@@ -33,7 +33,7 @@ export function IframeAdapter({
       />
       {!loaded && <ExperienceLoading poster={experience.poster} />}
       {canFullscreen && loaded && (
-        <button type="button" className="ie-iframe__fs" onClick={() => frame.current?.requestFullscreen?.()}>
+        <button type="button" className="ie-iframe__fs hw-btn" onClick={() => frame.current?.requestFullscreen?.()}>
           Fullscreen
         </button>
       )}

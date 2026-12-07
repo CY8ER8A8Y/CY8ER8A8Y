@@ -1,6 +1,6 @@
-# Uitmekaar — Interactive 3D for the web
+# X-RAYER — Interactive 3D for the web
 
-The portfolio site of Wen, an independent creative in the Netherlands who makes the inside of things interactive. The brand is **Uitmekaar** (pay-off: *Laag voor laag*): spoken Dutch for “uit elkaar”, apart, which is what the work does. The wordmark is the name set in small caps, no logo; the favicon is a U on Leiden/Delft blue (`#1d3587`). Wen stays the person in the copy (“Ik ben Wen”); the watch dial keeps Wen’s signature.
+The portfolio site of Wen, an independent creative in the Netherlands who makes the inside of things interactive. The brand is **X-RAYER**: the site looks through the outside of a product, the way a baggage scanner does. The wordmark is the name in plain text, no logo; the favicon is a scanner reticle. Wen stays the person in the copy (“Ik ben Wen”); the watch dial keeps Wen’s signature.
 
 One scrolling page, set up like a small exhibition: a live 3D hero, three exhibits, capabilities, philosophy, about and contact. A floating dock handles navigation.
 
@@ -83,7 +83,7 @@ src/
 
 **Design tokens** (colours, fonts, spacing) are CSS variables at the top of `src/styles/global.css`.
 
-**The look is Delft blue, for the interface only.** Tin-glaze white and cobalt, headings in IM Fell English (digitised from type cut in Holland in the 1600s), tile corners, double painted rules, the sprig and the three dots. The ornaments and the dock icons (windmill, tile, tulip, gable, letter) are in `src/components/Delft/`; wrap any figure in `className="tile-frame"` with `<TileCorners />` inside to frame it like a tile. The 3D models are never dressed up as earthenware: the joke is a fragile-looking frame around things that come apart.
+**The look is X-ray inspection software, for the interface only.** A cool scanner-white canvas (`#f6f8fa`), white viewing windows, hardware-grey planes and 1px hairlines (`#c8d0dc`), set on a Swiss grid with plenty of white space. Signal colours are used sparingly, like material-density coding: detection red (`#d92626`/`#b91c1c`) for frames, leader lines and tags; X-ray cobalt (`#1849d6`) for accents, active states and links; organic orange (`#ff6200`) for the main CTAs and focus; density green (`#16a34a`) for status labels. Headings in Space Grotesk, body in Inter, labels and buttons in JetBrains Mono (uppercase, tabular figures). Zero border radius, no soft shadows. Buttons are hardware keys: add `className="hw-btn"` (or `hw-btn hw-btn--primary`) for the grey bevelled key that snaps to high contrast on hover and presses in 1px on click. Scanner overlays, the measuring rule and the dock icons live in `src/components/Scanner/`; drop `<ScanFrame />` (optionally `tag`, `reticle`) inside any positioned visual for detection corners. The 3D models and renders themselves are never restyled: the scanner feel comes only from the interface around them.
 
 **The copy is Dutch, in the first person.** Headings, buttons and the About section may wink at the Golden Age (pronkstuk, prent, vakmanschap, hoe de vork in de steel zit); explanations, specs, part descriptions and forms stay plain and clear. Roughly 30% character, 70% clarity: if a joke gets in the way of understanding, the joke goes. Wen works alone, so it is always “ik”, never “we”.
 
@@ -229,6 +229,6 @@ The build output is a static site in `dist/`, so any static host works.
 
 Before going live:
 
-1. Set `domain`, `email` and `linkedin` in `src/data/siteConfig.ts`. Fill in `legal.kvk` (and `legal.btw`, `legal.address` if needed): the footer then shows the line “Uitmekaar is een handelsnaam van 555 Studios · KvK …” that a Dutch business site needs.
+1. Set `domain`, `email` and `linkedin` in `src/data/siteConfig.ts`. Fill in `legal.kvk` (and `legal.btw`, `legal.address` if needed): the footer then shows the line “X-RAYER is een handelsnaam van 555 Studios · KvK …” that a Dutch business site needs.
 2. Run `npm run build && npm run preview` and click through everything.
 3. After deploying, check the social preview with a link-preview tool. It uses `public/images/og-image.jpg`.

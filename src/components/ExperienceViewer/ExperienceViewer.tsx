@@ -44,7 +44,7 @@ export function ExperienceViewer({ projectId, onClose }: { projectId: string | n
             {project.experience.instructions && (
               <p className="viewer__instructions label">{project.experience.instructions.join('  ·  ')}</p>
             )}
-            <button type="button" className="viewer__close" onClick={onClose} autoFocus>
+            <button type="button" className="viewer__close hw-btn" onClick={onClose} autoFocus>
               <span>Sluiten</span>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
                 <path d="m7 7 10 10M17 7 7 17" />

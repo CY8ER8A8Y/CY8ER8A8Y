@@ -1,5 +1,6 @@
 import { projects, type Project } from '../../data/projects'
 import { caseHref, navigate } from '../../router'
+import { ScanFrame } from '../Scanner/Scanner'
 import './ProjectShowcase.css'
 
 /**
@@ -46,6 +47,7 @@ function Exhibit({ project, index, onOpen }: { project: Project; index: number; 
     <article className={`exhibit exhibit--${project.layout}`} aria-labelledby={`${project.id}-title`}>
       <button type="button" className="exhibit__figure reveal" onClick={open} aria-label={href ? `${project.title} — open de case` : `Open ${project.title} — interactieve ervaring`}>
         <img src={project.preview} alt={project.previewAlt} loading="lazy" decoding="async" />
+        <ScanFrame reticle />
         <span className="exhibit__fig label" aria-hidden="true">
           Prent {n}
         </span>
@@ -83,7 +85,7 @@ function Exhibit({ project, index, onOpen }: { project: Project; index: number; 
           {href ? (
             <>
               <a
-                className="exhibit__cta"
+                className="exhibit__cta hw-btn"
                 href={href}
                 onClick={(e) => {
                   if (e.metaKey || e.ctrlKey || e.shiftKey) return
@@ -94,12 +96,12 @@ function Exhibit({ project, index, onOpen }: { project: Project; index: number; 
                 Bekijk de case
                 <span aria-hidden="true">→</span>
               </a>
-              <button type="button" className="exhibit__cta exhibit__cta--quiet" onClick={() => onOpen(project.id)}>
+              <button type="button" className="exhibit__cta exhibit__cta--quiet hw-btn" onClick={() => onOpen(project.id)}>
                 Even gluren
               </button>
             </>
           ) : (
-            <button type="button" className="exhibit__cta" onClick={open}>
+            <button type="button" className="exhibit__cta hw-btn" onClick={open}>
               Open de ervaring
               <span aria-hidden="true">→</span>
             </button>

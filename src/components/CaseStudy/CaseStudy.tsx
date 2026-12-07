@@ -31,7 +31,7 @@ export function CaseStudy({ project }: { project: Project }) {
         <a href={homeHref()} onClick={linkHandler(homeHref())} aria-label={`${siteConfig.name} — naar de voorpagina`}>
           <Wordmark />
         </a>
-        <a className="case-bar__back" href={homeHref('projects')} onClick={linkHandler(homeHref('projects'))}>
+        <a className="case-bar__back hw-btn" href={homeHref('projects')} onClick={linkHandler(homeHref('projects'))}>
           <span aria-hidden="true">←</span> Al het werk
         </a>
       </header>
@@ -111,7 +111,7 @@ export function CaseStudy({ project }: { project: Project }) {
             <div className="case-wild__intro reveal">
               <p>{cs.integration.intro}</p>
               {cs.integration.liveUrl && (
-                <a className="case-wild__live" href={cs.integration.liveUrl} target="_blank" rel="noreferrer">
+                <a className="case-wild__live hw-btn hw-btn--primary" href={cs.integration.liveUrl} target="_blank" rel="noreferrer">
                   Bekijk het live <span aria-hidden="true">↗</span>
                 </a>
               )}

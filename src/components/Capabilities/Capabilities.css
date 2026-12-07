@@ -76,12 +76,12 @@
   position: absolute;
   inset: 0;
   border: 1.25px solid var(--line-c);
-  background: rgba(246, 246, 241, 0.82);
+  background: rgba(246, 248, 250, 0.82);
 }
 
 .cube__face--front { transform: translateZ(calc(var(--s) / 2)); }
 .cube__face--back { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
-.cube__face--right { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); background: rgba(226, 221, 211, 0.9); }
+.cube__face--right { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); background: rgba(229, 233, 240, 0.9); }
 .cube__face--left { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
 .cube__face--top { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); background: rgba(255, 255, 255, 0.92); }
 .cube__face--bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
@@ -126,7 +126,7 @@
   top: 52px;
   width: 9px;
   height: 9px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--signal);
 }
 
@@ -134,7 +134,7 @@
   content: '';
   position: absolute;
   inset: -6px;
-  border-radius: 50%;
+  border-radius: 0;
   border: 1px solid var(--signal);
   animation: hotspot 2s var(--ease-out) infinite;
 }
@@ -162,8 +162,8 @@
   gap: 4px;
   width: 44px;
   padding: 6px;
-  border-radius: 4px;
-  background: var(--delft);
+  border-radius: 0;
+  background: var(--cobalt);
 }
 
 .picto__tag span {
@@ -190,7 +190,7 @@
   position: absolute;
   inset: 0;
   border: 1.25px solid var(--ink);
-  background: rgba(246, 246, 241, 0.85);
+  background: rgba(246, 248, 250, 0.85);
   animation: layer-a 4.5s var(--ease-in-out) infinite;
 }
 
@@ -201,7 +201,7 @@
 .layers__plate--core {
   inset: 16px;
   border-color: var(--signal);
-  background: rgba(36, 70, 166, 0.12);
+  background: rgba(24, 73, 214, 0.12);
 }
 
 @keyframes layer-a {
@@ -269,7 +269,7 @@
 }
 
 .gear__body {
-  fill: rgba(246, 246, 241, 0.9);
+  fill: rgba(246, 248, 250, 0.9);
   stroke: var(--ink);
   stroke-width: 1.25;
   stroke-linejoin: round;
@@ -277,7 +277,7 @@
 
 .gear__body--accent {
   stroke: var(--signal);
-  fill: rgba(36, 70, 166, 0.08);
+  fill: rgba(24, 73, 214, 0.08);
 }
 
 .gear__hub {

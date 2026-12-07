@@ -36,8 +36,9 @@
   display: block;
   width: 100%;
   overflow: hidden;
-  border-radius: 6px;
-  background: var(--paper-2);
+  border-radius: 0;
+  border: 1px solid var(--line);
+  background: var(--card);
   cursor: pointer;
   isolation: isolate;
 }
@@ -53,22 +54,30 @@
   transform: scale(1.025);
 }
 
+/* "Prent 01" becomes a detection tag in the top-left corner. */
 .exhibit__fig {
   position: absolute;
-  top: 18px;
-  left: 20px;
+  top: clamp(8px, 1.4vw, 14px);
+  left: calc(clamp(8px, 1.4vw, 14px) + 30px);
+  z-index: 3;
+  padding: 3px 6px 2px;
+  background: var(--red-dark);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
 }
 
 .exhibit__live {
   position: absolute;
-  left: 20px;
-  bottom: 18px;
+  left: calc(clamp(8px, 1.4vw, 14px) + 30px);
+  bottom: clamp(8px, 1.4vw, 14px);
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
+  font-size: 10px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink-2);
 }
@@ -76,8 +85,8 @@
 .exhibit__live-dot {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
-  background: var(--signal);
+  border-radius: 0;
+  background: var(--green);
   animation: exhibit-pulse 2.4s ease-in-out infinite;
 }
 
@@ -89,18 +98,25 @@
 
 .exhibit__open {
   position: absolute;
-  right: 18px;
-  bottom: 16px;
+  right: calc(clamp(8px, 1.4vw, 14px) + 30px);
+  bottom: clamp(8px, 1.4vw, 14px);
+  z-index: 3;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 40px;
-  padding: 0 16px 0 12px;
-  border-radius: 999px;
-  background: var(--delft);
-  color: var(--paper);
-  font-size: 14px;
+  height: 36px;
+  padding: 0 14px 0 10px;
+  border: 1px solid var(--ink);
+  background: var(--orange);
+  color: var(--ink);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, 0.55),
+    inset -1px -1px 0 rgba(0, 0, 0, 0.35);
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   transform: translateY(6px);
   opacity: 0;
   transition:
@@ -129,12 +145,12 @@
 }
 
 .exhibit__title {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: clamp(36px, 4.2vw, 60px);
   line-height: 0.98;
-  letter-spacing: -0.012em;
-  color: var(--delft);
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .exhibit__subtitle {
@@ -160,7 +176,7 @@
 
 .exhibit__tags li {
   padding: 5px 9px;
-  border-radius: 999px;
+  border-radius: 0;
   box-shadow: 0 0 0 1px var(--line) inset;
   color: var(--ink-2);
 }
@@ -168,37 +184,21 @@
 .exhibit__ctas {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 12px 28px;
+  align-items: center;
+  gap: 10px;
   margin-top: 28px;
 }
 
+.exhibit__ctas .hw-btn {
+  font-size: 12px;
+}
+
 .exhibit__cta--quiet {
-  border-bottom-color: var(--line-strong) !important;
-  color: var(--ink-2);
-}
-
-.exhibit__cta--quiet:hover {
-  color: var(--ink);
-  border-bottom-color: var(--ink) !important;
-}
-
-.exhibit__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--ink);
-  font-size: 15px;
-  font-weight: 500;
+  background: var(--card);
 }
 
 .exhibit__cta span {
-  transition: transform 0.4s var(--ease-out);
-}
-
-.exhibit__cta:hover span {
-  transform: translateX(4px);
+  display: inline-block;
 }
 
 /* Composition: wide — big image left, text right */

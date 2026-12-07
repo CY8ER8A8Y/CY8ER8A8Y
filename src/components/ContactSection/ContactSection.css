@@ -3,16 +3,17 @@
 }
 
 .contact__title {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: clamp(52px, 9.6vw, 156px);
   line-height: 0.92;
-  letter-spacing: -0.012em;
-  color: var(--delft);
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .contact__title em {
-  font-style: italic;
+  font-style: normal;
+  color: var(--cobalt);
 }
 
 .contact__grid {
@@ -91,7 +92,7 @@
   }
 }
 
-.contact__sprig {
+.contact__rule {
   display: block;
   width: 96px;
   height: 38px;

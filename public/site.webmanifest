@@ -1,11 +1,11 @@
 {
-  "name": "Uitmekaar — Laag voor laag",
-  "short_name": "Uitmekaar",
+  "name": "X-RAYER",
+  "short_name": "X-RAYER",
   "description": "Interactieve 3D voor het web, laag voor laag uit elkaar.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f6f6f1",
-  "theme_color": "#1d3587",
+  "background_color": "#f6f8fa",
+  "theme_color": "#111315",
   "icons": [
     { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },

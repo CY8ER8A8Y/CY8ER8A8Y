@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useActiveSection } from '../../hooks/useActiveSection'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
-import { IconGable, IconLetter, IconTile, IconTulip, IconWindmill } from '../Delft/Delft'
+import { IconBadge, IconEnvelope, IconLayers, IconTray, IconViewfinder } from '../Scanner/Scanner'
 import './NavigationDock.css'
 
 export const NAV_ITEMS = [
-  { id: 'home', label: 'Home', icon: <IconWindmill /> },
-  { id: 'projects', label: 'Werk', icon: <IconTile /> },
-  { id: 'capabilities', label: 'Mogelijkheden', icon: <IconTulip /> },
-  { id: 'about', label: 'Over mij', icon: <IconGable /> },
-  { id: 'contact', label: 'Contact', icon: <IconLetter /> },
+  { id: 'home', label: 'Home', icon: <IconViewfinder /> },
+  { id: 'projects', label: 'Werk', icon: <IconTray /> },
+  { id: 'capabilities', label: 'Mogelijkheden', icon: <IconLayers /> },
+  { id: 'about', label: 'Over mij', icon: <IconBadge /> },
+  { id: 'contact', label: 'Contact', icon: <IconEnvelope /> },
 ] as const
 
 const IDS = NAV_ITEMS.map((i) => i.id)

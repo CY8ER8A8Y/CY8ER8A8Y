@@ -11,16 +11,13 @@
   align-items: center;
   gap: 6px;
   padding: 6px;
-  border-radius: 22px;
+  border-radius: 0;
   transform: translateX(-50%);
-  background: rgba(250, 250, 246, 0.76);
-  backdrop-filter: blur(20px) saturate(1.4);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  background: var(--btn);
+  border: 1px solid var(--ink);
   box-shadow:
-    0 0 0 1px rgba(var(--shadow), 0.08) inset,
-    0 1px 0 rgba(255, 255, 255, 0.7) inset,
-    0 18px 40px -22px rgba(var(--shadow), 0.45),
-    0 4px 10px -6px rgba(var(--shadow), 0.18);
+    inset 1px 1px 0 var(--bevel-hi),
+    inset -1px -1px 0 var(--bevel-lo);
   animation: dock-in 1s var(--ease-out) 0.4s both;
 }
 
@@ -53,8 +50,8 @@
   place-items: center;
   width: 46px;
   height: 46px;
-  border-radius: 16px;
-  color: rgba(29, 53, 135, 0.66);
+  border-radius: 0;
+  color: var(--ink);
   transform-origin: 50% 100%;
   transform: translateX(-50%) translateY(calc((var(--s) - 1) * -10px)) scale(var(--s));
   transition:
@@ -64,16 +61,16 @@
 }
 
 .dock__link:hover {
-  color: var(--delft);
-  background: rgba(var(--shadow), 0.05);
+  color: #fff;
+  background: var(--ink);
 }
 
 .dock__item.is-active .dock__link {
-  color: var(--delft);
-  background: rgba(255, 255, 255, 0.85);
+  color: #fff;
+  background: var(--cobalt);
   box-shadow:
-    0 0 0 1px rgba(var(--shadow), 0.06) inset,
-    0 4px 12px -6px rgba(var(--shadow), 0.3);
+    inset 1px 1px 0 rgba(0, 0, 0, 0.35),
+    inset -1px -1px 0 rgba(255, 255, 255, 0.3);
 }
 
 /* Active marker: a small signal-coloured tick */
@@ -84,8 +81,8 @@
   bottom: -3px;
   width: 4px;
   height: 4px;
-  border-radius: 50%;
-  background: var(--signal);
+  border-radius: 0;
+  background: var(--orange);
   transform: translateX(-50%) scale(0);
   transition: transform 0.4s var(--ease-out);
 }
@@ -105,9 +102,9 @@
   bottom: calc(100% + 12px);
   left: 50%;
   padding: 5px 9px;
-  border-radius: 7px;
-  background: var(--delft);
-  color: var(--paper);
+  border-radius: 0;
+  background: var(--ink);
+  color: #fff;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.2;
@@ -135,10 +132,10 @@
   height: 46px;
   padding: 0 14px 0 14px;
   margin-left: 4px;
-  border-left: 1px solid var(--line);
+  border-left: 1px solid var(--line-strong);
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--ink-2);
   white-space: nowrap;
 }
@@ -146,18 +143,18 @@
 .dock__pulse {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
-  background: var(--signal);
-  box-shadow: 0 0 0 0 rgba(36, 70, 166, 0.45);
+  border-radius: 0;
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.45);
   animation: dock-pulse 2.4s ease-out infinite;
 }
 
 @keyframes dock-pulse {
   70% {
-    box-shadow: 0 0 0 6px rgba(36, 70, 166, 0);
+    box-shadow: 0 0 0 6px rgba(22, 163, 74, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(36, 70, 166, 0);
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
   }
 }
 
@@ -165,7 +162,7 @@
   .dock {
     bottom: max(12px, env(safe-area-inset-bottom));
     padding: 5px;
-    border-radius: 20px;
+    border-radius: 0;
   }
 
   .dock__item {
@@ -176,7 +173,7 @@
   .dock__link {
     width: 44px;
     height: 44px;
-    border-radius: 15px;
+    border-radius: 0;
     transform: translateX(-50%);
   }
 
