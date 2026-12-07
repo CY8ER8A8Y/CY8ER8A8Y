@@ -20,7 +20,7 @@ export const siteConfig = {
   personName: 'Wen',
 
   /** Public domain, without trailing slash. Used for canonical + social tags. */
-  domain: 'https://x-rayer.nl',
+  domain: 'https://xrayer.nl',
 
   /** e.g. 'hello@yourdomain.nl' — leave empty until you have one. */
   email: 'wenyaovanwieringen@gmail.com',
