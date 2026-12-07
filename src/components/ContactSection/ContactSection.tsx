@@ -13,15 +13,15 @@ export function ContactSection() {
 
       <ScanRule className="contact__rule reveal" />
       <h2 id="contact-title" className="contact__title reveal">
-        Iets dat het
+        Zit jouw product
         <br />
-        <em>openmaken waard is?</em>
+        <em>slim in elkaar?</em>
       </h2>
 
       <div className="contact__grid">
         <p className="contact__copy reveal">
-          Een product, systeem of idee dat meer verdient dan een stilstaande prent? Dan maak ik het interactief. Een
-          half uitgewerkt idee is ook welkom; daar begint het meeste vakwerk.
+          Vertel me wat je maakt en waar klanten nu op afhaken. Dan kijk ik hoe we de binnenkant zo laten zien dat je
+          verkoopgesprek korter wordt. Een half uitgewerkt idee is ook welkom.
         </p>
 
         <ul className="contact__links reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
@@ -41,7 +41,7 @@ export function ContactSection() {
             <span className="label">LinkedIn</span>
             {linkedin ? (
               <a className="contact__link" href={linkedin} target="_blank" rel="noreferrer">
-                Verbind op LinkedIn
+                Bekijk mijn LinkedIn
                 <span aria-hidden="true">↗</span>
               </a>
             ) : (

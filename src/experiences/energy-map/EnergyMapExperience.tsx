@@ -35,7 +35,7 @@ export default function EnergyMapExperience({ active, variant }: ExperienceCompo
     <div ref={root} className={`em em--${variant}`}>
       <div className="em__layout">
         <div className="em-stage" id="em-stage">
-          <svg id="em-scene" className="em-scene" role="img" aria-label="Isometrisch model van een wijk en haar energiesysteem" tabIndex={0} />
+          <svg id="em-scene" className="em-scene" role="img" aria-label="Model van een wijk en haar energiesysteem" tabIndex={0} />
           <nav className="em-crumb label" id="em-crumb" aria-label="Waar je bent" />
           <p className="em-hint label">Slepen verschuift · Shift-slepen draait · Ctrl + scrollen zoomt</p>
           <p className="em-readout num" id="em-readout" />
@@ -66,7 +66,7 @@ export default function EnergyMapExperience({ active, variant }: ExperienceCompo
                 <path d="M20 4v4h-4" />
               </svg>
             </button>
-            <button type="button" id="em-home" aria-label="Terug naar het isometrische aanzicht">
+            <button type="button" id="em-home" aria-label="Terug naar het standaardaanzicht">
               <svg {...svgProps}>
                 <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" />
                 <path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" />

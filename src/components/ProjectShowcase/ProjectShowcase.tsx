@@ -12,18 +12,18 @@ export function ProjectShowcase({ onOpen }: { onOpen: (id: string) => void }) {
     <section id="projects" className="section showcase" tabIndex={-1} aria-labelledby="projects-title">
       <div className="section__index reveal">
         <span className="label label--ink">01</span>
-        <span className="label">Uit de werkplaats</span>
+        <span className="label">Werk</span>
       </div>
 
       <header className="showcase__head">
         <h2 id="projects-title" className="section-heading reveal">
-          Geselecteerd werk,
+          Werk dat je zelf
           <br />
-          <em>opengeschroefd.</em>
+          <em>kunt openhalen.</em>
         </h2>
         <p className="showcase__intro reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
-          Opdrachten en eigen concepten, elk eerlijk gelabeld als wat het is. Ieder project opent als werkende ervaring:
-          eerst zelf proberen, daarna pas het verhaal.
+          Opdrachten en eigen concepten, elk eerlijk gelabeld. Elk project werkt gewoon in je browser: probeer het
+          eerst zelf, lees daarna hoe het zit.
         </p>
       </header>
 
@@ -45,11 +45,11 @@ function Exhibit({ project, index, onOpen }: { project: Project; index: number; 
 
   return (
     <article className={`exhibit exhibit--${project.layout}`} aria-labelledby={`${project.id}-title`}>
-      <button type="button" className="exhibit__figure reveal" onClick={open} aria-label={href ? `${project.title} — open de case` : `Open ${project.title} — interactieve ervaring`}>
+      <button type="button" className="exhibit__figure reveal" onClick={open} aria-label={href ? `${project.title} — lees hoe het werkt` : `${project.title} — zelf proberen`}>
         <img src={project.preview} alt={project.previewAlt} loading="lazy" decoding="async" />
         <ScanFrame reticle />
         <span className="exhibit__fig label" aria-hidden="true">
-          Prent {n}
+          Object // {n}
         </span>
         <span className="exhibit__live" aria-hidden="true">
           <span className="exhibit__live-dot" />
@@ -59,7 +59,7 @@ function Exhibit({ project, index, onOpen }: { project: Project; index: number; 
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
             <path d="M7 17 17 7M9 7h8v8" />
           </svg>
-          Openmaken
+          Openhalen
         </span>
       </button>
 
@@ -93,16 +93,16 @@ function Exhibit({ project, index, onOpen }: { project: Project; index: number; 
                   navigate(href)
                 }}
               >
-                Bekijk de case
+                Hoe het werkt
                 <span aria-hidden="true">→</span>
               </a>
               <button type="button" className="exhibit__cta exhibit__cta--quiet hw-btn" onClick={() => onOpen(project.id)}>
-                Even gluren
+                Probeer direct
               </button>
             </>
           ) : (
             <button type="button" className="exhibit__cta hw-btn" onClick={open}>
-              Open de ervaring
+              Probeer het zelf
               <span aria-hidden="true">→</span>
             </button>
           )}

@@ -1,6 +1,6 @@
 import type { Experience } from '../../experiences/types'
 
-export function ExperienceLoading({ poster, label = 'Ervaring laden' }: { poster?: string; label?: string }) {
+export function ExperienceLoading({ poster, label = 'Model laden' }: { poster?: string; label?: string }) {
   return (
     <div className="ie-loading" role="status">
       {poster && <img className="ie-loading__poster" src={poster} alt="" aria-hidden="true" decoding="async" />}
@@ -25,8 +25,8 @@ export function ExperienceFallback({
 }) {
   const text =
     reason === 'webgl'
-      ? (experience.fallback?.text ?? 'Deze interactieve ervaring heeft WebGL nodig, en dat ontbreekt in deze browser.')
-      : 'Er ging iets mis bij het laden van deze ervaring.'
+      ? (experience.fallback?.text ?? 'Deze browser kan dit 3D-model niet laten zien. Probeer een recente versie van Chrome, Safari, Edge of Firefox.')
+      : 'Dit model laadt nu even niet. Probeer het later nog eens.'
   return (
     <div className="ie-fallback">
       {poster && <img className="ie-fallback__poster" src={poster} alt={title} decoding="async" />}

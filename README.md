@@ -2,7 +2,7 @@
 
 The portfolio site of Wen, an independent creative in the Netherlands who makes the inside of things interactive. The brand is **X-RAYER**: the site looks through the outside of a product, the way a baggage scanner does. The wordmark is the name in plain text, no logo; the favicon is a scanner reticle. Wen stays the person in the copy (“Ik ben Wen”); the watch dial keeps Wen’s signature.
 
-One scrolling page, set up like a small exhibition: a live 3D hero, three exhibits, capabilities, philosophy, about and contact. A floating dock handles navigation.
+One scrolling page: a live 3D hero, the work, capabilities, the three-step way of working (Werkwijze), about and contact. A floating dock handles navigation.
 
 ```
 React 19 · TypeScript · Vite · three.js · React Three Fiber · drei · plain CSS
@@ -68,7 +68,7 @@ src/
     CaseStudy/                  case page: live experience, story, screenshots
     InteractiveExperience/      ONE entry point for every kind of experience
       adapters/                 component · iframe · glTF
-    Capabilities/ Philosophy/ About/ ContactSection/ Footer/
+    Capabilities/ Process/ About/ ContactSection/ Footer/
   experiences/
     types.ts                    Experience / ExperienceSource types
     engine/                     shared 3D toolkit (see below)
@@ -85,7 +85,7 @@ src/
 
 **The look is X-ray inspection software, for the interface only.** A cool scanner-white canvas (`#f6f8fa`), white viewing windows, hardware-grey planes and 1px hairlines (`#c8d0dc`), set on a Swiss grid with plenty of white space. Signal colours are used sparingly, like material-density coding: detection red (`#d92626`/`#b91c1c`) for frames, leader lines and tags; X-ray cobalt (`#1849d6`) for accents, active states and links; organic orange (`#ff6200`) for the main CTAs and focus; density green (`#16a34a`) for status labels. Headings in Space Grotesk, body in Inter, labels and buttons in JetBrains Mono (uppercase, tabular figures). Zero border radius, no soft shadows. Buttons are hardware keys: add `className="hw-btn"` (or `hw-btn hw-btn--primary`) for the grey bevelled key that snaps to high contrast on hover and presses in 1px on click. Scanner overlays, the measuring rule and the dock icons live in `src/components/Scanner/`; drop `<ScanFrame />` (optionally `tag`, `reticle`) inside any positioned visual for detection corners. The 3D models and renders themselves are never restyled: the scanner feel comes only from the interface around them.
 
-**The copy is Dutch, in the first person.** Headings, buttons and the About section may wink at the Golden Age (pronkstuk, prent, vakmanschap, hoe de vork in de steel zit); explanations, specs, part descriptions and forms stay plain and clear. Roughly 30% character, 70% clarity: if a joke gets in the way of understanding, the joke goes. Wen works alone, so it is always “ik”, never “we”.
+**The copy is Dutch: Nuchter & Glashelder.** Like a craftsman who puts a closed device on the table, takes the housing off and calmly points out how cleverly it works inside: confident, warm, direct, no sales fluff. Write for Dutch B2B (manufacturing, product development, engineering, construction), with “je/jouw”, never “u”. Lead with what it gives the client: fewer words needed in sales talks, faster sign-off from decision makers, and the quality of the product visible at a glance. Short sentences, active verbs, tangible words (binnenkant, openhalen, laag voor laag, in één oogopslag, hoe het echt werkt). Avoid jargon (CAD-modellen, 3D-rendering, componentanalyse), B2B clichés (ontzorgen, maatwerk, innovatief, naar een hoger niveau) and scanner gimmicks (scan starten, object gedetecteerd), and no exclamation marks. Wen works alone: “ik” for the maker, “we” only for the client and Wen together. Labels and buttons stay short for the mono style (BEKIJK WERK, HOE HET WERKT, OBJECT // 01).
 
 ---
 

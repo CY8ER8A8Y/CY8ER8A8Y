@@ -170,7 +170,7 @@ const LAYERS = [
   { k: 'dist', n: 'Verdeling', num: 2, d: 'Verdeelkasten, kabels en de netaansluiting' },
   { k: 'store', n: 'Opslag', num: 3, d: 'Modulaire batterijcontainers' },
   { k: 'gen', n: 'Opwek', num: 1, d: 'Zonnepanelen en windturbines' },
-  { k: 'brain', n: 'Sturing', num: 5, d: 'Besturingskast en energiemanagementsysteem' }];
+  { k: 'ctrl', n: 'Sturing', num: 5, d: 'Besturingskast en energiemanagementsysteem' }];
 const LI = {}; LAYERS.forEach((l, i) => LI[l.k] = i);
 const LGAP = 36;
 const ITEMS = [];
@@ -520,9 +520,9 @@ const VK = [
   cabinet('verdeelkast', 'dist', 146.8, 92, 2.6, 1.4, 1.9, 'vk', [151, 92.7]),
   cabinet('verdeelkast', 'dist', 91.6, 52.3, 2.4, 1.4, 1.9, 'vk', [96, 53]),
   cabinet('verdeelkast', 'dist', 91.6, 97.8, 2.4, 1.4, 1.9, 'vk', [96, 98.5])];
-const BK = cabinet('besturingskast', 'brain', 176, 102, 5, 2.4, 2.6, 'bk', [178.5, 100.8]);
-const EMS = add({ cat: 'ems', layer: 'brain', fp: [175.9, 111.9, 182.1, 116.6], z: [0, 10], at: [177.2, 113.2, 9.6], draw: () => emsSVG(176, 112, 182, 116.5, 3) });
-const SCR = add({ cat: 'ems', layer: 'brain', fp: [185.8, 114.8, 190.2, 119.2], z: [0, 5], draw: () => screenSVG(188, 117, 1.6, 5.2, 3.3) });
+const BK = cabinet('besturingskast', 'ctrl', 176, 102, 5, 2.4, 2.6, 'bk', [178.5, 100.8]);
+const EMS = add({ cat: 'ems', layer: 'ctrl', fp: [175.9, 111.9, 182.1, 116.6], z: [0, 10], at: [177.2, 113.2, 9.6], draw: () => emsSVG(176, 112, 182, 116.5, 3) });
+const SCR = add({ cat: 'ems', layer: 'ctrl', fp: [185.8, 114.8, 190.2, 119.2], z: [0, 5], draw: () => screenSVG(188, 117, 1.6, 5.2, 3.3) });
 const TRAFO = trafo(190, 82, 200, 90, 4.4);
 const PYLON = pylon(216, 112);
 [10, 30, 50].forEach((y, k) => turbine(218, y, k));
@@ -589,7 +589,7 @@ const CAT = {
     b: ['De laadpalen horen bij het systeem, ze zijn geen losse toevoeging', 'Het beschikbare vermogen wordt verdeeld over de auto’s en de gebouwen', 'Het laden gaat langzamer voordat de netaansluiting overbelast raakt'],
     sys: 'Laadpalen zijn grote, flexibele verbruikers. De regelaar bepaalt per moment hoeveel vermogen elke auto krijgt, zodat gebouwen en auto’s samen binnen de netaansluiting blijven.',
     anim: 'Een auto rijdt een vrij vak in. De balkjes boven de laadpalen laten zien hoe het beschikbare vermogen steeds opnieuw wordt verdeeld.',
-    cap: 'Een laadpaal opengewerkt: behuizing, meter, schakelmateriaal en kabel.', links: ['verdeelkast', 'opslag', 'besturingskast', 'ems']
+    cap: 'Een laadpaal, opengehaald: behuizing, meter, schakelmateriaal en kabel.', links: ['verdeelkast', 'opslag', 'besturingskast', 'ems']
   },
   opslag: {
     n: 'Batterijopslag', role: 'Slaat energie op, geeft speelruimte', mk: [165, 88.2, 6.2, 'store'],
@@ -603,24 +603,24 @@ const CAT = {
     b: ['Verwarmen en koelen elk gebouw op stroom', 'Kleine units voor de woningen, grote voor het kantoor en de school', 'Draaien het hardst als er zon over is'],
     sys: 'Warmtepompen verwarmen en koelen op stroom. Omdat ze bij het systeem horen, kan de regelaar hun verbruik verschuiven naar momenten met veel eigen opwek of ruimte op het net.',
     anim: 'Stroom loopt naar de warmtepompen; de oranje stippellijn is de warmte die het gebouw in gaat.',
-    cap: 'Buitenunit opengewerkt: ventilator, warmtewisselaar en compressor.', links: ['verdeelkast', 'besturingskast', 'ems']
+    cap: 'Buitenunit, opengehaald: ventilator, warmtewisselaar en compressor.', links: ['verdeelkast', 'besturingskast', 'ems']
   },
   verdeelkast: {
     n: 'Verdeelkast', role: 'Verdeelt en beveiligt de stroom', mk: [191, 103.2, 3.4, 'dist'],
     b: ['Hier komt de stroom binnen en wordt hij verdeeld', 'Elke groep apart beveiligd', 'Ruimte om mee te groeien als er meer elektrisch wordt'],
     sys: 'De verdeelkast is het knooppunt waar de stroom binnenkomt en per installatie wordt verdeeld en beveiligd: opwek, opslag, laden, warmte en de gebouwen.',
     anim: 'Vanuit de hoofdverdeler waaiert de stroom uit naar de batterijen, de netaansluiting, de sturing en de verdeelkasten bij elk gebouw.',
-    cap: 'Een verdeelkast opengewerkt: deur, automaten op hun rails en de rails die de stroom verdelen.', links: ['pv', 'laden', 'opslag', 'warmtepomp', 'besturingskast']
+    cap: 'Een verdeelkast, opengehaald: deur, automaten op hun rails en de rails die de stroom verdelen.', links: ['pv', 'laden', 'opslag', 'warmtepomp', 'besturingskast']
   },
   besturingskast: {
-    n: 'Besturingskast', role: 'Stuurt alle installaties vanaf één plek', mk: [178.5, 103.2, 5.6, 'brain'],
+    n: 'Besturingskast', role: 'Stuurt alle installaties vanaf één plek', mk: [178.5, 103.2, 5.6, 'ctrl'],
     b: ['Elke installatie is op deze ene kast aangesloten', 'Elektrisch, werktuigbouwkundig en digitaal in één systeem', 'Voert uit wat de regelaar besluit'],
     sys: 'De signalen van alle installaties komen samen in de besturingskast. Hier worden de elektrische, werktuigbouwkundige en digitale systemen één geheel, en hier worden de besluiten van de regelaar uitgevoerd.',
     anim: 'Stippellijnen zijn stuursignalen: de kast praat met elke installatie.',
-    cap: 'Besturingskast opengewerkt: deur met display, stuurmodules en aansluitklemmen.', links: ['verdeelkast', 'opslag', 'warmtepomp', 'laden', 'ems']
+    cap: 'Besturingskast, opengehaald: deur met display, stuurmodules en aansluitklemmen.', links: ['verdeelkast', 'opslag', 'warmtepomp', 'laden', 'ems']
   },
   ems: {
-    n: 'Energiemanagementsysteem', short: 'EMS', role: 'De regelaar die alles aanstuurt', mk: [177.2, 113.2, 10.2, 'brain'],
+    n: 'Energiemanagementsysteem', short: 'EMS', role: 'De regelaar die alles aanstuurt', mk: [177.2, 113.2, 10.2, 'ctrl'],
     b: ['Leest voortdurend opwek, opslag en verbruik uit', 'Bepaalt wanneer er geladen, ontladen of verwarmd wordt, en wanneer de auto’s laden', 'Vlakt de pieken af, zodat er meer past op dezelfde aansluiting'],
     sys: 'Het EMS meet doorlopend opwek, opslag en verbruik en beslist wat er gebeurt: batterijen laden of ontladen, laadvermogen verdelen, pieken afvlakken. Dezelfde netaansluiting kan zo meer aan.',
     anim: 'Vanuit het EMS lopen datalijnen naar elk onderdeel. Open de tab Regelaar om het aan het werk te zien.',
@@ -784,8 +784,8 @@ function miniSVG(cat, xp, t) {
 const $ = s => root.querySelector(s);
 const svg = $('#em-scene'), stage = $('#em-stage'), panel = $('#em-panel'), tip = $('#em-tip'), dock = $('#em-dock'), crumb = $('#em-crumb'), readout = $('#em-readout');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-LAYERS.forEach(l => l.num = { brain: 1, gen: 2, store: 3, dist: 4, use: 5 }[l.k]);
-Object.assign(S, { mode: 'overview', sel: null, xp: 0, xpT: 0, layered: false, lay: { use: 1, dist: 1, store: 1, gen: 1, brain: 1 }, layF: null, az: 45 * D, azT: 45 * D, el: 30 * D, elT: 30 * D, scen: 'zon', ems: true, soc: 62, sv: null, merge: 1, mergeT: 1, step: 0, drop: null, miniXp: 0, miniT: 1, miniAuto: true, miniClock: 0, links: [], t: 0, arrive: 1, clock: 0, opt: 0 });
+LAYERS.forEach(l => l.num = { ctrl: 1, gen: 2, store: 3, dist: 4, use: 5 }[l.k]);
+Object.assign(S, { mode: 'overview', sel: null, xp: 0, xpT: 0, layered: false, lay: { use: 1, dist: 1, store: 1, gen: 1, ctrl: 1 }, layF: null, az: 45 * D, azT: 45 * D, el: 30 * D, elT: 30 * D, scen: 'zon', ems: true, soc: 62, sv: null, merge: 1, mergeT: 1, step: 0, drop: null, miniXp: 0, miniT: 1, miniAuto: true, miniClock: 0, links: [], t: 0, arrive: 1, clock: 0, opt: 0 });
 S.sv = solve(SC.zon, true);
 const cam = { x: 114, y: 70, z: 0, zoom: 1 }, camT = { ...cam };
 let fitW = 300, VB = [0, 0, 300, 200];
@@ -923,11 +923,11 @@ const occupied = c => CARS.some(k => Math.abs(k.xc - c.xc) < .1 && Math.abs(k.y0
 const hpEnd = h => [h.hp[0], h.y0 < 20 || (h.y0 > 50 && h.y0 < 90) ? h.hp[1] + .45 : h.hp[1] - .45];
 const hpL = h => rt(houseCab(h).node, hpEnd(h)).concat([[h.hp[0], h.hp[1], .9, 'use']]);
 const HPB = [{ from: BLD[1].node, end: [183, 42.7], at: [183, 41.6, 1.6, 'use'], heat: [[183, 40.2, 1.2, 'use'], [183, 38, 2.2, 'use']] }, { from: BLD[2].node, end: [121, 108.2], at: [121, 107.4, 1.6, 'use'], heat: [[121, 105.6, 1.2, 'use'], [121, 104, 2.2, 'use']] }];
-const EMSA = [177.2, 113.2, 10.2, 'brain'], BKA = [178.5, 103.2, 2.9, 'brain'];
-const TGT = [[131, 20, 25.2, 'gen'], [180, 22, 16.2, 'gen'], [131, 92, 14.2, 'gen'], [56, 11, 8.5, 'gen'], [35, 108, 8.5, 'gen'], [218, 30, 44, 'gen'], [165, 84.2, 5, 'store'], [165, 90.4, 5, 'store'], [165, 96.6, 5, 'store'], [130, 41.3, 2, 'use'], [24, 47.5, 2, 'use'], [128, 111.3, 2, 'use'], [182.5, 41.3, 2.5, 'use'], [120.5, 106.7, 2.4, 'use'], [191, 103.2, 2.9, 'dist'], [178.5, 103.2, 2.9, 'brain'], [195, 86, 4.9, 'dist']];
+const EMSA = [177.2, 113.2, 10.2, 'ctrl'], BKA = [178.5, 103.2, 2.9, 'ctrl'];
+const TGT = [[131, 20, 25.2, 'gen'], [180, 22, 16.2, 'gen'], [131, 92, 14.2, 'gen'], [56, 11, 8.5, 'gen'], [35, 108, 8.5, 'gen'], [218, 30, 44, 'gen'], [165, 84.2, 5, 'store'], [165, 90.4, 5, 'store'], [165, 96.6, 5, 'store'], [130, 41.3, 2, 'use'], [24, 47.5, 2, 'use'], [128, 111.3, 2, 'use'], [182.5, 41.3, 2.5, 'use'], [120.5, 106.7, 2.4, 'use'], [191, 103.2, 2.9, 'dist'], [178.5, 103.2, 2.9, 'ctrl'], [195, 86, 4.9, 'dist']];
 function arc(a, b, lift) { const d = Math.hypot(a[0] - b[0], a[1] - b[1]); return { k: 'd', q: [a, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.max(a[2], b[2]) + lift + d * .16, a[3]], b], fx: 1 }; }
 const emsArcs = () => TGT.map(t => arc(EMSA, t, 6));
-const bkArcs = () => [[191, 103.2, 2.9, 'dist'], [165, 84.2, 5, 'store'], [165, 90.4, 5, 'store'], [165, 96.6, 5, 'store'], [182.5, 41.3, 2.5, 'use'], [120.5, 106.7, 2.4, 'use'], [130, 41.3, 2, 'use'], [24, 47.5, 2, 'use'], [128, 111.3, 2, 'use'], [195, 86, 4.9, 'dist'], [177.2, 113.2, 3.3, 'brain'], [151.9, 26.7, 2, 'dist'], [169.8, 39.4, 2, 'dist'], [148.1, 92.7, 2, 'dist'], [92.8, 53, 2, 'dist'], [92.8, 98.5, 2, 'dist']].map(t => arc(BKA, t, 2.5));
+const bkArcs = () => [[191, 103.2, 2.9, 'dist'], [165, 84.2, 5, 'store'], [165, 90.4, 5, 'store'], [165, 96.6, 5, 'store'], [182.5, 41.3, 2.5, 'use'], [120.5, 106.7, 2.4, 'use'], [130, 41.3, 2, 'use'], [24, 47.5, 2, 'use'], [128, 111.3, 2, 'use'], [195, 86, 4.9, 'dist'], [177.2, 113.2, 3.3, 'ctrl'], [151.9, 26.7, 2, 'dist'], [169.8, 39.4, 2, 'dist'], [148.1, 92.7, 2, 'dist'], [92.8, 53, 2, 'dist'], [92.8, 98.5, 2, 'dist']].map(t => arc(BKA, t, 2.5));
 
 function simLinks(r, scale = 1, arcs = true) {
   const L = [], k = scale;
@@ -971,7 +971,7 @@ function focusLinks(c) {
     BAT.forEach(b => L.push(pw(batL(b), 40))); L.push(pw(gridL(), 60, true));
     BLD.forEach(b => { L.push(pw(toVK(b.node).reverse(), 50)); L.push(pw([[...b.face, 'dist'], [b.wall[0], b.wall[1], 2, 'use']], 30)); });
     RCAB.forEach(c2 => L.push(pw(toVK(c2.node).reverse(), 40)));
-    L.push(pw(rt(VKN, [178.5, 101.8]).concat([[178.5, 102.2, 1.4, 'brain']]), 10));
+    L.push(pw(rt(VKN, [178.5, 101.8]).concat([[178.5, 102.2, 1.4, 'ctrl']]), 10));
   } else if (c === 'besturingskast') { L.push(...bkArcs()); }
   else if (c === 'ems') { L.push(...emsArcs(), ...simLinks(solve(SC.zon, true), .7, false)); }
   else if (c === 'gebouw') { L.push(...simLinks(solve(SC.zon, true), .8, false).filter(l => !l.fx)); }
@@ -1132,7 +1132,7 @@ function pick(c) {
   S.sel = c; S.userCam = true; S.miniT = 1; S.miniXp = 0; S.miniAuto = true; S.miniClock = 0; S.clock = 0;
   if (c === 'laden') S.arrive = 0;
   const a = (CAT[c] || {}).mk || { gebouw: [131, 60, 8, 'use'], wind: [218, 30, 30, 'gen'], net: [205, 98, 8, 'dist'] }[c];
-  camTo(c === 'pv' ? [118, 30, 14, 'gen'] : c === 'warmtepomp' ? [128, 62, 2, 'use'] : c === 'ems' || c === 'besturingskast' ? [160, 85, 4, 'brain'] : a, c === 'wind' ? 1.6 : c === 'pv' ? 1.45 : c === 'warmtepomp' ? 1.35 : c === 'ems' || c === 'besturingskast' ? 1.4 : 2.1);
+  camTo(c === 'pv' ? [118, 30, 14, 'gen'] : c === 'warmtepomp' ? [128, 62, 2, 'use'] : c === 'ems' || c === 'besturingskast' ? [160, 85, 4, 'ctrl'] : a, c === 'wind' ? 1.6 : c === 'pv' ? 1.45 : c === 'warmtepomp' ? 1.35 : c === 'ems' || c === 'besturingskast' ? 1.4 : 2.1);
   if (S.mode === 'anatomy') camT.zoom = 1.5;
   refresh();
 }

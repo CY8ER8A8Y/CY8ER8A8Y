@@ -96,9 +96,9 @@ function Gear({ r, teeth, accent = false }: { r: number; teeth: number; accent?:
 const ITEMS = [
   { id: 'explore', verb: 'Draaien', text: 'Bekijk een object van alle kanten, alsof je het in je hand hebt.' },
   { id: 'discover', verb: 'Aanklikken', text: 'Klik een onderdeel aan en lees wat het is en wat het doet.' },
-  { id: 'reveal', verb: 'Blootleggen', text: 'Haal de lagen eraf en zie wat er binnenin zit.' },
-  { id: 'compare', verb: 'Vergelijken', text: 'Schakel tussen toestanden, versies en uitvoeringen.' },
-  { id: 'experience', verb: 'Aanschouwen', text: 'Zie mechanismen en processen in beweging.' },
+  { id: 'reveal', verb: 'Openhalen', text: 'Haal de lagen eraf en zie hoe het vanbinnen werkt.' },
+  { id: 'compare', verb: 'Vergelijken', text: 'Zet dicht en open, of twee uitvoeringen, naast elkaar.' },
+  { id: 'experience', verb: 'Zien werken', text: 'Zie hoe een mechanisme of proces echt beweegt.' },
 ]
 
 export function Capabilities() {
@@ -109,7 +109,7 @@ export function Capabilities() {
         <span className="label">Mogelijkheden</span>
       </div>
       <h2 id="capabilities-title" className="section-heading capabilities__title reveal">
-        Hoe de vork <em>in de steel zit.</em>
+        Wat je bezoeker <em>zelf kan doen.</em>
       </h2>
       <ol className="capabilities__list">
         {ITEMS.map((item, i) => (

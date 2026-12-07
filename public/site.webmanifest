@@ -1,7 +1,7 @@
 {
   "name": "X-RAYER",
   "short_name": "X-RAYER",
-  "description": "Interactieve 3D voor het web, laag voor laag uit elkaar.",
+  "description": "Zie hoe jouw product vanbinnen werkt, laag voor laag.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f6f8fa",

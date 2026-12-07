@@ -16,7 +16,7 @@ export function About() {
             <img src={siteConfig.portrait} alt={`Portret van ${siteConfig.personName}`} loading="lazy" decoding="async" />
           ) : (
             <div className="about__placeholder" aria-hidden="true">
-              <ScanFrame reticle tag="ID // 01" />
+              <ScanFrame reticle tag="Maker // 01" />
               <span className="label">{siteConfig.personName}</span>
             </div>
           )}
@@ -27,21 +27,21 @@ export function About() {
 
         <div className="about__text">
           <h2 id="about-title" className="about__lead reveal">
-            Ik ben {siteConfig.personName}. Maker van digitale pronkstukken in {siteConfig.location}.
+            Ik ben {siteConfig.personName}. Ik laat zien hoe jouw product vanbinnen werkt.
           </h2>
           <div className="about__body reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
             <p>
-              Ik doe één ding, en dat goed: <strong>interactieve 3D-ervaringen voor het web.</strong>
+              Ik doe één ding: <strong>producten openhalen op het web, zodat je klant ze zelf kan bekijken.</strong>
             </p>
             <p>
-              Ik haal graag dingen uit elkaar, net zo lang tot ik snap hoe ze werken. Daarna bouw ik ze zo na dat jij
-              hetzelfde kunt doen. Met de muis, en zonder dat er een schroefje zoekraakt.
+              Vanbuiten zie je een strakke behuizing. Maar het echte werk zit daaronder. Ik leg elk onderdeel laag voor
+              laag bloot, helder genoeg voor een snelle beslisser en precies genoeg voor een engineer.
             </p>
             <p>
-              Waarom de naam <strong>{siteConfig.name}</strong>? Omdat ik doe wat een scanner doet: door de buitenkant
-              heen kijken, tot jij ziet hoe een product in elkaar zit.
+              Waarom <strong>{siteConfig.name}</strong>? Omdat ik door de buitenkant heen kijk. Het verschil met een
+              röntgenfoto: bij mij kan je klant ook zelf draaien, aanklikken en openhalen.
             </p>
-            <p className="about__sign">Geen groot bureau en geen lagen ertussen. Alleen ik, aan de werkbank.</p>
+            <p className="about__sign">Geen bureau ertussen. Je werkt rechtstreeks met mij.</p>
           </div>
 
           <dl className="about__facts reveal" style={{ ['--reveal-delay' as string]: '200ms' }}>
@@ -51,7 +51,7 @@ export function About() {
             </div>
             <div>
               <dt className="label">Vak</dt>
-              <dd>Interactieve 3D voor het web</dd>
+              <dd>Producten interactief in beeld</dd>
             </div>
             <div>
               <dt className="label">Werkt</dt>
@@ -59,7 +59,7 @@ export function About() {
             </div>
             <div>
               <dt className="label">Draait in</dt>
-              <dd>De browser: geen app, geen plug-in</dd>
+              <dd>Gewoon in de browser, zonder app</dd>
             </div>
           </dl>
         </div>

@@ -12,8 +12,10 @@
 export const siteConfig = {
   /** Brand / wordmark. */
   name: 'X-RAYER',
-  /** Pay-off. Used as the hero heading and in the footer. */
-  tagline: 'Laag voor laag.',
+  /** Hero heading. */
+  tagline: 'Jouw product zit slim in elkaar. Ik zorg dat iedereen dat in één oogopslag ziet.',
+  /** Short line in the footer. */
+  footerLine: 'De binnenkant van je product, helder in beeld.',
   /** Person name used in copy ("Ik ben Wen."). */
   personName: 'Wen',
 
@@ -43,7 +45,8 @@ export const siteConfig = {
     /** Registered address, e.g. 'Straat 1, 1234 AB Plaats'. Leave '' if it is a home address you would rather keep off the site and the KvK shields it. */
     address: '',
   },
-  statement: 'Ik maak de binnenkant van dingen interactief.',
+  statement:
+    'Geen dikke handleidingen of eindeloze verkoopgesprekken. X-RAYER haalt complexe producten visueel open, zodat de binnenkant voor zichzelf spreekt.',
 
   /**
    * Portrait for the About section. Put an image in /public/images/

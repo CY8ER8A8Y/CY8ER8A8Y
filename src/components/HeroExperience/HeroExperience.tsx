@@ -23,12 +23,12 @@ export function HeroExperience({ paused }: { paused: boolean }) {
           <Wordmark />
         </a>
         <p className="hero__meta label">
-          Eenmanswerkplaats <span aria-hidden="true">·</span> {siteConfig.location}
+          Zelfstandig maker <span aria-hidden="true">·</span> {siteConfig.location}
         </p>
       </header>
 
       <div className="hero__stage">
-        <ScanFrame className="hero__scan" tag="Object view" />
+        <ScanFrame className="hero__scan" tag="Binnenwerk" />
         {project && (
           <InteractiveExperience
             experience={project.experience}
@@ -43,7 +43,7 @@ export function HeroExperience({ paused }: { paused: boolean }) {
       <div className="hero__intro">
         {project && (
           <p className="hero__fig label">
-            Prent 01 — {project.title} <span className="hero__fig-status">· Concept</span>
+            Object // 01 — {project.title} <span className="hero__fig-status">· Concept</span>
           </p>
         )}
         <h1 className="hero__title">{siteConfig.tagline}</h1>

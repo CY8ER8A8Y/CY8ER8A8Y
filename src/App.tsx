@@ -6,7 +6,7 @@ import { ExperienceViewer } from './components/ExperienceViewer/ExperienceViewer
 import { Footer } from './components/Footer/Footer'
 import { HeroExperience } from './components/HeroExperience/HeroExperience'
 import { NavigationDock } from './components/NavigationDock/NavigationDock'
-import { Philosophy } from './components/Philosophy/Philosophy'
+import { Process } from './components/Process/Process'
 import { ProjectShowcase } from './components/ProjectShowcase/ProjectShowcase'
 import { CaseStudy } from './components/CaseStudy/CaseStudy'
 import { StandaloneView } from './components/StandaloneView'
@@ -59,7 +59,7 @@ function Site() {
         <HeroExperience paused={!!openProject} />
         <ProjectShowcase onOpen={setOpenProject} />
         <Capabilities />
-        <Philosophy />
+        <Process />
         <About />
         <ContactSection />
       </main>

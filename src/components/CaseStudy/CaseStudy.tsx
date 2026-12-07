@@ -25,7 +25,7 @@ export function CaseStudy({ project }: { project: Project }) {
   return (
     <>
       <a className="skip-link" href="#case-live">
-        Direct naar de live ervaring
+        Direct naar het live model
       </a>
       <header className="case-bar">
         <a href={homeHref()} onClick={linkHandler(homeHref())} aria-label={`${siteConfig.name} — naar de voorpagina`}>
@@ -53,7 +53,7 @@ export function CaseStudy({ project }: { project: Project }) {
           <p className="case-hero__desc">{project.description}</p>
         </section>
 
-        <section id="case-live" className="case-live" aria-label="Live ervaring" tabIndex={-1}>
+        <section id="case-live" className="case-live" aria-label="Live model" tabIndex={-1}>
           <div className="case-live__bar">
             <p className="label">
               <span className="case-live__dot" aria-hidden="true" />
@@ -185,7 +185,7 @@ function Shot({ shot, index, projectId }: { shot: CaseShot; index: number; proje
         <div className="shot__photo">{screen}</div>
       )}
       <figcaption>
-        <span className="label label--ink">Prent {String(index + 1).padStart(2, '0')}</span> {shot.caption}
+        <span className="label label--ink">Beeld {String(index + 1).padStart(2, '0')}</span> {shot.caption}
       </figcaption>
     </figure>
   )
