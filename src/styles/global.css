@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────
-   X-RAYER — global tokens, reset and typography
+   BLOWITUP — global tokens, reset and typography
    ───────────────────────────────────────────── */
 
 :root {
@@ -16,7 +16,7 @@
   --line-strong: #8a94a6;
   --signal: #1849d6;
   --surface: rgba(255, 255, 255, 0.92);
-  --cobalt: #1849d6; /* X-ray cobalt: technical accents, active states, links */
+  --cobalt: #1849d6; /* Cobalt: technical accents, active states, links */
   --cobalt-wash: rgba(24, 73, 214, 0.07);
   --cobalt-wash-strong: rgba(24, 73, 214, 0.16);
   --red: #d92626; /* detection: boxes, leader lines, tags */

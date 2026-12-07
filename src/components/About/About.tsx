@@ -38,8 +38,9 @@ export function About() {
               laag bloot, helder genoeg voor een snelle beslisser en precies genoeg voor een engineer.
             </p>
             <p>
-              Waarom <strong>{siteConfig.name}</strong>? Omdat ik door de buitenkant heen kijk. Het verschil met een
-              röntgenfoto: bij mij kan je klant ook zelf draaien, aanklikken en openhalen.
+              Waarom <strong>{siteConfig.name}</strong>? Naar de exploded view: een tekening waarin alle onderdelen
+              los van elkaar zweven, zodat je ziet wat waar zit. Bij mij blaas je klant het product zelf op: draaien,
+              aanklikken, uit elkaar halen.
             </p>
             <p className="about__sign">Geen bureau ertussen. Je werkt rechtstreeks met mij.</p>
           </div>

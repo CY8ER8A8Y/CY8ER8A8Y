@@ -11,7 +11,7 @@
  */
 export const siteConfig = {
   /** Brand / wordmark. */
-  name: 'X-RAYER',
+  name: 'BLOWITUP',
   /** Hero heading. */
   tagline: 'Jouw product zit slim in elkaar. Ik zorg dat iedereen dat in één oogopslag ziet.',
   /** Short line in the footer. */
@@ -20,7 +20,7 @@ export const siteConfig = {
   personName: 'Wen',
 
   /** Public domain, without trailing slash. Used for canonical + social tags. */
-  domain: 'https://xrayer.nl',
+  domain: 'https://blowitup.nl',
 
   /** e.g. 'hello@yourdomain.nl' — leave empty until you have one. */
   email: 'wenyaovanwieringen@gmail.com',
@@ -31,7 +31,7 @@ export const siteConfig = {
 
   /**
    * Legal details for the footer, as registered at the KvK. The line
-   * "X-RAYER is een handelsnaam van …" only appears once `kvk` is filled in;
+   * "BLOWITUP is een handelsnaam van …" only appears once `kvk` is filled in;
    * `btw` and `address` are added to it when present. Never put in
    * placeholder numbers.
    */
@@ -46,7 +46,7 @@ export const siteConfig = {
     address: '',
   },
   statement:
-    'Geen dikke handleidingen of eindeloze verkoopgesprekken. X-RAYER haalt complexe producten visueel open, zodat de binnenkant voor zichzelf spreekt.',
+    'Geen dikke handleidingen of eindeloze verkoopgesprekken. BLOWITUP haalt complexe producten visueel open, zodat de binnenkant voor zichzelf spreekt.',
 
   /**
    * Portrait for the About section. Put an image in /public/images/
