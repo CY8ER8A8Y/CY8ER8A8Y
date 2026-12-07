@@ -1,0 +1,14 @@
+{
+  "name": "Uitmekaar — Laag voor laag",
+  "short_name": "Uitmekaar",
+  "description": "Interactieve 3D voor het web, laag voor laag uit elkaar.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6f6f1",
+  "theme_color": "#1d3587",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

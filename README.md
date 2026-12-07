@@ -1,6 +1,6 @@
-# Kapot mooi — Interactive 3D for the web
+# Uitmekaar — Interactive 3D for the web
 
-The portfolio site of Wen, an independent creative in the Netherlands who makes the inside of things interactive. The brand is **Kapot mooi** (kapotmooi.nl): Dutch slang for “really beautiful”, and literally “broken, and beautiful”. The wordmark is the name set in small caps, no logo; the favicon is a K. Wen stays the person in the copy (“Ik ben Wen”); the watch dial keeps Wen’s signature.
+The portfolio site of Wen, an independent creative in the Netherlands who makes the inside of things interactive. The brand is **Uitmekaar** (pay-off: *Laag voor laag*): spoken Dutch for “uit elkaar”, apart, which is what the work does. The wordmark is the name set in small caps, no logo; the favicon is a U on Leiden/Delft blue (`#1d3587`). Wen stays the person in the copy (“Ik ben Wen”); the watch dial keeps Wen’s signature.
 
 One scrolling page, set up like a small exhibition: a live 3D hero, three exhibits, capabilities, philosophy, about and contact. A floating dock handles navigation.
 
@@ -52,7 +52,7 @@ heroProjectId: 'anatomy-of-a-watch',
 ```
 index.html                      SEO, social tags, favicon
 public/
-  favicon.svg, apple-touch-icon.png
+  favicon.svg, favicon-32.png, apple-touch-icon.png, icon-192.png, icon-512.png, site.webmanifest
   images/                       hero still, project previews, og-image
   experiences/                  ← put standalone HTML apps / .glb files here
 scripts/capture-posters.mjs     regenerates preview images
@@ -229,6 +229,6 @@ The build output is a static site in `dist/`, so any static host works.
 
 Before going live:
 
-1. Set `domain`, `email` and `linkedin` in `src/data/siteConfig.ts`. Fill in `legal.kvk` (and `legal.btw`, `legal.address` if needed): the footer then shows the line “Kapot mooi is een handelsnaam van 555 Studios · KvK …” that a Dutch business site needs.
+1. Set `domain`, `email` and `linkedin` in `src/data/siteConfig.ts`. Fill in `legal.kvk` (and `legal.btw`, `legal.address` if needed): the footer then shows the line “Uitmekaar is een handelsnaam van 555 Studios · KvK …” that a Dutch business site needs.
 2. Run `npm run build && npm run preview` and click through everything.
 3. After deploying, check the social preview with a link-preview tool. It uses `public/images/og-image.jpg`.

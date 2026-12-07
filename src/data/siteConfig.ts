@@ -11,12 +11,14 @@
  */
 export const siteConfig = {
   /** Brand / wordmark. */
-  name: 'Kapot mooi',
+  name: 'Uitmekaar',
+  /** Pay-off. Used as the hero heading and in the footer. */
+  tagline: 'Laag voor laag.',
   /** Person name used in copy ("Ik ben Wen."). */
   personName: 'Wen',
 
   /** Public domain, without trailing slash. Used for canonical + social tags. */
-  domain: 'https://kapotmooi.nl',
+  domain: 'https://uitmekaar.nl',
 
   /** e.g. 'hello@yourdomain.nl' — leave empty until you have one. */
   email: 'wenyaovanwieringen@gmail.com',
@@ -27,7 +29,7 @@ export const siteConfig = {
 
   /**
    * Legal details for the footer, as registered at the KvK. The line
-   * "Kapot mooi is een handelsnaam van …" only appears once `kvk` is filled in;
+   * "Uitmekaar is een handelsnaam van …" only appears once `kvk` is filled in;
    * `btw` and `address` are added to it when present. Never put in
    * placeholder numbers.
    */
@@ -41,7 +43,6 @@ export const siteConfig = {
     /** Registered address, e.g. 'Straat 1, 1234 AB Plaats'. Leave '' if it is a home address you would rather keep off the site and the KvK shields it. */
     address: '',
   },
-  tagline: 'Pronkstukken, opengewerkt.',
   statement: 'Ik maak de binnenkant van dingen interactief.',
 
   /**

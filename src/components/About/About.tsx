@@ -38,8 +38,8 @@ export function About() {
               hetzelfde kunt doen. Met de muis, en zonder dat er een schroefje zoekraakt.
             </p>
             <p>
-              Waarom de naam <strong>{siteConfig.name}</strong>? Omdat het allebei waar is. In de volksmond is iets kapot mooi
-              als het heel erg mooi is; letterlijk is het gewoon stuk. Ik haal dingen net zo lang uit elkaar tot ze allebei zijn.
+              Waarom de naam <strong>{siteConfig.name}</strong>? Zo zeg je het, niet zo schrijf je het: uit elkaar. En dat
+              is precies wat ik doe. Ik haal een product net zo lang uit mekaar tot jij ziet hoe het in elkaar zit.
             </p>
             <p className="about__sign">Geen groot bureau en geen lagen ertussen. Alleen ik, aan de werkbank.</p>
           </div>
