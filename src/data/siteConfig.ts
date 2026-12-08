@@ -52,10 +52,31 @@ export const siteConfig = {
    * Portrait for the About section. Put an image in /public/images/
    * and set e.g. '/images/portrait.jpg'. Leave null to show the frame.
    */
-  portrait: null as string | null,
+  portrait: '/images/wen-portrait.jpg' as string | null,
+  /** Small square crop of the portrait, used next to contact buttons. */
+  avatar: '/images/wen-avatar.jpg' as string | null,
 
   /** The project (by id, see src/data/projects.ts) shown live in the hero. */
   heroProjectId: 'anatomy-of-a-watch',
 } as const
 
 export type SiteConfig = typeof siteConfig
+
+/**
+ * A mailto link with a short, pre-filled outline, so nobody has to start
+ * from an empty e-mail. Returns '' when no address is set.
+ */
+export function mailtoHref(subject = 'Mijn product, laag voor laag') {
+  if (!siteConfig.email) return ''
+  const body = [
+    `Hoi ${siteConfig.personName},`,
+    '',
+    'Wat ik maak:',
+    '',
+    'Waar klanten nu op afhaken:',
+    '',
+    'Link naar het product (als die er is):',
+    '',
+  ].join('\n')
+  return `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+}

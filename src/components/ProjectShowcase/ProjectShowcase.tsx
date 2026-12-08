@@ -1,6 +1,7 @@
 import { projects, type Project } from '../../data/projects'
 import { caseHref, navigate } from '../../router'
 import { ScanFrame } from '../Scanner/Scanner'
+import { ContactCta } from '../ContactCta/ContactCta'
 import './ProjectShowcase.css'
 
 /**
@@ -32,6 +33,12 @@ export function ProjectShowcase({ onOpen }: { onOpen: (id: string) => void }) {
           <Exhibit key={p.id} project={p} index={i} onOpen={onOpen} />
         ))}
       </div>
+
+      <ContactCta
+        className="showcase__cta reveal"
+        lead="Zie je jouw product hier al tussen staan?"
+        subject="Mijn product, ook zo openhalen"
+      />
     </section>
   )
 }

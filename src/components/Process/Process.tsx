@@ -1,4 +1,5 @@
 import { ScanMark } from '../Scanner/Scanner'
+import { ContactCta } from '../ContactCta/ContactCta'
 import './Process.css'
 
 const STEPS = [
@@ -56,6 +57,12 @@ export function Process() {
           </li>
         ))}
       </ol>
+
+      <ContactCta
+        className="process__cta reveal"
+        lead="Stap 01 is een gewoon gesprek over je product."
+        subject="Kennismaken over mijn product"
+      />
     </section>
   )
 }

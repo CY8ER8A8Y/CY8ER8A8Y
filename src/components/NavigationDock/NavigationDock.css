@@ -158,11 +158,60 @@
   }
 }
 
+/* Only shown on phones (see below). */
+.dock__cta-label {
+  display: none;
+}
+
 @media (max-width: 720px) {
   .dock {
-    bottom: max(12px, env(safe-area-inset-bottom));
+    bottom: max(14px, env(safe-area-inset-bottom));
     padding: 5px;
     border-radius: 0;
+    animation: none;
+    transition:
+      transform 0.45s var(--ease-out),
+      opacity 0.3s ease,
+      visibility 0s;
+  }
+
+  .dock.is-tucked {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, calc(100% + 24px));
+    transition:
+      transform 0.45s var(--ease-out),
+      opacity 0.3s ease,
+      visibility 0s linear 0.45s;
+  }
+
+  /* Contact is the one action that matters most: give it a label and colour. */
+  .dock__item.dock__item--cta {
+    width: auto;
+    margin-left: 4px;
+  }
+
+  .dock__item--cta .dock__link {
+    position: relative;
+    left: auto;
+    width: max-content;
+    gap: 8px;
+    padding: 0 14px 0 12px;
+    display: flex;
+    align-items: center;
+    background: var(--orange);
+    border: 1px solid var(--ink);
+    transform: none;
+  }
+
+  .dock__cta-label {
+    display: inline;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink);
   }
 
   .dock__item {
@@ -186,5 +235,19 @@
 @media (hover: none) {
   .dock__tip {
     display: none;
+  }
+
+  .dock__link:hover {
+    color: var(--ink);
+    background: transparent;
+  }
+
+  .dock__item.is-active .dock__link:hover {
+    color: #fff;
+    background: var(--cobalt);
+  }
+
+  .dock__item--cta .dock__link:hover {
+    background: var(--orange);
   }
 }

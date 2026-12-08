@@ -273,14 +273,32 @@
     white-space: nowrap;
   }
 
+  /* Narrow frames: the map gets its own area; zoom buttons and the
+     component bar sit in a strip below it, never over the map. */
+  .em__layout {
+    grid-template-rows: minmax(0, 64fr) minmax(0, 36fr);
+  }
+
+  .em-scene {
+    inset: 0 0 auto 0;
+    height: calc(100% - 112px);
+  }
+
   .em-dock {
+    left: 12px;
+    right: 12px;
     bottom: 12px;
-    max-width: calc(100% - 24px);
+    max-width: none;
+    transform: none;
   }
 
   .em-ctrl {
-    right: 8px;
+    top: auto;
+    bottom: 62px;
+    right: 12px;
+    flex-direction: row;
     gap: 4px;
+    transform: none;
   }
 
   #em-rl,

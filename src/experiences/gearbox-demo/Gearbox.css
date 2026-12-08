@@ -123,16 +123,27 @@
 }
 
 @media (max-width: 720px) {
+  /* Phones: the panel sits above the 3D view, in the flow, never over it. */
   .gb-panel {
-    top: 12px;
-    left: 12px;
-    right: 12px;
+    position: relative;
+    order: -1;
+    top: auto;
+    left: auto;
+    right: auto;
     width: auto;
-    padding: 12px;
+    margin: 0 var(--gutter);
+    padding: 14px 16px;
     transform: none;
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--line) inset;
   }
 
   .gb-text {
+    display: none;
+  }
+
+  /* While a part is open, the part's explanation takes this place. */
+  .xp.has-selection .gb-panel {
     display: none;
   }
 
@@ -140,12 +151,25 @@
     font-size: 19px;
   }
 
+  .gb-readout dd {
+    font-size: 14px;
+  }
+
   .gb-modes {
-    margin: 8px 0 10px;
+    margin: 8px 0 12px;
+  }
+
+  .gb-modes button {
+    height: 40px;
+    font-size: 14px;
   }
 
   .gb-readout {
     margin: 10px 0;
-    padding: 8px 0;
+    padding: 10px 0;
+  }
+
+  .gb-speed input {
+    height: 28px;
   }
 }

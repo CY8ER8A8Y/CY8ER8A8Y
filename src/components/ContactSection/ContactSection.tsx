@@ -1,4 +1,5 @@
-import { siteConfig } from '../../data/siteConfig'
+import { mailtoHref, siteConfig } from '../../data/siteConfig'
+import { ContactCta } from '../ContactCta/ContactCta'
 import { ScanRule } from '../Scanner/Scanner'
 import './ContactSection.css'
 
@@ -28,7 +29,7 @@ export function ContactSection() {
           <li>
             <span className="label">E-mail</span>
             {email ? (
-              <a className="contact__link" href={`mailto:${email}`}>
+              <a className="contact__link" href={mailtoHref()}>
                 {email.split('@')[0]}
                 <wbr />@{email.split('@')[1]}
                 <span aria-hidden="true">↗</span>
@@ -50,6 +51,8 @@ export function ContactSection() {
           </li>
         </ul>
       </div>
+      <ContactCta className="contact__cta reveal" lead="Eén mail is genoeg om te beginnen." />
+
       {import.meta.env.DEV && (!email || !linkedin) && (
         <p className="contact__dev label">Ontwikkelnotitie — vul e-mail en LinkedIn in via src/data/siteConfig.ts</p>
       )}

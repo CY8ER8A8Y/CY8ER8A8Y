@@ -132,3 +132,11 @@
   padding: 6px 12px;
   font-size: 11px;
 }
+
+/* Phones in the fullscreen viewer: the frame is already full screen, and the
+   button would sit over the experience's own controls. */
+@media (max-width: 720px) {
+  .viewer .ie-iframe__fs {
+    display: none;
+  }
+}

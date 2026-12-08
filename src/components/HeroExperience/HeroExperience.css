@@ -94,39 +94,6 @@
   color: var(--ink-2);
 }
 
-@media (max-width: 720px) {
-  .hero {
-    min-height: 600px;
-  }
-
-  .hero__top {
-    padding: 20px var(--gutter);
-  }
-
-  .hero__meta {
-    display: none;
-  }
-
-  .hero__intro {
-    top: 64px;
-    bottom: auto;
-    right: var(--gutter);
-  }
-
-  .hero__fig {
-    margin-bottom: 8px;
-  }
-
-  .hero__title {
-    font-size: 24px;
-  }
-
-  .hero__statement {
-    font-size: 14px;
-    margin-top: 6px;
-  }
-}
-
 /* Scanner frame around the object, clear of the header and the intro. */
 .hero__scan {
   inset: 84px max(var(--gutter), calc(50% - 380px)) 290px;
@@ -137,28 +104,69 @@
   letter-spacing: -0.025em;
 }
 
+/* ── Phones: one calm column. Text, then the object with room around it,
+   then its buttons. Nothing is laid over the object. ── */
 @media (max-width: 720px) {
-  /* The intro sits on top; the object gets the space below it. */
   .hero {
-    min-height: 620px;
+    --hero-view-h: clamp(340px, 108vw, 500px);
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    background:
+      radial-gradient(ellipse 90% 40% at 50% 62%, rgba(255, 255, 255, 0.85), transparent 70%),
+      var(--paper);
   }
 
-  .hero__stage {
-    top: 292px;
+  .hero__top {
+    position: relative;
+    order: 0;
+    padding: max(22px, env(safe-area-inset-top)) var(--gutter) 0;
   }
 
-  .hero__scan {
-    inset: 4px var(--gutter) calc(var(--dock-clearance) + 96px);
-  }
-}
-
-/* Short phones: keep the heading, drop the subline, give the object room. */
-@media (max-width: 720px) and (max-height: 700px) {
-  .hero__statement {
+  .hero__meta {
     display: none;
   }
 
+  .hero__intro {
+    position: relative;
+    order: 1;
+    left: auto;
+    bottom: auto;
+    max-width: none;
+    padding: 36px var(--gutter) 8px;
+  }
+
+  .hero__fig {
+    margin-bottom: 14px;
+  }
+
+  .hero__title {
+    font-size: clamp(28px, 7.6vw, 34px);
+    line-height: 1.12;
+  }
+
+  .hero__statement {
+    max-width: 36ch;
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
   .hero__stage {
-    top: 196px;
+    position: relative;
+    order: 2;
+    inset: auto;
+    margin-top: 12px;
+  }
+
+  .hero__stage .ie {
+    min-height: var(--hero-view-h);
+  }
+
+  .hero__scan {
+    inset: 8px var(--gutter) auto;
+    height: calc(var(--hero-view-h) - 16px);
   }
 }

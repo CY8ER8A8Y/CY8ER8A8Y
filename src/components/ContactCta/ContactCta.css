@@ -1,0 +1,85 @@
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 22px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+}
+
+.cta__who {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.cta__avatar {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+
+.cta__lead {
+  display: grid;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.cta__sub {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cta__main,
+.cta__copy {
+  min-height: 46px;
+}
+
+@media (max-width: 720px) {
+  .cta {
+    padding: 20px 18px;
+  }
+
+  .cta__lead {
+    font-size: 19px;
+  }
+
+  .cta__sub {
+    font-size: 15px;
+  }
+
+  .cta__actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .cta__main,
+  .cta__copy {
+    width: 100%;
+    min-height: 50px;
+    font-size: 13px;
+  }
+}

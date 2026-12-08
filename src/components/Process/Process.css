@@ -91,3 +91,7 @@
     margin-top: 24px;
   }
 }
+
+.process__cta {
+  margin-top: clamp(56px, 8vw, 112px);
+}

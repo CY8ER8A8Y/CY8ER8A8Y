@@ -11,6 +11,16 @@
   -webkit-user-select: none;
 }
 
+.xp__view {
+  position: absolute;
+  inset: 0;
+}
+
+/* Desktop: the tray is only a grouping; its parts float over the stage. */
+.xp__tray {
+  display: contents;
+}
+
 .xp__canvas {
   position: absolute;
   inset: 0;
@@ -430,75 +440,264 @@
   bottom: 30px;
 }
 
-/* ── Small screens ── */
+/* ── Hero call to action: appears once the object is open ── */
+.xp-cta {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 88px;
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  max-width: 300px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--orange);
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--ink-2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity 0.5s var(--ease-out),
+    transform 0.6s var(--ease-out),
+    visibility 0s linear 0.6s;
+}
+
+.xp-cta.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 1.4s, 1.4s, 0s;
+}
+
+.xp-cta strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.xp-cta:hover strong {
+  color: var(--signal);
+}
+
+/* The info panel takes the right side while a part is open. */
+.xp.has-selection .xp-cta {
+  opacity: 0;
+  visibility: hidden;
+  transition-delay: 0s;
+}
+
+/* Touch screens: no sticky hover colours after a tap. */
+@media (hover: none) {
+  .xp-explore:hover {
+    background: var(--orange);
+    color: var(--ink);
+  }
+
+  .xp-explore.is-active:hover {
+    background: var(--btn);
+  }
+
+  .xp-icon-btn:hover,
+  .xp-panel__nav button:hover {
+    background: var(--btn);
+    color: var(--ink);
+    box-shadow:
+      inset 1px 1px 0 var(--bevel-hi),
+      inset -1px -1px 0 var(--bevel-lo);
+  }
+}
+
+.xp button,
+.xp a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ── Phones: the 3D view on top, the interface in a tray below it ──
+   Nothing is laid over the object. Keep the 720px in step with
+   useStackedUI() in usePortrait.ts. */
 @media (max-width: 720px) {
+  .xp {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .xp__view {
+    position: relative;
+    inset: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .xp__tray {
+    position: relative;
+    z-index: 5;
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px var(--gutter) max(20px, env(safe-area-inset-bottom));
+  }
+
+  .xp-hint,
+  .xp-panel,
+  .xp-controls,
+  .xp-cta {
+    position: static;
+    inset: auto;
+    transform: none;
+    width: auto;
+    max-width: none;
+  }
+
+  /* Controls: one full-width row, fixed widths, so nothing shifts when a label changes. */
   .xp-controls {
-    left: 12px;
-    right: 12px;
-    justify-content: center;
-    bottom: calc(var(--dock-clearance) + 4px);
-    gap: 8px;
-  }
-
-  .xp--viewer .xp-controls {
-    bottom: max(16px, env(safe-area-inset-bottom));
-  }
-
-  .xp--hero .xp-controls {
-    bottom: calc(var(--dock-clearance) + 4px);
+    order: 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
   }
 
   .xp-explore {
-    height: 42px;
-    padding: 0 14px 0 12px;
-    font-size: 13.5px;
+    justify-content: center;
+    height: 48px;
+    padding: 0 14px;
+    font-size: 13px;
     white-space: nowrap;
   }
 
   .xp-tools {
-    height: 42px;
+    height: 48px;
   }
 
   .xp-icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 44px;
+    height: 46px;
   }
 
+  /* Hint: a quiet line, centred */
   .xp-hint {
-    bottom: calc(var(--dock-clearance) + 64px);
+    order: 1;
+    justify-content: center;
+    min-height: 24px;
+    transition: opacity 0.4s ease;
   }
 
-  .xp--viewer .xp-hint {
-    bottom: 80px;
-  }
-
-  .xp-panel {
-    top: auto;
-    bottom: calc(var(--dock-clearance) + 58px);
-    right: 12px;
-    left: 12px;
-    width: auto;
-    transform: translateY(16px);
-  }
-
-  .xp-panel.is-open {
+  .xp-hint.is-hidden {
     transform: none;
   }
 
-  .xp--viewer .xp-panel {
-    bottom: 72px;
+  .xp.has-selection .xp-hint {
+    display: none;
+  }
+
+  /* Info panel: in the flow, never over the object */
+  .xp-panel {
+    order: 2;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .xp-panel.is-open {
+    display: block;
+    transform: none;
   }
 
   .xp-panel__inner {
-    padding: 14px 14px 12px;
+    padding: 16px 16px 14px;
   }
 
   .xp-panel__title {
     font-size: 24px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
 
   .xp-panel__text {
-    font-size: 13.5px;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .xp-panel__nav button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .xp-cta {
+    order: 4;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    font-size: 15px;
+  }
+
+  .xp-cta.is-on {
+    display: grid;
+    animation: xp-panel-in 0.6s var(--ease-out) 0.8s both;
+  }
+
+  .xp.has-selection .xp-cta {
+    display: none;
+  }
+
+  /* Hero: buttons right under the object, explanation below them. */
+  .xp--hero {
+    position: relative;
+    inset: auto;
+  }
+
+  .xp--hero .xp__view {
+    flex: none;
+    height: var(--hero-view-h, 420px);
+  }
+
+  .xp--hero .xp-controls {
+    order: 0;
+  }
+
+  .xp--hero .xp__tray {
+    padding-bottom: 8px;
+  }
+
+  /* Viewer: the object always keeps a decent area; if a long explanation
+     needs more room, the frame scrolls instead of squeezing the object. */
+  .xp--viewer {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .xp--viewer .xp__view {
+    min-height: max(280px, 42dvh);
+  }
+
+  /* Viewer: buttons stay in the thumb zone at the bottom of the screen.
+     The tray dissolves so the button row can stick to the frame itself. */
+  .xp--viewer .xp__tray {
+    display: contents;
+  }
+
+  .xp--viewer .xp-hint,
+  .xp--viewer .xp-panel,
+  .xp--viewer .xp-cta {
+    flex: none;
+    margin: 14px var(--gutter) 0;
+  }
+
+  .xp--viewer .xp-controls {
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+    flex: none;
+    margin-top: auto;
+    padding: 12px var(--gutter) max(14px, env(safe-area-inset-bottom));
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+
+  .xp--viewer .xp-hint,
+  .xp--viewer .xp-panel {
+    margin-bottom: 14px;
   }
 }

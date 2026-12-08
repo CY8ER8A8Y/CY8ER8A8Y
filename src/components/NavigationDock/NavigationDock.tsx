@@ -35,10 +35,55 @@ function useAmsterdamTime() {
   return time
 }
 
+/**
+ * Phones: the dock keeps out of the way. It stays hidden over the hero and
+ * while scrolling down (so it never covers a 3D view), and comes back as soon
+ * as the visitor scrolls up or reaches the end of the page.
+ */
+function useTucked() {
+  const [tucked, setTucked] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 720px)')
+    let last = window.scrollY
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const y = window.scrollY
+      if (!mq.matches) {
+        setTucked(false)
+        last = y
+        return
+      }
+      const hero = document.getElementById('home')
+      const heroEnd = hero ? hero.offsetTop + hero.offsetHeight - window.innerHeight * 0.4 : 400
+      const atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 40
+      const d = y - last
+      if (y < heroEnd) setTucked(true)
+      else if (atEnd) setTucked(false)
+      else if (d > 6) setTucked(true)
+      else if (d < -6) setTucked(false)
+      if (Math.abs(d) > 6) last = y
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    mq.addEventListener('change', update)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      mq.removeEventListener('change', update)
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+  return tucked
+}
+
 export function NavigationDock() {
   const active = useActiveSection(IDS)
   const listRef = useRef<HTMLUListElement>(null)
   const time = useAmsterdamTime()
+  const tucked = useTucked()
 
   // Proximity magnification (pointer devices only).
   useEffect(() => {
@@ -77,12 +122,15 @@ export function NavigationDock() {
   }
 
   return (
-    <nav className="dock" aria-label="Hoofdmenu">
+    <nav className={`dock ${tucked ? 'is-tucked' : ''}`} aria-label="Hoofdmenu">
       <ul ref={listRef} className="dock__list">
         {NAV_ITEMS.map((item) => {
           const isActive = active === item.id
           return (
-            <li key={item.id} className={`dock__item ${isActive ? 'is-active' : ''}`}>
+            <li
+              key={item.id}
+              className={`dock__item ${isActive ? 'is-active' : ''} ${item.id === 'contact' ? 'dock__item--cta' : ''}`}
+            >
               <a
                 href={item.id === 'home' ? '#top' : `#${item.id}`}
                 className="dock__link"
@@ -91,6 +139,11 @@ export function NavigationDock() {
                 onClick={(e) => onClick(e, item.id)}
               >
                 <span className="dock__icon">{item.icon}</span>
+                {item.id === 'contact' && (
+                  <span className="dock__cta-label" aria-hidden="true">
+                    Contact
+                  </span>
+                )}
                 <span className="dock__tip" aria-hidden="true">
                   {item.label}
                 </span>

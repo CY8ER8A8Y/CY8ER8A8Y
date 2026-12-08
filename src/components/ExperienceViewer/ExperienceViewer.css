@@ -90,9 +90,19 @@
 }
 
 @media (max-width: 720px) {
+  /* Phones: title bar, then the experience below it. Nothing overlaps the object. */
+  .viewer__inner {
+    display: flex;
+    flex-direction: column;
+  }
+
   .viewer__bar {
-    padding: 14px 12px 0 16px;
-    background: linear-gradient(var(--paper) 55%, transparent);
+    position: relative;
+    flex: none;
+    align-items: center;
+    padding: max(14px, env(safe-area-inset-top)) 12px 12px var(--gutter);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
   }
 
   .viewer__title {
@@ -104,14 +114,21 @@
   }
 
   .viewer__close {
-    width: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     justify-content: center;
   }
 
-  /* Gearbox panel sits under the bar on phones */
+  .viewer__stage {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    min-height: 0;
+  }
+
   .viewer .gb-panel {
-    top: 84px;
+    margin-top: 12px;
   }
 }
 

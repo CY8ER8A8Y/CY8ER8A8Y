@@ -14,6 +14,8 @@ import { getProject } from './data/projects'
 import { siteConfig } from './data/siteConfig'
 import { useReveal } from './hooks/useReveal'
 import { useRoute } from './router'
+// Last, so the phone adjustments win over the component styles.
+import './styles/mobile.css'
 
 const params = new URLSearchParams(window.location.search)
 const standalone = params.get('view')

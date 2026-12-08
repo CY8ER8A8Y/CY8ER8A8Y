@@ -1,0 +1,141 @@
+/* ─────────────────────────────────────────────
+   Phones: more air, larger reading text, bigger tap targets.
+   Loaded after every component stylesheet, so these win on small
+   screens without touching the desktop layout.
+   ───────────────────────────────────────────── */
+
+@media (max-width: 720px) {
+  :root {
+    --gutter: 22px;
+    --section-space: 128px;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .label {
+    font-size: 11.5px;
+  }
+
+  .section__index {
+    margin-bottom: 48px;
+  }
+
+  .section-heading {
+    font-size: clamp(40px, 11vw, 52px);
+    line-height: 1.02;
+  }
+
+  /* Buttons: thumb-sized */
+  .hw-btn {
+    min-height: 48px;
+    padding: 12px 18px;
+    font-size: 12.5px;
+  }
+
+  /* Work */
+  .showcase__intro {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .showcase__list {
+    gap: 120px;
+    margin-top: 56px;
+  }
+
+  .exhibit {
+    row-gap: 28px;
+  }
+
+  .exhibit__title {
+    font-size: clamp(34px, 9.4vw, 42px);
+  }
+
+  .exhibit__subtitle {
+    margin-top: 14px;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .exhibit__desc {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .exhibit__tags {
+    margin-top: 24px;
+    gap: 8px;
+  }
+
+  .exhibit__ctas {
+    margin-top: 28px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exhibit__cta {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* What a visitor can do */
+  .capability__text {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* Process */
+  .process__intro,
+  .process__text {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .process__step {
+    padding: 28px 22px 30px;
+  }
+
+  /* About */
+  .about__portrait {
+    max-width: none;
+    margin-bottom: 40px;
+  }
+
+  .about__lead {
+    font-size: clamp(34px, 9vw, 42px);
+    line-height: 1.05;
+  }
+
+  .about__body {
+    margin-top: 32px;
+    gap: 18px;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  .about__facts dd {
+    font-size: 16px;
+  }
+
+  /* Contact */
+  .contact__copy {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .contact__links {
+    padding: 24px 0;
+  }
+}
+
+/* Phones: the preview images stay clean; the buttons below them open the project. */
+@media (max-width: 720px) {
+  .exhibit__open {
+    display: none;
+  }
+}

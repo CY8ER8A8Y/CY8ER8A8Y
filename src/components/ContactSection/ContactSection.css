@@ -105,3 +105,7 @@
     font-size: min(22px, 5.4vw);
   }
 }
+
+.contact__cta {
+  margin-top: clamp(56px, 8vw, 112px);
+}

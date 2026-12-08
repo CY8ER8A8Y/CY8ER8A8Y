@@ -355,6 +355,32 @@ h3 {
     inset -1px -1px 0 rgba(255, 255, 255, 0.4);
 }
 
+/* Touch screens: a tap must not leave a button stuck in its hover colour. */
+@media (hover: none) {
+  .hw-btn:hover {
+    background: var(--btn);
+    color: var(--ink);
+    box-shadow:
+      inset 1px 1px 0 var(--bevel-hi),
+      inset -1px -1px 0 var(--bevel-lo);
+  }
+
+  .hw-btn--primary:hover {
+    background: var(--orange);
+    color: var(--ink);
+    box-shadow:
+      inset 1px 1px 0 rgba(255, 255, 255, 0.55),
+      inset -1px -1px 0 rgba(0, 0, 0, 0.35);
+  }
+}
+
+button,
+a,
+[role='button'] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
 /* Emphasis in headings is colour, never a slanted fake italic. */
 h1 em,
 h2 em,

@@ -5,7 +5,7 @@ import { ExplodeProvider, type PartInfo } from './explode'
 import { ExperienceFrame } from './ExperienceUI'
 import { Stage } from './Stage'
 import { useExperienceState, useFontsReady } from './useExperience'
-import { usePortrait } from './usePortrait'
+import { usePortrait, useStackedUI } from './usePortrait'
 
 type Box = [number, number]
 
@@ -57,6 +57,7 @@ export function ExplodableExperience({
   const state = useExperienceState(parts)
   const reduced = useReducedMotion()
   const portrait = usePortrait()
+  const stacked = useStackedUI()
   const [ready, setReady] = useState(false)
 
   const box: Box = state.exploded
@@ -98,7 +99,7 @@ export function ExplodableExperience({
             onInteract={state.markInteracted}
             onReady={() => setReady(true)}
             onPointerMissed={() => state.select(null)}
-            viewShift={state.selectedId ? (portrait ? [0, 0.16] : [0.13, 0]) : undefined}
+            viewShift={state.selectedId && !stacked ? (portrait ? [0, 0.16] : [0.13, 0]) : undefined}
           >
             <ExplodeProvider
               parts={parts}
