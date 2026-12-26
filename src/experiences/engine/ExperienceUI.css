@@ -1,5 +1,7 @@
 /* ─────────────────────────────────────────────
-   Shared UI for interactive 3D experiences
+   Shared interface for the 3D models: names on thin lines, an
+   explanation, and one row of controls. No boxes: everything sits
+   straight on the page colour.
    ───────────────────────────────────────────── */
 
 .xp {
@@ -16,16 +18,25 @@
   inset: 0;
 }
 
-/* Desktop: the tray is only a grouping; its parts float over the stage. */
 .xp__tray {
-  display: contents;
+  position: absolute;
+  inset: auto var(--gutter) 28px;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  pointer-events: none;
+}
+
+.xp__tray > * {
+  pointer-events: auto;
 }
 
 .xp__canvas {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 1.2s var(--ease-out);
 }
 
 .xp.is-ready .xp__canvas {
@@ -40,11 +51,15 @@
   cursor: grabbing;
 }
 
-.xp.is-hovering .xp__canvas canvas {
+.xp.can-pull .xp__canvas canvas {
+  cursor: ew-resize;
+}
+
+.xp.is-hovering:not(.can-pull) .xp__canvas canvas {
   cursor: pointer;
 }
 
-/* Poster stays underneath until the canvas fades in */
+/* The still stays until the live model has drawn its first frames. */
 .xp__poster {
   position: absolute;
   inset: 0;
@@ -52,472 +67,167 @@
   height: 100%;
   object-fit: contain;
   pointer-events: none;
-  transition: opacity 1.2s var(--ease-out);
 }
 
 .xp.is-ready .xp__poster {
+  visibility: hidden;
+}
+
+/* ── Names on lines ── */
+.xp-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.xp-labels__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.xp-labels__lines polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
   opacity: 0;
 }
 
-/* ── Hover label ── */
-.xp-hover {
+.xp-labels__lines polyline[data-state='on'] {
+  opacity: 0.75;
+}
+
+.xp-label {
   position: absolute;
   left: 0;
   top: 0;
-  z-index: 4;
-  padding: 4px 7px 3px;
-  border-radius: 0;
-  background: var(--red-dark);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  padding: 4px 2px;
+  font-size: 15px;
+  line-height: 1.2;
   white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.18s ease;
-}
-
-.xp-hover.is-on {
-  opacity: 1;
-}
-
-@media (hover: none) {
-  .xp-hover {
-    display: none;
-  }
-}
-
-/* ── Hint ── */
-.xp-hint {
-  position: absolute;
-  left: 50%;
-  bottom: calc(var(--dock-clearance) + 18px);
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  pointer-events: none;
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s var(--ease-out);
-}
-
-.xp-hint.is-hidden {
-  opacity: 0;
-  transform: translate(-50%, 8px);
-}
-
-.xp-hint__browse {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  margin-left: 2px;
-  padding: 6px 4px 6px 10px;
-  border-left: 1px solid var(--line-strong);
   color: var(--ink);
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
+  visibility: hidden;
+}
+
+.xp-label[data-state='on'] {
+  visibility: visible;
   pointer-events: auto;
 }
 
-.xp-hint__browse svg {
-  width: 14px;
-  height: 14px;
+.xp-label.is-hot {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.xp-hint__browse:hover {
-  color: var(--signal);
+.xp-label.is-picked {
+  font-weight: 700;
+  color: var(--red);
 }
 
-.xp-hint.is-hidden .xp-hint__browse {
-  pointer-events: none;
+.xp-labels__lines polyline.is-picked {
+  stroke: var(--red);
+  stroke-width: 1.5;
+  opacity: 1;
 }
 
-.xp-hint__tap {
-  position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 0;
-  background: var(--signal);
+.xp-labels.has-pick .xp-labels__lines polyline[data-state='on']:not(.is-picked) {
+  opacity: 0.25;
 }
 
-.xp-hint__tap::after {
-  content: '';
-  position: absolute;
-  inset: -5px;
-  border-radius: 0;
-  border: 1px solid var(--signal);
-  animation: xp-tap 1.8s var(--ease-out) infinite;
+/* ── Explanation of the chosen part ── */
+.xp-panel {
+  flex: 0 1 460px;
 }
 
-@keyframes xp-tap {
-  from {
-    transform: scale(0.4);
-    opacity: 1;
-  }
-  to {
-    transform: scale(1.6);
-    opacity: 0;
-  }
+.xp-panel__title {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--red);
 }
 
-.xp-hint__dot {
-  animation: xp-drag 2.6s var(--ease-in-out) infinite;
+.xp-panel__text {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.45;
 }
 
-@keyframes xp-drag {
-  0%,
-  100% {
-    transform: translateX(-7px);
-  }
-  50% {
-    transform: translateX(7px);
-  }
+.xp-panel__spec {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--ink-2);
 }
 
-.xp--viewer .xp-hint {
-  bottom: 28px;
+.xp-panel__nav {
+  display: flex;
+  gap: 20px;
+  margin-top: 6px;
+}
+
+.xp-panel__nav button {
+  min-height: 32px;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.xp-panel__nav button:hover {
+  text-decoration-thickness: 2px;
 }
 
 /* ── Controls ── */
 .xp-controls {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 32px;
-  z-index: 5;
+  flex: none;
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: flex-end;
+  gap: 20px;
+  margin-left: auto;
 }
 
-.xp-explore {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  height: 40px;
-  padding: 0 16px 0 12px;
-  border: 1px solid var(--ink);
-  border-radius: 0;
-  background: var(--orange);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  box-shadow:
-    inset 1px 1px 0 rgba(255, 255, 255, 0.55),
-    inset -1px -1px 0 rgba(0, 0, 0, 0.35);
-}
-
-.xp-explore:hover {
-  background: var(--cobalt);
-  color: #fff;
-}
-
-.xp-explore:active {
-  transform: translate(1px, 1px);
-  box-shadow:
-    inset 1px 1px 0 rgba(0, 0, 0, 0.35),
-    inset -1px -1px 0 rgba(255, 255, 255, 0.4);
-}
-
-.xp-explore.is-active {
-  background: var(--btn);
-  color: var(--ink);
-  box-shadow:
-    inset 1px 1px 0 var(--bevel-lo),
-    inset -1px -1px 0 var(--bevel-hi);
-}
-
-.xp-explore__icon {
+.xp-pull {
   display: grid;
-  place-items: center;
-  color: currentColor;
+  width: clamp(200px, 22vw, 320px);
+  cursor: pointer;
+}
+
+.xp-pull__text {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.xp-pull input {
+  height: 32px;
 }
 
 .xp-tools {
   display: flex;
-  align-items: center;
-  gap: 0;
-  height: 40px;
-  padding: 0;
-  border-radius: 0;
-  background: var(--btn);
-  border: 1px solid var(--ink);
 }
 
 .xp-icon-btn {
   display: grid;
   place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 0;
+  width: 44px;
+  height: 44px;
   color: var(--ink);
-  background: var(--btn);
-  box-shadow:
-    inset 1px 1px 0 var(--bevel-hi),
-    inset -1px -1px 0 var(--bevel-lo);
-  border-right: 1px solid var(--line-strong);
-}
-
-.xp-icon-btn:last-child {
-  border-right: 0;
-}
-
-.xp-icon-btn:active,
-.xp-panel__nav button:active {
-  transform: translate(1px, 1px);
-  box-shadow:
-    inset 1px 1px 0 var(--bevel-lo),
-    inset -1px -1px 0 var(--bevel-hi);
 }
 
 .xp-icon-btn:hover {
   background: var(--ink);
-  color: #fff;
-  box-shadow: none;
+  color: var(--paper);
 }
 
-/* ── Info panel ── */
-.xp-panel {
-  position: absolute;
-  right: var(--gutter);
-  top: 50%;
-  z-index: 5;
-  width: min(320px, calc(100% - 2 * var(--gutter)));
-  transform: translate(16px, -50%);
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.45s var(--ease-out),
-    transform 0.6s var(--ease-out),
-    visibility 0s linear 0.6s;
-}
-
-.xp-panel.is-open {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(0, -50%);
-  transition:
-    opacity 0.45s var(--ease-out),
-    transform 0.6s var(--ease-out),
-    visibility 0s;
-}
-
-.xp-panel__inner {
-  padding: 18px 18px 14px;
-  border-radius: 0;
-  background: var(--card);
-  border: 1px solid var(--ink);
-  border-top: 3px solid var(--red);
-  animation: xp-panel-in 0.5s var(--ease-out);
-}
-
-@keyframes xp-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-.xp-panel__inner--empty {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.xp-panel__browse {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  align-self: flex-start;
-  font-size: 14px;
-  font-weight: 500;
-  border-bottom: 1px solid var(--line-strong);
-  padding-bottom: 2px;
-}
-
-.xp-panel__browse svg {
-  width: 14px;
-  height: 14px;
-}
-
-.xp-panel__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-}
-
-.xp-panel__close {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  margin: -6px -6px -6px 0;
-  border-radius: 0;
-  color: var(--ink-2);
-}
-
-.xp-panel__close:hover {
-  background: rgba(var(--shadow), 0.06);
-}
-
-.xp-panel__title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 28px;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin-bottom: 10px;
-  color: var(--ink);
-}
-
-.xp-panel__text {
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--ink-2);
-}
-
-.xp-panel__spec {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-}
-
-.xp-panel__nav {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.xp-panel__nav button {
-  border: 1px solid var(--ink);
-  border-radius: 0;
-  box-shadow:
-    inset 1px 1px 0 var(--bevel-hi),
-    inset -1px -1px 0 var(--bevel-lo);
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  background: var(--btn);
-}
-
-.xp-panel__nav button:hover {
-  background: var(--ink);
-  color: #fff;
-  box-shadow: none;
-}
-
-.xp-panel__progress {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-  position: relative;
-}
-
-.xp-panel__progress span {
-  position: absolute;
-  inset: 0 auto 0 0;
-  background: var(--cobalt);
-  transition: width 0.5s var(--ease-out);
-}
-
-/* ── Hero variant: leave room for dock and page chrome ── */
-.xp--hero .xp-controls {
-  bottom: 30px;
-}
-
-/* ── Hero call to action: appears once the object is open ── */
-.xp-cta {
-  position: absolute;
-  right: var(--gutter);
-  bottom: 88px;
-  z-index: 5;
-  display: grid;
-  gap: 2px;
-  max-width: 300px;
-  padding: 12px 14px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--orange);
-  font-size: 14px;
-  line-height: 1.35;
-  color: var(--ink-2);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(8px);
-  transition:
-    opacity 0.5s var(--ease-out),
-    transform 0.6s var(--ease-out),
-    visibility 0s linear 0.6s;
-}
-
-.xp-cta.is-on {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-delay: 1.4s, 1.4s, 0s;
-}
-
-.xp-cta strong {
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.xp-cta:hover strong {
-  color: var(--signal);
-}
-
-/* The info panel takes the right side while a part is open. */
-.xp.has-selection .xp-cta {
-  opacity: 0;
-  visibility: hidden;
-  transition-delay: 0s;
-}
-
-/* Touch screens: no sticky hover colours after a tap. */
 @media (hover: none) {
-  .xp-explore:hover {
-    background: var(--orange);
+  .xp-icon-btn:hover {
+    background: none;
     color: var(--ink);
-  }
-
-  .xp-explore.is-active:hover {
-    background: var(--btn);
-  }
-
-  .xp-icon-btn:hover,
-  .xp-panel__nav button:hover {
-    background: var(--btn);
-    color: var(--ink);
-    box-shadow:
-      inset 1px 1px 0 var(--bevel-hi),
-      inset -1px -1px 0 var(--bevel-lo);
   }
 }
 
-.xp button,
-.xp a {
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-
-/* ── Phones: the 3D view on top, the interface in a tray below it ──
-   Nothing is laid over the object. Keep the 720px in step with
-   useStackedUI() in usePortrait.ts. */
+/* ── Phones: the model on top, explanation and controls below it ──
+   Keep the 720px in step with useStackedUI() in usePortrait.ts. */
 @media (max-width: 720px) {
   .xp {
     display: flex;
@@ -532,117 +242,53 @@
   }
 
   .xp__tray {
-    position: relative;
-    z-index: 5;
-    flex: none;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    padding: 16px var(--gutter) max(20px, env(safe-area-inset-bottom));
-  }
-
-  .xp-hint,
-  .xp-panel,
-  .xp-controls,
-  .xp-cta {
     position: static;
-    inset: auto;
-    transform: none;
-    width: auto;
-    max-width: none;
+    flex: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 12px var(--gutter) max(16px, env(safe-area-inset-bottom));
   }
 
-  /* Controls: one full-width row, fixed widths, so nothing shifts when a label changes. */
-  .xp-controls {
-    order: 3;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 10px;
-  }
-
-  .xp-explore {
-    justify-content: center;
-    height: 48px;
-    padding: 0 14px;
+  .xp-label {
+    padding: 6px 2px;
     font-size: 13px;
-    white-space: nowrap;
   }
 
-  .xp-tools {
-    height: 48px;
-  }
-
-  .xp-icon-btn {
-    width: 44px;
-    height: 46px;
-  }
-
-  /* Hint: a quiet line, centred */
-  .xp-hint {
-    order: 1;
-    justify-content: center;
-    min-height: 24px;
-    transition: opacity 0.4s ease;
-  }
-
-  .xp-hint.is-hidden {
-    transform: none;
-  }
-
-  .xp.has-selection .xp-hint {
-    display: none;
-  }
-
-  /* Info panel: in the flow, never over the object */
   .xp-panel {
+    flex: none;
     order: 2;
-    display: none;
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .xp-panel.is-open {
-    display: block;
-    transform: none;
-  }
-
-  .xp-panel__inner {
-    padding: 16px 16px 14px;
   }
 
   .xp-panel__title {
-    font-size: 24px;
-    margin-bottom: 8px;
-  }
-
-  .xp-panel__text {
-    font-size: 15px;
-    line-height: 1.55;
+    font-size: 30px;
   }
 
   .xp-panel__nav button {
-    width: 44px;
+    min-height: 44px;
+  }
+
+  .xp-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 16px;
+    margin: 0;
+    align-items: center;
+  }
+
+  .xp-pull {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .xp-pull input {
     height: 44px;
   }
 
-  .xp-cta {
-    order: 4;
-    display: none;
-    opacity: 1;
-    visibility: visible;
-    font-size: 15px;
+  .xp-explore {
+    padding-inline: 12px;
   }
 
-  .xp-cta.is-on {
-    display: grid;
-    animation: xp-panel-in 0.6s var(--ease-out) 0.8s both;
-  }
-
-  .xp.has-selection .xp-cta {
-    display: none;
-  }
-
-  /* Hero: buttons right under the object, explanation below them. */
   .xp--hero {
     position: relative;
     inset: auto;
@@ -650,39 +296,26 @@
 
   .xp--hero .xp__view {
     flex: none;
-    height: var(--hero-view-h, 420px);
+    height: var(--hero-view-h, 520px);
   }
 
-  .xp--hero .xp-controls {
-    order: 0;
-  }
-
-  .xp--hero .xp__tray {
-    padding-bottom: 8px;
-  }
-
-  /* Viewer: the object always keeps a decent area; if a long explanation
-     needs more room, the frame scrolls instead of squeezing the object. */
+  /* Viewer: the model keeps a decent area; a long explanation scrolls the
+     frame, and the controls stay within reach of the thumb. */
   .xp--viewer {
     overflow-y: auto;
     overscroll-behavior: contain;
   }
 
   .xp--viewer .xp__view {
-    min-height: max(280px, 42dvh);
+    min-height: max(300px, 46dvh);
   }
 
-  /* Viewer: buttons stay in the thumb zone at the bottom of the screen.
-     The tray dissolves so the button row can stick to the frame itself. */
   .xp--viewer .xp__tray {
     display: contents;
   }
 
-  .xp--viewer .xp-hint,
-  .xp--viewer .xp-panel,
-  .xp--viewer .xp-cta {
-    flex: none;
-    margin: 14px var(--gutter) 0;
+  .xp--viewer .xp-panel {
+    margin: 0 var(--gutter) 12px;
   }
 
   .xp--viewer .xp-controls {
@@ -690,14 +323,10 @@
     bottom: 0;
     z-index: 6;
     flex: none;
+    order: 3;
     margin-top: auto;
-    padding: 12px var(--gutter) max(14px, env(safe-area-inset-bottom));
+    padding: 10px var(--gutter) max(12px, env(safe-area-inset-bottom));
     background: var(--paper);
     border-top: 1px solid var(--line);
-  }
-
-  .xp--viewer .xp-hint,
-  .xp--viewer .xp-panel {
-    margin-bottom: 14px;
   }
 }

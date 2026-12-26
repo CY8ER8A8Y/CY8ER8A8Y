@@ -15,7 +15,7 @@ const DEPTH = 2.25 * MODULE
 
 function useMaterials() {
   return useDisposable(() => ({
-    sun: new THREE.MeshStandardMaterial({ color: '#e0451f', metalness: 0.55, roughness: 0.32 }),
+    sun: new THREE.MeshStandardMaterial({ color: '#a9742c', metalness: 0.55, roughness: 0.32 }),
     planet: new THREE.MeshStandardMaterial({ color: '#d5d2cc', metalness: 1, roughness: 0.24 }),
     ring: new THREE.MeshStandardMaterial({ color: '#5f5c57', metalness: 0.5, roughness: 0.5 }),
     ringTop: new THREE.MeshStandardMaterial({ color: '#4a4845', metalness: 0.85, roughness: 0.28 }),

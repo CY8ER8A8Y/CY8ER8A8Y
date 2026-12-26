@@ -75,6 +75,8 @@ export interface StageProps {
    * moves the content left to make room for a side panel.
    */
   viewShift?: [number, number]
+  /** false: dragging does not turn the object (it is being pulled open instead). */
+  orbit?: boolean
   children: ReactNode
 }
 
@@ -96,6 +98,7 @@ export function Stage({
   minPolar = 0.2,
   maxPolar = Math.PI - 0.2,
   viewShift = NO_SHIFT,
+  orbit = true,
   children,
 }: StageProps) {
   const initialPosition = useMemo(() => {
@@ -132,7 +135,7 @@ export function Stage({
             blur={shadow.blur ?? 2.6}
             far={shadow.far ?? 9}
             resolution={512}
-            color="#3a2f25"
+            color="#17201a"
           />
         )}
         <Ready onReady={onReady} />
@@ -140,6 +143,7 @@ export function Stage({
       <Rig fit={fit} zoom={zoom} target={target} direction={cameraDirection} resetKey={resetKey} shift={viewShift} />
       <OrbitControls
         makeDefault
+        enabled={orbit}
         target={target}
         enablePan={false}
         enableZoom={false}

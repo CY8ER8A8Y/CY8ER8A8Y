@@ -55,7 +55,7 @@ export interface Experience {
    * 'app': brings its own interface; the viewer keeps its bar above it instead.
    */
   layout?: 'canvas' | 'app'
-  /** Allow the browser fullscreen button (iframe + gltf). Default true. */
+  /** May an embedded app go full screen by itself (iframe). Default true. */
   allowFullscreen?: boolean
   /** Shown when WebGL or the experience is unavailable. */
   fallback?: {

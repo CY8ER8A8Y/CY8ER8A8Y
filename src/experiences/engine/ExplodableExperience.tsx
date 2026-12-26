@@ -1,8 +1,9 @@
-import { useState, type ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import type { ExperienceComponentProps } from '../types'
 import { ExplodeProvider, type PartInfo } from './explode'
 import { ExperienceFrame } from './ExperienceUI'
+import { LabelProjector, type LabelHandle } from './PartLabels'
 import { Stage } from './Stage'
 import { useExperienceState, useFontsReady } from './useExperience'
 import { usePortrait, useStackedUI } from './usePortrait'
@@ -20,15 +21,19 @@ export interface ExplodableConfig {
   /** Seconds for the explode sequence. */
   duration?: number
   idleSway?: number
-  exploreLabel?: string
-  assembleLabel?: string
   showMotion?: boolean
+  /** Where the part names go on wide screens. Default: rows above and below. */
+  labelLayout?: 'auto' | 'sides'
   /** Extra interface rendered over the stage (e.g. a control panel). */
   overlay?: ReactNode
   /** Render the model. Receives the current motion + orientation state. */
   children: (s: { motion: boolean; portrait: boolean; exploded: boolean }) => ReactNode
 }
 
+/** Open object: a little up, so names and explanation fit below it. */
+const OPEN_SHIFT: [number, number] = [0, 0.04]
+/** Closed hero object: moved to the right, beside the wordmark. */
+const HERO_SHIFT: [number, number] = [-0.17, 0]
 const ORIGIN: [number, number, number] = [0, 0, 0]
 
 /**
@@ -47,9 +52,8 @@ export function ExplodableExperience({
   shadowY = -3.3,
   duration = 1.9,
   idleSway = 0.32,
-  exploreLabel,
-  assembleLabel,
   showMotion = true,
+  labelLayout,
   overlay,
   children,
 }: ExperienceComponentProps & ExplodableConfig) {
@@ -58,6 +62,7 @@ export function ExplodableExperience({
   const reduced = useReducedMotion()
   const portrait = usePortrait()
   const stacked = useStackedUI()
+  const labels = useRef<LabelHandle>(null)
   const [ready, setReady] = useState(false)
 
   const box: Box = state.exploded
@@ -75,12 +80,12 @@ export function ExplodableExperience({
   return (
     <ExperienceFrame
       variant={variant}
+      labels={labels}
+      labelLayout={labelLayout}
       state={state}
       parts={parts}
       ready={ready}
       poster={poster}
-      exploreLabel={exploreLabel}
-      assembleLabel={assembleLabel}
       showMotion={showMotion}
       overlay={overlay}
       canvas={
@@ -99,7 +104,9 @@ export function ExplodableExperience({
             onInteract={state.markInteracted}
             onReady={() => setReady(true)}
             onPointerMissed={() => state.select(null)}
-            viewShift={state.selectedId && !stacked ? (portrait ? [0, 0.16] : [0.13, 0]) : undefined}
+            viewShift={stacked ? undefined : state.exploded ? OPEN_SHIFT : variant === 'hero' && !portrait ? HERO_SHIFT : undefined}
+            // In the hero, a drag first pulls the object open; once open it turns it.
+            orbit={variant !== 'hero' || state.fullyOpen}
           >
             <ExplodeProvider
               parts={parts}
@@ -108,9 +115,13 @@ export function ExplodableExperience({
               hoveredId={state.hoveredId}
               onSelect={state.select}
               onHover={state.setHoveredId}
+              progress={state.progress}
+              pull={state.pull}
+              onOpenChange={state.setFullyOpen}
               duration={reduced ? 0.35 : duration}
             >
               {children({ motion: state.motion, portrait, exploded: state.exploded })}
+              <LabelProjector handle={labels} />
             </ExplodeProvider>
           </Stage>
         )

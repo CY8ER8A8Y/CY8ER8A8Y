@@ -17,13 +17,11 @@ export default function HeadphonesExperience(props: ExperienceComponentProps) {
       fit={{
         assembled: [6, 5.6],
         assembledPortrait: [5.4, 6],
-        exploded: [12, 6.4],
-        explodedPortrait: [6.2, 9],
+        exploded: [12.4, 9.4],
+        explodedPortrait: [10.6, 9],
       }}
       cameraDirection={[0, 0.2, 1]}
       shadowY={-2.7}
-      exploreLabel="Uit elkaar halen"
-      assembleLabel="In elkaar zetten"
     >
       {({ motion, portrait }) => <HeadphonesModel motion={motion} pose={portrait ? POSE_PORTRAIT : POSE_LANDSCAPE} />}
     </ExplodableExperience>

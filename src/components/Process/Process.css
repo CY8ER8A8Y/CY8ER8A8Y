@@ -1,97 +1,93 @@
-/* Werkwijze: three steps in a ruled grid. */
-
-.process__head {
+.can {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 24px;
-  align-items: end;
-  margin-bottom: clamp(56px, 8vw, 104px);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px 24px;
 }
 
-.process__head h2 {
-  grid-column: 1 / span 7;
+.can__title {
+  grid-column: 1 / span 4;
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 700;
+  font-stretch: normal;
+  letter-spacing: 0;
+  line-height: 1.25;
+  max-width: 16ch;
 }
 
-.process__intro {
-  grid-column: 9 / span 4;
-  max-width: 380px;
-  color: var(--ink-2);
-  font-size: 15px;
+.can__list {
+  grid-column: 5 / -1;
 }
 
+.can__list > div {
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: baseline;
+}
+
+.can__list > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 24px;
+}
+
+.can__list > div + div {
+  margin-top: 10px;
+}
+
+.can__list dt {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: clamp(40px, 5vw, 76px);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+/* Heading across the page, the steps stepping down to the right. */
 .process__steps {
+  margin-top: clamp(40px, 5vw, 72px);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid var(--line);
-  background: var(--card);
+  gap: 44px;
 }
 
-.process__step {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: clamp(24px, 2.6vw, 36px);
+.process__steps li {
+  max-width: 54ch;
 }
 
-.process__step + .process__step {
-  border-left: 1px solid var(--line);
-}
-
-.process__label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink-2);
-}
-
-.process__n {
-  display: block;
-  margin: clamp(32px, 4vw, 56px) 0 clamp(20px, 2.4vw, 28px);
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: clamp(44px, 5vw, 72px);
-  font-weight: 400;
+.process__steps h3 {
+  font-size: clamp(28px, 2.6vw, 38px);
   line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--cobalt);
+  margin-bottom: 10px;
 }
 
-.process__title {
-  font-size: clamp(20px, 1.8vw, 26px);
-  font-weight: 500;
-  line-height: 1.15;
-  color: var(--ink);
+@media (min-width: 861px) {
+  .process__steps li:nth-child(2) {
+    margin-left: 25%;
+  }
+
+  .process__steps li:nth-child(3) {
+    margin-left: 50%;
+  }
 }
 
-.process__text {
-  margin-top: 12px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--ink-2);
-}
-
-@media (max-width: 960px) {
-  .process__head h2,
-  .process__intro {
+@media (max-width: 860px) {
+  .can > * {
     grid-column: 1 / -1;
   }
 
-  .process__steps {
-    grid-template-columns: minmax(0, 1fr);
+  .can__title {
+    max-width: none;
   }
 
-  .process__step + .process__step {
-    border-left: 0;
-    border-top: 1px solid var(--line);
+  .can__list > div {
+    grid-template-columns: 1fr;
   }
 
-  .process__n {
-    margin-top: 24px;
+  .can__list > div + div {
+    margin-top: 22px;
   }
-}
 
-.process__cta {
-  margin-top: clamp(56px, 8vw, 112px);
+  .can__list dd {
+    margin-top: 4px;
+  }
 }

@@ -42,7 +42,6 @@ export default function GltfViewer({
       parts={[]}
       ready={ready}
       poster={poster}
-      showExplore={false}
       showMotion={hasAnimation}
       canvas={
         <Stage

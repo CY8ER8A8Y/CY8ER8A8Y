@@ -5,17 +5,15 @@
  *  SEO text and which project appears in the hero.
  *
  *  Empty strings are intentional. When `email` or `linkedin`
- *  is empty, the site shows a quiet "coming soon" line instead
- *  of a fake link. Fill them in and the links appear.
+ *  is empty, that line is left out instead of showing
+ *  a fake link. Fill them in and the links appear.
  * ─────────────────────────────────────────────────────────────
  */
 export const siteConfig = {
   /** Brand / wordmark. */
   name: 'BLOW IT UP',
-  /** Hero heading. */
-  tagline: 'Jouw product zit slim in elkaar. Ik zorg dat iedereen dat in één oogopslag ziet.',
-  /** Short line in the footer. */
-  footerLine: 'De binnenkant van je product, helder in beeld.',
+  /** Main line under the name in the hero. */
+  tagline: 'Jouw product zit slim in elkaar. Ik laat je klant zien hoe.',
   /** Person name used in copy ("Ik ben Wen."). */
   personName: 'Wen',
 
@@ -46,15 +44,13 @@ export const siteConfig = {
     address: '',
   },
   statement:
-    'Geen dikke handleidingen of eindeloze verkoopgesprekken. BLOW IT UP haalt complexe producten visueel open, zodat de binnenkant voor zichzelf spreekt.',
+    'Ik maak er een 3D-model van dat je klant op je website zelf opentrekt. Probeer het met dit horloge.',
 
   /**
    * Portrait for the About section. Put an image in /public/images/
-   * and set e.g. '/images/portrait.jpg'. Leave null to show the frame.
+   * and set e.g. '/images/portrait.jpg'. Leave null to leave it out.
    */
   portrait: '/images/wen-portrait.jpg' as string | null,
-  /** Small square crop of the portrait, used next to contact buttons. */
-  avatar: '/images/wen-avatar.jpg' as string | null,
 
   /** The project (by id, see src/data/projects.ts) shown live in the hero. */
   heroProjectId: 'anatomy-of-a-watch',
@@ -66,7 +62,7 @@ export type SiteConfig = typeof siteConfig
  * A mailto link with a short, pre-filled outline, so nobody has to start
  * from an empty e-mail. Returns '' when no address is set.
  */
-export function mailtoHref(subject = 'Mijn product, laag voor laag') {
+export function mailtoHref(subject = 'Een model van mijn product') {
   if (!siteConfig.email) return ''
   const body = [
     `Hoi ${siteConfig.personName},`,

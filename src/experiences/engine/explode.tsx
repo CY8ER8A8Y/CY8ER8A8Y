@@ -32,6 +32,8 @@ interface ExplodeContextValue {
   hover: (id: string) => void
   unhover: (id: string) => void
   accent: THREE.Color
+  /** The three.js group of every part, so labels can point at them. */
+  groups: Map<string, THREE.Group>
 }
 
 const ExplodeContext = createContext<ExplodeContextValue | null>(null)
@@ -50,7 +52,10 @@ export function ExplodeProvider({
   onSelect,
   onHover,
   duration = 1.6,
-  accent = '#2f5bd6',
+  progress,
+  pull,
+  onOpenChange,
+  accent = '#a8231b',
   children,
 }: {
   parts: PartInfo[]
@@ -61,18 +66,36 @@ export function ExplodeProvider({
   onHover: Dispatch<SetStateAction<string | null>>
   /** Seconds for the full explode sequence. */
   duration?: number
+  /** Shared with the interface, which shows and drives how far the object is open. */
+  progress: RefObject<number>
+  /** Where the visitor's hand holds it (0–1), or null to run the full sequence. */
+  pull: RefObject<number | null>
+  /** Reports when the object is completely open, and when it no longer is. */
+  onOpenChange?: (open: boolean) => void
   accent?: string
   children: ReactNode
 }) {
-  const progress = useRef(0)
+  const groups = useMemo(() => new Map<string, THREE.Group>(), [])
+  const wasOpen = useRef(false)
   const order = useMemo(() => new Map(parts.map((p, i) => [p.id, i])), [parts])
   const accentColor = useMemo(() => new THREE.Color(accent), [accent])
 
   useFrame((_, dt) => {
-    const target = exploded ? 1 : 0
-    const step = Math.min(dt, 1 / 20) / duration
-    if (progress.current < target) progress.current = Math.min(target, progress.current + step)
-    else if (progress.current > target) progress.current = Math.max(target, progress.current - step)
+    if (pull.current !== null) {
+      // In the visitor's hand: follow it closely, without a fixed duration.
+      progress.current += (pull.current - progress.current) * (1 - Math.exp(-dt * 14))
+      if (Math.abs(pull.current - progress.current) < 0.001) progress.current = pull.current
+    } else {
+      const target = exploded ? 1 : 0
+      const step = Math.min(dt, 1 / 20) / duration
+      if (progress.current < target) progress.current = Math.min(target, progress.current + step)
+      else if (progress.current > target) progress.current = Math.max(target, progress.current - step)
+    }
+    const open = progress.current > 0.985
+    if (open !== wasOpen.current) {
+      wasOpen.current = open
+      onOpenChange?.(open)
+    }
   })
 
   const value = useMemo<ExplodeContextValue>(
@@ -86,8 +109,9 @@ export function ExplodeProvider({
       hover: (id) => onHover(id),
       unhover: (id) => onHover((cur) => (cur === id ? null : cur)),
       accent: accentColor,
+      groups,
     }),
-    [order, parts.length, selectedId, hoveredId, onSelect, onHover, accentColor],
+    [progress, groups, order, parts.length, selectedId, hoveredId, onSelect, onHover, accentColor],
   )
 
   return <ExplodeContext.Provider value={value}>{children}</ExplodeContext.Provider>
@@ -95,6 +119,12 @@ export function ExplodeProvider({
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t))
+
+/** How far part `i` of `count` has travelled when the whole object is at `progress`. */
+export function partProgress(progress: number, i: number, count: number) {
+  const start = (STAGGER * i) / Math.max(1, count - 1)
+  return easeInOutCubic(clamp01((progress - start) / (1 - STAGGER)))
+}
 
 /** Portion of the timeline used for staggering parts. */
 const STAGGER = 0.42
@@ -140,6 +170,14 @@ export function Part({
     return v.lengthSq() > 0 ? v.normalize() : v
   }, [offset])
 
+  const { groups } = ctx
+  useEffect(() => {
+    const g = group.current
+    if (!g || !selectable) return
+    groups.set(id, g)
+    return () => void groups.delete(id)
+  }, [groups, id, selectable])
+
   // Clone materials once so each part can be dimmed independently.
   useEffect(() => {
     const g = group.current
@@ -179,9 +217,7 @@ export function Part({
     const g = group.current
     if (!g) return
     const i = ctx.order.get(id) ?? 0
-    const n = Math.max(1, ctx.count - 1)
-    const start = (STAGGER * i) / n
-    const local = easeInOutCubic(clamp01((ctx.progress.current - start) / (1 - STAGGER)))
+    const local = partProgress(ctx.progress.current, i, ctx.count)
 
     const k = 1 - Math.exp(-dt * 10)
     const s = state.current

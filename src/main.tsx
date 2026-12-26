@@ -1,8 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/inter'
-import '@fontsource-variable/space-grotesk'
-import '@fontsource-variable/jetbrains-mono'
+import '@fontsource-variable/archivo/wdth.css'
+import '@fontsource-variable/atkinson-hyperlegible-next'
 // Used only for text painted inside the 3D models (watch dial); not for the interface.
 import '@fontsource-variable/inter-tight'
 import './styles/global.css'

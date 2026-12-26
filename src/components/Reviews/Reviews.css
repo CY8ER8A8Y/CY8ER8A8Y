@@ -1,0 +1,16 @@
+.reviews {
+  display: grid;
+  gap: 64px;
+}
+
+.reviews blockquote {
+  max-width: 28ch;
+  margin: 0;
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.reviews figcaption {
+  margin-top: 14px;
+}

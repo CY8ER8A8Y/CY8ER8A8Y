@@ -35,7 +35,7 @@ export function ExperienceFallback({
         <p>{text}</p>
         {experience.fallback?.href && (
           <a className="ie-fallback__link" href={experience.fallback.href} target="_blank" rel="noreferrer">
-            {experience.fallback.hrefLabel ?? 'Bekijk de video'} ↗
+            {experience.fallback.hrefLabel ?? 'Bekijk de video'}
           </a>
         )}
       </div>

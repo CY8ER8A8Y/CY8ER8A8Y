@@ -6,7 +6,14 @@ import type { PartInfo } from './explode'
  * All the UI state an explodable experience needs, in one hook.
  */
 export function useExperienceState(parts: PartInfo[]) {
-  const [exploded, setExploded] = useState(false)
+  // ?open starts with the object apart (used by the image capture script).
+  const startOpen = new URLSearchParams(window.location.search).has('open')
+  const [exploded, setExploded] = useState(startOpen)
+  const [fullyOpen, setFullyOpen] = useState(startOpen)
+  /** How far the object is open, 0–1. Written every frame by the 3D scene. */
+  const progress = useRef(startOpen ? 1 : 0)
+  /** Set while the visitor pulls it open by hand; null = play the sequence. */
+  const pull = useRef<number | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const [motion, setMotion] = useState(() => !prefersReducedMotion())
@@ -25,6 +32,18 @@ export function useExperienceState(parts: PartInfo[]) {
     (id: string | null) => {
       setSelectedId(id)
       if (id) markInteracted()
+    },
+    [markInteracted],
+  )
+
+  /** Hold the object at a point between closed (0) and open (1). */
+  const pullTo = useCallback(
+    (v: number) => {
+      const p = Math.min(1, Math.max(0, v))
+      pull.current = p
+      setExploded(p > 0.1)
+      if (p < 0.5) setSelectedId(null)
+      markInteracted()
     },
     [markInteracted],
   )
@@ -49,11 +68,18 @@ export function useExperienceState(parts: PartInfo[]) {
 
   return {
     exploded,
-    setExploded,
     toggleExploded: () => {
+      // Handing over from a pull: carry on from where the object is now.
+      pull.current = null
       setExploded((e) => !e)
+      setSelectedId(null)
       markInteracted()
     },
+    fullyOpen,
+    setFullyOpen,
+    progress,
+    pull,
+    pullTo,
     selectedId,
     select,
     step,

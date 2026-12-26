@@ -4,20 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Warmtepomp opengewerkt</title>
-<link rel="preload" href="inter-tight.woff2" as="font" type="font/woff2" crossorigin>
 <script>if(window.self!==window.top)document.documentElement.classList.add('embed')</script>
 <style>
-/* Self-hosted (no Google Fonts): Inter Tight variable, also used where Inter was asked for. */
-@font-face{font-family:"Inter Tight";src:url(inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Inter;src:url(inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Self-hosted: the same two typefaces as the rest of the site. */
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Atkinson;src:url(atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root.embed .top{display:none}:root.embed .wrap{padding-top:14px}
 #theme{display:none}
 /* VOICE  calm, exact, reassuring: a product breakdown for a homeowner who fears the verbouwing
    IDEA   an architect's presentation model on a plinth that opens up like a Russian doll
    PICTURE isometric house: walls turn see-through, floors and roof lift apart, the installer's parts inside
    COLOUR slate shell, emerald heat pump, coral warm water, cyan cooler water, amber tap water, violet insulation
-   TYPE / LAYOUT Inter Tight titles, Inter body, tabular readouts; figure card + dock, panel beside (stacks < 1100px) */
-:root{color-scheme:light dark;
+   TYPE / LAYOUT Archivo titles, Atkinson body, tabular readouts; figure card + dock, panel beside (stacks < 1100px) */
+:root{color-scheme:light;
 --bg:light-dark(#e8ecf1,#0a0e15);--card:light-dark(#f7f9fb,#0f141d);--ink:light-dark(#0f1720,#e7ecf3);--mute:light-dark(#5a6676,#94a1b3);
 --line:light-dark(#d3dae3,#222b39);--chip:light-dark(#ffffff,#161d29);--glass:light-dark(rgba(255,255,255,.72),rgba(18,24,35,.74));
 --edge:light-dark(rgba(30,41,59,.5),rgba(2,5,10,.8));--hl:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16));--faint:light-dark(rgba(30,41,59,.18),rgba(255,255,255,.07));
@@ -26,8 +25,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root.cool{--sup:#0EA5E9;--ret:#F97316}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Atkinson,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Archivo,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
 button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -48,7 +47,7 @@ html.dragging,html.dragging *{-webkit-user-select:none!important;user-select:non
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .corner{position:absolute;font-size:13px;color:var(--mute);pointer-events:none;z-index:2}
 .tl{top:12px;left:16px;font-weight:600;color:var(--ink)}.tr{top:12px;right:16px;text-align:right}
-.bl{top:32px;left:16px;max-width:40%}.br{top:32px;right:16px;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:500}
+.bl{top:12px;left:16px;max-width:40%}.br{top:32px;right:16px;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;font-weight:500}
 .back{position:absolute;top:34px;left:12px;z-index:5;min-height:40px;padding:7px 14px;font-size:14px}
 .card.hyd .bl{display:none}
 #world{pointer-events:none}#world [data-go],#world [data-part],#world .bk{pointer-events:auto}
@@ -90,7 +89,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--hp);margin:0}
 .box h2{font-size:17px;margin-bottom:8px}
 .scn{display:grid;gap:6px}
 .scn button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:1px 10px;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:13px;padding:9px 10px;cursor:pointer;min-height:44px;align-items:center}
-.scn button b{grid-row:span 2;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg);font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:16px}
+.scn button b{grid-row:span 2;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg);font-family:Archivo,sans-serif;font-size:16px}
 .scn button span{font-weight:600;font-size:15px;line-height:1.25}.scn button small{color:var(--mute);font-size:12.5px;line-height:1.3}
 .scn button[aria-pressed=true]{border-color:var(--hp);box-shadow:0 0 0 1px var(--hp) inset}
 .scn button[aria-pressed=true] b{background:var(--hp);color:#fff}
@@ -98,7 +97,7 @@ input[type=range]{width:100%;height:30px;accent-color:var(--hp);margin:0}
 .kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .kpi div{background:var(--bg);border-radius:12px;padding:7px 11px}
 .kpi small{display:block;color:var(--mute);font-size:12px}
-.kpi strong{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi strong{font-family:Archivo,sans-serif;font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .kpi .w{grid-column:1/-1}
 .facts{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px}
 .facts li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px}
@@ -141,6 +140,25 @@ input[type=range]{width:100%;height:30px;accent-color:var(--hp);margin:0}
   .info{top:8px;left:8px;right:8px;width:auto;max-height:calc(100% - 16px)}
 }
 </style>
+<style>
+/* The site's look: one ground colour, always light, no cards, shadows, gradients or round corners. */
+:root,:root[data-theme]{color-scheme:light;--bg:#d3dbd0;--card:#d3dbd0;--ink:#17201a;--mute:#414c44;--line:#9ba79b;--chip:transparent;--glass:#d3dbd0;
+--edge:rgba(23,32,26,.55);--hl:rgba(255,255,255,.95);--faint:rgba(23,32,26,.16);--lit:#17201a;--shadow:transparent}
+h1,h2,h3,.kpi strong,.scn button b{font-stretch:75%;font-weight:800;letter-spacing:-.01em}
+.card,.dock,.info,.box,.scn button,.scn button b,.kpi div,.tbtn,.seg button,.chip,.info .x,.info .live{border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.card{background:var(--bg);border:0}
+.dock{border:0;border-top:1px solid var(--ink);left:0;right:0;bottom:0}
+.box{border:0;border-top:1px solid var(--ink);padding:14px 0 10px}
+.kpi div{padding:2px 0;background:none}
+.scn button{border:0;padding:6px 0}.scn button b{background:none;border:2px solid var(--ink)}
+.scn button[aria-pressed=true]{box-shadow:none}.scn button[aria-pressed=true] b{background:var(--ink);color:var(--bg)}
+.scn button[aria-pressed=true] span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.seg button,.chip{border-color:var(--ink)}
+.info{border:1px solid var(--ink)}.info .live{background:none;padding:9px 0;border-top:1px solid var(--line)}
+input[type=range]{accent-color:var(--ink)}
+.tbtn:focus-visible,.seg button:focus-visible,.chip:focus-visible,input:focus-visible,.scn button:focus-visible{outline:3px solid var(--ink)}
+.corner,.src,.cap,.kpi small,.scn button small,.tscale{font-size:14px}
+</style>
 <header class="top">
   <div>
     <h1>Wat doet een warmtepomp met je huis?</h1>
@@ -153,7 +171,6 @@ input[type=range]{width:100%;height:30px;accent-color:var(--hp);margin:0}
   <div class="card" id="card">
     <div class="fig" id="fig">
       <svg id="svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Isometrische doorsnede van een woning met warmtepomp"></svg>
-      <div class="corner tl">Fig. 1</div>
       <button class="back tbtn" id="back" hidden>← Terug naar het huis</button>
       <div class="corner tr" id="figTitle">Hybride warmtepomp, opengewerkt</div>
       <div class="corner bl">Sleep om te verschuiven · scroll of knijp om te zoomen · tik op een baken</div>
@@ -266,7 +283,7 @@ const collar=(c,ax,r,m='metal')=>poly(ringP(c,ax,r),F(m,'f'),' stroke="var(--edg
 const screw=(p,r=.42)=>dot(p,r,'var(--edge)')+dot(p,r*.45,'var(--hl)');
 // text laid on a plane: face 'x' (normal −x, read along −y) or 'y' (normal −y, read along +x)
 function ptext(o,face,size,txt,fill,anchor='start'){const q=P(...o);const m=face==='x'?[sa,ca*SE,0,CE]:[ca,-sa*SE,0,CE];
- return `<text transform="matrix(${m.map(r2).join(' ')} ${r2(q[0])} ${r2(q[1])})" font-size="${size}" fill="${fill}" font-family="Inter Tight,Inter,sans-serif" font-weight="700" text-anchor="${anchor}" stroke="none">${txt}</text>`}
+ return `<text transform="matrix(${m.map(r2).join(' ')} ${r2(q[0])} ${r2(q[1])})" font-size="${size}" fill="${fill}" font-family="Archivo,sans-serif" font-weight="700" text-anchor="${anchor}" stroke="none">${txt}</text>`}
 
 /* ================= model (the truth that drives everything) ================= */
 function model(sc,season,T){

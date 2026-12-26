@@ -2,12 +2,9 @@
   position: relative;
   height: 100vh;
   height: 100svh;
-  min-height: 560px;
+  min-height: 620px;
   overflow: hidden;
   outline: none;
-  background:
-    radial-gradient(ellipse 60% 55% at 50% 48%, rgba(255, 255, 255, 0.75), transparent 70%),
-    var(--paper);
 }
 
 .hero__stage {
@@ -15,158 +12,99 @@
   inset: 0;
 }
 
-.hero__top {
-  position: absolute;
-  inset: 0 0 auto 0;
-  z-index: 4;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 26px var(--gutter);
-  pointer-events: none;
-}
-
-.hero__top > * {
-  pointer-events: auto;
-}
-
-.wordmark {
-  display: inline-flex;
-  gap: 0.42em;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 20px;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--ink);
-}
-
-.hero__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 0;
-}
-
-.hero__meta {
-  color: var(--ink-2);
-}
-
 .hero__intro {
   position: absolute;
   left: var(--gutter);
-  bottom: 34px;
+  top: 84px;
   z-index: 3;
-  max-width: 480px;
+  max-width: 44vw;
   pointer-events: none;
-  animation: hero-in 1.4s var(--ease-out) 0.2s both;
-}
-
-@keyframes hero-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-.hero__fig {
-  margin-bottom: 14px;
-}
-
-.hero__fig-status {
-  color: var(--signal);
 }
 
 .hero__title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(26px, 2.1vw, 32px);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+  font-size: min(20vw, 27svh);
+  line-height: 0.79;
+  letter-spacing: -0.015em;
+  /* Optical: the B's stem starts exactly at the margin. */
+  margin-left: -0.035em;
+}
+
+.hero__title span {
+  display: block;
+}
+
+.hero__tagline {
+  max-width: 24ch;
+  margin-top: 28px;
+  font-size: clamp(20px, 1.75vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .hero__statement {
-  max-width: 400px;
-  margin-top: 12px;
-  font-size: 15px;
-  color: var(--ink-2);
+  max-width: 40ch;
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.45;
 }
 
-/* Scanner frame around the object, clear of the header and the intro. */
-.hero__scan {
-  inset: 84px max(var(--gutter), calc(50% - 380px)) 290px;
-  z-index: 2;
+/* The still stands where the live model will appear. */
+.hero .xp__poster,
+.hero .ie-loading__poster {
+  transform: translateX(17%);
 }
 
-.hero__title {
-  letter-spacing: -0.025em;
+/* Once the object comes apart it needs the whole width: the words make room. */
+@media (min-width: 721px) {
+  .hero:has(.xp.is-exploded) .hero__intro {
+    visibility: hidden;
+  }
 }
 
-/* ── Phones: one calm column. Text, then the object with room around it,
-   then its buttons. Nothing is laid over the object. ── */
+/* Phones: words, then the model, then its controls. */
 @media (max-width: 720px) {
   .hero {
-    --hero-view-h: clamp(340px, 108vw, 500px);
-    display: flex;
-    flex-direction: column;
+    --hero-view-h: clamp(440px, 132vw, 580px);
     height: auto;
     min-height: 0;
     overflow: visible;
-    background:
-      radial-gradient(ellipse 90% 40% at 50% 62%, rgba(255, 255, 255, 0.85), transparent 70%),
-      var(--paper);
-  }
-
-  .hero__top {
-    position: relative;
-    order: 0;
-    padding: max(22px, env(safe-area-inset-top)) var(--gutter) 0;
-  }
-
-  .hero__meta {
-    display: none;
+    overflow-x: clip;
   }
 
   .hero__intro {
     position: relative;
-    order: 1;
     left: auto;
-    bottom: auto;
+    top: auto;
     max-width: none;
-    padding: 36px var(--gutter) 8px;
-  }
-
-  .hero__fig {
-    margin-bottom: 14px;
+    padding: 12px var(--gutter) 0;
   }
 
   .hero__title {
-    font-size: clamp(28px, 7.6vw, 34px);
-    line-height: 1.12;
+    display: flex;
+    gap: 0.2em;
+    margin: 0 0 0 -0.03em;
+    font-size: 19.2vw;
+    line-height: 0.86;
   }
 
-  .hero__statement {
-    max-width: 36ch;
+  .hero__tagline {
+    max-width: none;
     margin-top: 16px;
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 22px;
   }
 
   .hero__stage {
     position: relative;
-    order: 2;
     inset: auto;
-    margin-top: 12px;
+    margin-top: 8px;
   }
 
   .hero__stage .ie {
     min-height: var(--hero-view-h);
   }
 
-  .hero__scan {
-    inset: 8px var(--gutter) auto;
-    height: calc(var(--hero-view-h) - 16px);
+  .hero .xp__poster,
+  .hero .ie-loading__poster {
+    transform: none;
   }
 }

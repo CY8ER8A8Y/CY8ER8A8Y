@@ -1,175 +1,121 @@
 .gb-panel {
   position: absolute;
   left: var(--gutter);
-  top: 50%;
+  top: 92px;
   z-index: 5;
-  width: 292px;
-  padding: 16px;
-  border-radius: 0;
-  background: var(--surface);
-  backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  box-shadow: 0 0 0 1px var(--line) inset;
-  transform: translateY(-50%);
+  width: 280px;
 }
 
 .gb-modes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-  margin: 10px 0 14px;
-  padding: 3px;
-  border-radius: 0;
-  background: rgba(var(--shadow), 0.05);
+  display: flex;
+  margin: 6px 0 14px;
 }
 
 .gb-modes button {
-  height: 32px;
-  border-radius: 0;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-2);
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    box-shadow 0.25s ease;
+  flex: 1;
+  min-height: 44px;
+  border: 2px solid var(--ink);
+  font-weight: 600;
 }
 
-.gb-modes button:hover {
-  color: var(--ink);
+.gb-modes button + button {
+  border-left: 0;
 }
 
 .gb-modes button.is-active {
-  background: #fff;
-  color: var(--ink);
-  box-shadow: none;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .gb-title {
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 24px;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--cobalt);
+  font-size: 28px;
+  line-height: 1;
 }
 
 .gb-text {
   margin-top: 6px;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.4;
 }
 
 .gb-readout {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 2px;
   margin: 14px 0;
-  padding: 12px 0;
-  border-block: 1px solid var(--line);
+}
+
+.gb-readout > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.gb-readout dt {
+  font-size: 15px;
 }
 
 .gb-readout dd {
-  display: flex;
-  align-items: baseline;
-  gap: 3px;
-  margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 
 .gb-readout small {
-  font-size: 10px;
-  color: var(--ink-3);
+  display: inline-block;
+  width: 2.4em;
+  margin-left: 5px;
+  font-size: 14px;
+  color: var(--ink-2);
 }
 
 .gb-readout .is-held dd {
-  color: var(--signal);
-}
-
-.gb-readout .is-held small {
-  color: var(--signal);
+  font-weight: 700;
 }
 
 .gb-foot {
   display: flex;
   align-items: flex-end;
-  gap: 16px;
+  gap: 24px;
 }
 
 .gb-speed {
   flex: 1;
-  display: grid;
-  gap: 6px;
-}
-
-.gb-speed input {
-  width: 100%;
-  accent-color: var(--ink);
 }
 
 .gb-ratio {
   display: grid;
-  gap: 2px;
   text-align: right;
 }
 
 .gb-ratio strong {
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 15px;
+  line-height: 32px;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 720px) {
-  /* Phones: the panel sits above the 3D view, in the flow, never over it. */
+  /* Phones: the panel sits above the model, never over it. */
   .gb-panel {
     position: relative;
     order: -1;
     top: auto;
     left: auto;
-    right: auto;
     width: auto;
     margin: 0 var(--gutter);
-    padding: 14px 16px;
-    transform: none;
-    background: var(--card);
-    box-shadow: 0 0 0 1px var(--line) inset;
   }
 
-  .gb-text {
+  .gb-text,
+  .gb-readout {
     display: none;
   }
 
-  /* While a part is open, the part's explanation takes this place. */
+  /* While a part is chosen, its explanation takes this place. */
   .xp.has-selection .gb-panel {
     display: none;
   }
 
   .gb-title {
-    font-size: 19px;
+    font-size: 24px;
   }
 
-  .gb-readout dd {
-    font-size: 14px;
-  }
-
-  .gb-modes {
-    margin: 8px 0 12px;
-  }
-
-  .gb-modes button {
-    height: 40px;
-    font-size: 14px;
-  }
-
-  .gb-readout {
-    margin: 10px 0;
-    padding: 10px 0;
-  }
-
-  .gb-speed input {
-    height: 28px;
+  .gb-foot {
+    margin-top: 6px;
   }
 }

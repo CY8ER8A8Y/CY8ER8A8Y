@@ -1,0 +1,40 @@
+.menu {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  display: flex;
+  gap: 32px;
+  padding: 20px var(--gutter);
+}
+
+.menu a {
+  padding: 8px 0;
+  font-weight: 600;
+}
+
+.menu a:last-child {
+  margin-left: auto;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+@media (max-width: 720px) {
+  .menu {
+    position: relative;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: max(10px, env(safe-area-inset-top)) 6px;
+  }
+
+  .menu a {
+    padding: 10px 0;
+  }
+
+  .menu a:last-child {
+    margin-left: 0;
+  }
+}

@@ -1,11 +1,11 @@
 {
   "name": "BLOW IT UP",
   "short_name": "BLOW IT UP",
-  "description": "Zie hoe jouw product vanbinnen werkt, laag voor laag.",
+  "description": "3D-modellen die je klant zelf opentrekt.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f6f8fa",
-  "theme_color": "#111315",
+  "background_color": "#d3dbd0",
+  "theme_color": "#17201a",
   "icons": [
     { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
     { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },

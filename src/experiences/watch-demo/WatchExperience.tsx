@@ -19,8 +19,8 @@ export default function WatchExperience(props: ExperienceComponentProps) {
         assembled: [6.4, 7.2],
         hero: [6.6, 7.6],
         assembledPortrait: [5.4, 7.4],
-        exploded: [13.8, 7.6],
-        explodedPortrait: [6, 15],
+        exploded: [14.2, 8.9],
+        explodedPortrait: [8.4, 15],
       }}
       heroTarget={[0, -0.35, 0]}
       shadowY={(exploded, portrait) => (portrait && exploded ? -5.6 : -3.3)}

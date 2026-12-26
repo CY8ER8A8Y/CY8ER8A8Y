@@ -1,8 +1,8 @@
-# BLOW IT UP — Interactive 3D for the web
+# BLOW IT UP
 
-The portfolio site of Wen, an independent creative in the Netherlands who makes the inside of things interactive. The brand is **BLOW IT UP** (blowitup.nl), after the exploded view: every part of a product pulled loose so you see what sits where. The wordmark is the name in plain text, no logo; the favicon is a small exploded square. Wen stays the person in the copy (“Ik ben Wen”); the watch dial keeps Wen’s signature.
+The portfolio site of Wen, an independent maker in the Netherlands who builds 3D models that a client's customers pull open themselves. The name (blowitup.nl) comes from the exploded view: every part of a product pulled loose, so you see what sits where.
 
-One scrolling page: a live 3D hero, the work, capabilities, the three-step way of working (Werkwijze), about and contact. A floating dock handles navigation.
+One scrolling page: a live model you pull open, the work, what a customer can do with a model, how a project runs, about and contact.
 
 ```
 React 19 · TypeScript · Vite · three.js · React Three Fiber · drei · plain CSS
@@ -41,8 +41,9 @@ portrait: null,                    // e.g. '/images/portrait.jpg'
 heroProjectId: 'anatomy-of-a-watch',
 ```
 
-- When `email` or `linkedin` is empty, the contact section shows a muted "coming soon" line instead of a link that goes nowhere. A red reminder also appears, in development only.
-- For a portrait, put the image in `public/images/` and set `portrait: '/images/portrait.jpg'`. A 4:5 ratio fits the frame.
+- When `email` or `linkedin` is empty, that line is left out.
+- For a portrait, put the image in `public/images/` and set `portrait: '/images/portrait.jpg'`. It appears once, in About.
+- Reviews go in `src/data/reviews.ts`. The block stays hidden while the list is empty or still contains `[PLACEHOLDER]`.
 - The page title and description are in `index.html`.
 
 ---
@@ -60,15 +61,17 @@ src/
   data/
     siteConfig.ts               ← your details
     projects.ts                 ← the project registry
+    reviews.ts                  client reviews (hidden until there is a real one)
+    callouts.json               part names on the project images (written by `npm run posters`)
   components/
-    NavigationDock/             floating dock (proximity magnify, active section, NL time)
-    HeroExperience/             homepage stage
-    ProjectShowcase/            the three exhibits (wide / offset / cinematic)
-    ExperienceViewer/           fullscreen <dialog> that opens a project
-    CaseStudy/                  case page: live experience, story, screenshots
+    SiteHeader/                 text menu; scrolls away with the page
+    HeroExperience/             the name and the live model
+    ProjectShowcase/            the work; every model has its own width
+    ExperienceViewer/           fullscreen <dialog> that opens a model
+    CaseStudy/                  case page: the live model, then the story
     InteractiveExperience/      ONE entry point for every kind of experience
-      adapters/                 component · iframe · glTF
-    Capabilities/ Process/ About/ ContactSection/ Footer/
+      adapters/                 component, iframe, glTF
+    Process/ Reviews/ About/ ContactSection/ Footer/
   experiences/
     types.ts                    Experience / ExperienceSource types
     engine/                     shared 3D toolkit (see below)
@@ -77,15 +80,21 @@ src/
     headphones-demo/            demo: headphones            (temporary)
     gearbox-demo/               demo: planetary gear set    (temporary)
     gltf-viewer/                generic viewer for .glb / .gltf files
-  hooks/                        in-view, active section, reduced motion, WebGL check
+  hooks/                        in-view, reduced motion, WebGL check
   styles/global.css             colour, type and spacing tokens
 ```
 
 **Design tokens** (colours, fonts, spacing) are CSS variables at the top of `src/styles/global.css`.
 
-**The look borrows from inspection software, for the interface only.** A cool scanner-white canvas (`#f6f8fa`), white viewing windows, hardware-grey planes and 1px hairlines (`#c8d0dc`), set on a Swiss grid with plenty of white space. Signal colours are used sparingly, like material-density coding: detection red (`#d92626`/`#b91c1c`) for frames, leader lines and tags; cobalt (`#1849d6`) for accents, active states and links; organic orange (`#ff6200`) for the main CTAs and focus; density green (`#16a34a`) for status labels. Headings in Space Grotesk, body in Inter, labels and buttons in JetBrains Mono (uppercase, tabular figures). Zero border radius, no soft shadows. Buttons are hardware keys: add `className="hw-btn"` (or `hw-btn hw-btn--primary`) for the grey bevelled key that snaps to high contrast on hover and presses in 1px on click. Scanner overlays, the measuring rule and the dock icons live in `src/components/Scanner/`; drop `<ScanFrame />` (optionally `tag`, `reticle`) inside any positioned visual for detection corners. The 3D models and renders themselves are never restyled: the scanner feel comes only from the interface around them.
+**The page behaves like an exploded view.** Big objects stand straight on the page colour and words hang on thin lines from the part they are about.
 
-**The copy is Dutch: Nuchter & Glashelder.** Like a craftsman who puts a closed device on the table, takes the housing off and calmly points out how cleverly it works inside: confident, warm, direct, no sales fluff. Write for Dutch B2B (manufacturing, product development, engineering, construction), with “je/jouw”, never “u”. Lead with what it gives the client: fewer words needed in sales talks, faster sign-off from decision makers, and the quality of the product visible at a glance. Short sentences, active verbs, tangible words (binnenkant, openhalen, laag voor laag, in één oogopslag, hoe het echt werkt). Avoid jargon (CAD-modellen, 3D-rendering, componentanalyse), B2B clichés (ontzorgen, maatwerk, innovatief, naar een hoger niveau) and scanner gimmicks (scan starten, object gedetecteerd), and no exclamation marks. Wen works alone: “ik” for the maker, “we” only for the client and Wen together. Labels and buttons stay short for the mono style (BEKIJK WERK, HOE HET WERKT, OBJECT // 01).
+- **One background everywhere**, `#d3dbd0`, the grey-green enamel of old workbenches. Models and images are transparent on top of it.
+- **Ink** `#17201a` for text. **Red** `#a8231b` only for the part a visitor has picked and the one contact button.
+- **Archivo**, heavy and narrow, for headings. **Atkinson Hyperlegible Next** for text and part names: 0/O and 1/l are easy to tell apart.
+- No cards, shadows, gradients, rounded corners, numbered labels or arrows. Separation comes from space, type size and the occasional line.
+- Only opening, turning and running mechanisms move. Text is there at once.
+
+**The copy is Dutch and plain.** Use "je/jouw". Wen works alone: "ik" for the maker, "we" only for the client and Wen together. The thing Wen makes is always a "model". Short sentences, tangible words, no exclamation marks, no claims that cannot be shown.
 
 ---
 
@@ -109,17 +118,16 @@ Each project entry looks like this:
 {
   id: 'my-project',                    // unique, URL-safe
   title: 'The Anatomy of a Coffee Machine',
-  subtitle: 'One line under the title.',
   description: 'Two or three sentences.',
-  status: 'Concept · Self-initiated',  // or 'Commission' / 'Collaboration'. Keep it honest
+  status: 'Eigen concept',          // or 'Opdracht' / 'Samenwerking'. Keep it honest
   year: '2026',
-  interactions: ['Rotate', 'Explode', 'Select parts'],
-  layout: 'wide',                      // 'wide' | 'offset' | 'cinematic': mix them
-  preview: '/images/projects/my-project.jpg',
+  layout: 'beside',                    // 'full' | 'beside' | 'right' | 'small'
+  preview: '/images/projects/my-project.webp',
+  previewSize: [1500, 1080],
   previewAlt: 'Describe the image.',
   experience: {
     source: { kind: 'iframe', src: '/experiences/my-project/index.html' },
-    poster: '/images/projects/my-project.jpg',
+    poster: '/images/projects/my-project.webp',
     instructions: ['Drag to rotate', 'Click a part'],
     aspectRatio: 16 / 10,              // used for inline (aspect) sizing
     allowFullscreen: true,
@@ -134,8 +142,8 @@ Adding, removing or reordering entries is all you need to do. The showcase, the 
 
 1. Remove or edit the three entries in `src/data/projects.ts`.
 2. Delete the matching folders in `src/experiences/*-demo/` once nothing refers to them.
-3. Point `heroProjectId` in `siteConfig.ts` at the project you want live on the homepage, and replace `public/images/hero-watch.png` with a still of that project. The path is set in `src/components/HeroExperience/HeroExperience.tsx`.
-4. If a project is client work, set `status` to `'Commission'`. Only do this when it really was one.
+3. Point `heroProjectId` in `siteConfig.ts` at the project you want live on the homepage, and replace `public/images/hero-watch.webp` with a still of that project. The path is set in `src/components/HeroExperience/HeroExperience.tsx`.
+4. If a project is client work, set `status` to `'Opdracht'`. Only do this when it really was one.
 
 ### Adding your own Claude-created experiences
 
@@ -173,7 +181,7 @@ JSON is deliberately **not** a supported kind yet. JSON only describes data, so 
 
 ### Case pages (client work)
 
-A project with a `caseStudy` gets its own page at `/work/<project-id>`. Visitors try the live experience at the top, then scroll into the story, and finally see how it was used in real life. The showcase links to it with "View case" (plus "Quick look", which opens the fullscreen viewer).
+A project with a `caseStudy` gets its own page at `/work/<project-id>`: the live model at the top, then the story. The list of work links to it with "Lees hoe het werkt".
 
 Everything on the page comes from the `caseStudy` field in `src/data/projects.ts`:
 
@@ -185,17 +193,17 @@ Everything on the page comes from the `caseStudy` field in `src/data/projects.ts
 | `integration.shots` | Screenshots of the experience on the client's site. |
 | `integration.liveUrl` | Optional "See it live" button. |
 
-**Adding the real-life screenshots.** Each shot starts as a placeholder frame (`src: null`). In development each placeholder shows a suggested file path. Save the screenshot there, for example `public/images/cases/schuifpui/01-desktop.jpg`, and set `src: '/images/cases/schuifpui/01-desktop.jpg'`. `frame` decides the frame: `'desktop'` (a browser window, 16:10), `'mobile'` (a phone, 9:19.5) or `'photo'` (no frame, 16:9). Add or remove shots freely.
+**Adding the real-life screenshots.** The part about real-life use is left out until a shot has a `src` or `liveUrl` is set. Save a screenshot as, for example, `public/images/cases/schuifpui/01-desktop.jpg` and set `src: '/images/cases/schuifpui/01-desktop.jpg'`.
 
 **Hosting.** `/work/...` addresses need the host to serve `index.html` for them. `vercel.json` (Vercel) and `public/_redirects` (Netlify, Cloudflare Pages) already do that. For a host without that option, build with `VITE_HASH_ROUTES=1 npm run build`; case pages then live at `/#work-<project-id>`.
 
 ### Checking an experience on its own
 
-`/?view=<project-id>` renders one project full-window. Extra options: `&clean` hides the interface, `&bg=ebe7df` sets the background, `&transparent` makes it transparent, `&hero` uses the hero framing, and `&zoom=0.8` zooms in.
+`/?view=<project-id>` renders one project full-window. Extra options: `&clean` hides the interface, `&bg=ebe7df` sets the background, `&transparent` makes it transparent, `&hero` uses the hero framing, `&open` starts with the model open, and `&zoom=0.8` zooms in.
 
 ### Posters
 
-The preview images are screenshots of the real scenes. To regenerate them after changing a model:
+The preview images are transparent captures of the real scenes. The same script writes where the part names sit on them. To regenerate them after changing a model:
 
 ```bash
 npm i -D playwright && npx playwright install chromium   # once
@@ -203,17 +211,17 @@ npm run dev                                              # terminal 1
 npm run posters                                          # terminal 2
 ```
 
-Edit the `SHOTS` list in `scripts/capture-posters.mjs` for new projects. `ONLY=schuifpui npm run posters` regenerates just the matching images. For iframe projects, take a screenshot yourself and save it as a JPG in `public/images/projects/`.
+Edit the `SHOTS` list in `scripts/capture-posters.mjs` for new projects. `ONLY=schuifpui npm run posters` regenerates just the matching images.
 
 ---
 
 ## Behaviour notes
 
 - **Zooming without hijacking the page.** Plain scrolling over the hero scrolls the page. Zoom with a pinch (touchscreen or trackpad), with ⌘/Ctrl + scroll, or with the + / − buttons. In the fullscreen viewer, plain scrolling zooms.
-- **Touch.** In the hero, horizontal drags rotate the object and vertical swipes scroll the page.
+- **Pulling open.** In the hero, a sideways drag pulls the model open; once it is fully open, dragging turns it. The slider and the button do the same, also by keyboard. Vertical swipes scroll the page.
 - **Reduced motion.** When the visitor's system asks for reduced motion, mechanisms start paused, idle sway is off and transitions are near-instant.
 - **Performance.** The page loads about 80 kB of JS (gzipped) up front. three.js (about 270 kB gzipped) loads only when 3D is needed. Render loops stop when off-screen or behind the viewer, and GPU resources are disposed on unmount.
-- **Accessibility.** Semantic sections, a skip link, a keyboard-operable dock and controls, previous/next buttons to browse components without a mouse, and focus moves to the section you navigate to. Escape closes the info panel and then the viewer.
+- **Accessibility.** Semantic sections, a skip link, keyboard-operable controls, part names that are real buttons, and focus moves to the section you navigate to. Escape closes the info panel and then the viewer.
 
 ---
 
@@ -229,6 +237,6 @@ The build output is a static site in `dist/`, so any static host works.
 
 Before going live:
 
-1. Set `domain`, `email` and `linkedin` in `src/data/siteConfig.ts`. Fill in `legal.kvk` (and `legal.btw`, `legal.address` if needed): the footer then shows the line “BLOW IT UP is een handelsnaam van 555 Studios · KvK …” that a Dutch business site needs.
+1. Set `domain`, `email` and `linkedin` in `src/data/siteConfig.ts`. Fill in `legal.kvk` (and `legal.btw`, `legal.address` if needed): the footer then shows the line “BLOW IT UP is een handelsnaam van 555 Studios, KvK …” that a Dutch business site needs.
 2. Run `npm run build && npm run preview` and click through everything.
 3. After deploying, check the social preview with a link-preview tool. It uses `public/images/og-image.jpg`.

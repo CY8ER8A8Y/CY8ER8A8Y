@@ -1,68 +1,59 @@
-import { ScanMark } from '../Scanner/Scanner'
-import { ContactCta } from '../ContactCta/ContactCta'
 import './Process.css'
+
+const ACTIONS = [
+  { verb: 'Draaien', text: 'Je klant bekijkt het product van alle kanten.' },
+  { verb: 'Opentrekken', text: 'De onderdelen komen los en laten zien wat waar zit.' },
+  { verb: 'Aanklikken', text: 'Elk onderdeel vertelt wat het is en wat het doet.' },
+  { verb: 'Vergelijken', text: 'Voor en na, of twee uitvoeringen, in hetzelfde beeld.' },
+  { verb: 'Laten lopen', text: 'Tandwielen draaien, stroom loopt, de zon verschuift.' },
+]
 
 const STEPS = [
   {
-    n: '01',
-    label: 'Stap 01 // Gesprek',
-    title: 'Kennismaken met je product',
-    text: 'We beginnen met een goed gesprek. Ik duik in jullie product of dienst om te snappen hoe het werkt, voor wie het bedoeld is en waar klanten nu vaak nog op afhaken.',
+    title: 'Je laat me zien wat je maakt',
+    text: 'Ik wil weten hoe het werkt, wie het koopt en bij welke vraag je klanten nu afhaken. Tekeningen, foto’s en een exemplaar om uit elkaar te halen helpen allemaal.',
   },
   {
-    n: '02',
-    label: 'Stap 02 // Selectie',
-    title: 'Bepalen wat zichtbaar wordt',
-    text: 'Samen lopen we alles tot in detail door: welke onderdelen moeten in de exploded view naar voren komen, en wat kunnen we juist weglaten? Door te schrappen wat niet nodig is, wordt het verhaal in één oogopslag helder.',
+    title: 'We kiezen wat er open moet',
+    text: 'Samen lopen we de onderdelen langs. Wat je klant helpt beslissen komt in het model, de rest laat ik weg.',
   },
   {
-    n: '03',
-    label: 'Stap 03 // Productie & web',
-    title: '3D bouwen en interactief maken',
-    text: 'Daarna duik ik mijn 3D-programma in. Ik bouw het model tot op het kleinste onderdeel op en maak het vervolgens interactief voor het web, zodat bezoekers op jouw site zelf lagen kunnen openen en bekijken.',
+    title: 'Ik bouw het model',
+    text: 'Ik teken elk onderdeel, laat het bewegen zoals in het echt en zet het klaar voor je website. Je klant hoeft niets te installeren.',
   },
 ]
 
-/** How a project runs: three steps in a ruled grid. */
+/** What a client's visitor can do with a model, and how a project runs. */
 export function Process() {
   return (
-    <section id="werkwijze" className="section process" tabIndex={-1} aria-labelledby="process-title">
-      <div className="section__index reveal">
-        <span className="label label--ink">03</span>
-        <span className="label">Werkwijze // 03 stappen</span>
-      </div>
-
-      <header className="process__head">
-        <h2 id="process-title" className="section-heading reveal">
-          Zo halen we jouw product <em>uit elkaar.</em>
+    <>
+      <section className="section can" aria-labelledby="can-title">
+        <h2 id="can-title" className="can__title">
+          Wat je klant met zo’n model doet
         </h2>
-        <p className="process__intro reveal" style={{ ['--reveal-delay' as string]: '120ms' }}>
-          Geen langdradig traject. We kijken eerst wat er echt toe doet, bepalen wat weg kan en bouwen daarna een
-          interactief 3D-beeld dat direct op je website werkt.
-        </p>
-      </header>
+        <dl className="can__list">
+          {ACTIONS.map((a) => (
+            <div key={a.verb}>
+              <dt>{a.verb}</dt>
+              <dd>{a.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
-      <ol className="process__steps">
-        {STEPS.map((s, i) => (
-          <li key={s.n} className="process__step reveal" style={{ ['--reveal-delay' as string]: `${i * 90}ms` }}>
-            <p className="process__label label">
-              <ScanMark />
-              {s.label}
-            </p>
-            <span className="process__n" aria-hidden="true">
-              {s.n}
-            </span>
-            <h3 className="process__title">{s.title}</h3>
-            <p className="process__text">{s.text}</p>
-          </li>
-        ))}
-      </ol>
-
-      <ContactCta
-        className="process__cta reveal"
-        lead="Stap 01 is een gewoon gesprek over je product."
-        subject="Kennismaken over mijn product"
-      />
-    </section>
+      <section id="werkwijze" className="section process" tabIndex={-1} aria-labelledby="process-title">
+        <h2 id="process-title" className="section-heading">
+          Zo maak ik jouw model
+        </h2>
+        <ol className="process__steps">
+          {STEPS.map((s) => (
+            <li key={s.title}>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </>
   )
 }

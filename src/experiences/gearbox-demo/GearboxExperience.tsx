@@ -87,6 +87,7 @@ export default function GearboxExperience(props: ExperienceComponentProps) {
             max={40}
             step={1}
             value={rpm}
+            style={{ ['--at' as string]: `${(rpm / 40) * 100}%` }}
             onChange={(e) => setRpm(Number(e.target.value))}
             aria-valuetext={`${rpm} toeren per minuut`}
           />
@@ -106,14 +107,13 @@ export default function GearboxExperience(props: ExperienceComponentProps) {
       fit={{
         assembled: [8.2, 6.6],
         assembledPortrait: [6.6, 7],
-        exploded: [8.2, 9.2],
+        exploded: [8.2, 10.8],
         explodedPortrait: [6.6, 10.5],
       }}
       cameraDirection={[0.45, 0.95, 1]}
       shadowY={(exploded) => (exploded ? -3.4 : -1.4)}
       idleSway={0}
-      exploreLabel="Lagen tonen"
-      assembleLabel="Dichtklappen"
+      labelLayout="sides"
       overlay={panel}
     >
       {({ motion }) => <GearboxModel mode={mode} speed={rpm / RPM} motion={motion} readout={readout} />}
