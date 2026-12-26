@@ -97,7 +97,7 @@
 }
 
 .xp-labels__lines polyline[data-state='on'] {
-  opacity: 0.75;
+  opacity: 0.1;
 }
 
 .xp-label {
@@ -127,14 +127,10 @@
   color: var(--red);
 }
 
-.xp-labels__lines polyline.is-picked {
+.xp-labels__lines polyline.is-picked[data-state='on'] {
   stroke: var(--red);
   stroke-width: 1.5;
   opacity: 1;
-}
-
-.xp-labels.has-pick .xp-labels__lines polyline[data-state='on']:not(.is-picked) {
-  opacity: 0.25;
 }
 
 /* ── Explanation of the chosen part ── */
