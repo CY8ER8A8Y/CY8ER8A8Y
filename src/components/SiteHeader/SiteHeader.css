@@ -12,8 +12,18 @@
   font-weight: 600;
 }
 
-.menu a:last-child {
-  margin-left: auto;
+.menu .menu__cta {
+  margin: -4px 0 0 auto;
+  padding: 0 18px;
+  min-height: 44px;
+}
+
+.menu .menu__cta:hover {
+  text-decoration: none;
+}
+
+.menu__short {
+  display: none;
 }
 
 .menu a:hover {
@@ -34,7 +44,31 @@
     padding: 10px 0;
   }
 
-  .menu a:last-child {
-    margin-left: 0;
+  .menu .menu__cta {
+    margin: 0;
+    padding: 0 14px;
+  }
+
+  .menu__long {
+    display: none;
+  }
+
+  .menu__short {
+    display: inline;
+  }
+}
+
+.menu a {
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .menu {
+    font-size: 15px;
+    gap: 8px;
+  }
+
+  .menu .menu__cta {
+    padding: 0 8px;
   }
 }

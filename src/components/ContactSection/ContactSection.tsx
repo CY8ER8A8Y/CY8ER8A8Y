@@ -25,13 +25,13 @@ export function ContactSection() {
       </h2>
       <div className="contact__body">
         <p>
-          Vertel me wat je maakt en waar klanten op afhaken. Dan laat ik je weten wat ik ervan zou openmaken. Een half
-          idee is ook goed.
+          Stuur me een foto van je product en vertel waar klanten op afhaken. Je krijgt gratis een schets terug van wat ik
+          open zou maken. Daarna beslis je of je verder wilt.
         </p>
         {email && (
           <>
             <a className="btn btn--contact" href={mailtoHref()}>
-              Mail me over je product
+              Vraag je gratis schets
             </a>
             <p className="contact__other">
               {email}{' '}

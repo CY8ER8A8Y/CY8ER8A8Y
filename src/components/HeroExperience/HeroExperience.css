@@ -64,7 +64,7 @@
 /* Phones: words, then the model, then its controls. */
 @media (max-width: 720px) {
   .hero {
-    --hero-view-h: clamp(440px, 132vw, 580px);
+    --hero-view-h: clamp(420px, 118vw, 540px);
     height: auto;
     min-height: 0;
     overflow: visible;
@@ -106,5 +106,43 @@
   .hero .xp__poster,
   .hero .ie-loading__poster {
     transform: none;
+  }
+}
+
+/* The narrowest phones: tighter words, so the model and slider still fit. */
+@media (max-width: 360px) {
+  .hero {
+    --hero-view-h: 380px;
+  }
+
+  .hero__tagline {
+    font-size: 19px;
+  }
+
+  .hero__statement {
+    font-size: 15px;
+  }
+}
+
+/* Phones: slider and button above the model, so both are on the first screen
+   and the model keeps its height when it opens. */
+@media (max-width: 720px) {
+  .hero .xp--hero .xp__tray {
+    order: -1;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero .xp-explore {
+    padding-inline: 8px;
+    font-size: 15px;
+  }
+
+  .hero .xp-icon-btn {
+    width: 36px;
+  }
+
+  .hero .xp-controls {
+    column-gap: 6px;
   }
 }

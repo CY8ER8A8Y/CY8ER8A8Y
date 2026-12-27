@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { About } from './components/About/About'
 import { ContactSection } from './components/ContactSection/ContactSection'
 import { ExperienceViewer } from './components/ExperienceViewer/ExperienceViewer'
+import { Faq } from './components/Faq/Faq'
 import { Footer } from './components/Footer/Footer'
 import { HeroExperience } from './components/HeroExperience/HeroExperience'
 import { Process } from './components/Process/Process'
@@ -59,6 +60,7 @@ function Site() {
         <ProjectShowcase onOpen={setOpenProject} />
         <Reviews />
         <Process />
+        <Faq />
         <About />
         <ContactSection />
       </main>

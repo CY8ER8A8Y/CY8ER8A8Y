@@ -1,0 +1,46 @@
+.faq {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+
+.faq .section-heading {
+  grid-column: 1 / span 4;
+}
+
+.faq__list {
+  grid-column: 5 / -1;
+  display: grid;
+  gap: 28px;
+}
+
+.faq__list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 6px 24px;
+}
+
+.faq__list dt {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.faq__list dd {
+  max-width: 46ch;
+  font-size: 19px;
+}
+
+@media (max-width: 860px) {
+  .faq > * {
+    grid-column: 1 / -1;
+  }
+
+  .faq__list > div {
+    grid-template-columns: 1fr;
+  }
+
+  .faq__list dd {
+    font-size: 18px;
+  }
+}

@@ -6,7 +6,6 @@ const LINKS = [
   { id: 'projects', label: 'Werk' },
   { id: 'werkwijze', label: 'Werkwijze' },
   { id: 'about', label: 'Over mij' },
-  { id: 'contact', label: 'Contact' },
 ]
 
 /** Plain text menu at the top of the page. It scrolls away with the page, so it never covers a model. */
@@ -23,6 +22,10 @@ export function SiteHeader() {
           {l.label}
         </a>
       ))}
+      <a className="menu__cta btn" href="#contact" onClick={(e) => onClick(e, 'contact')}>
+        <span className="menu__long">Gratis schets</span>
+        <span className="menu__short">Contact</span>
+      </a>
     </nav>
   )
 }

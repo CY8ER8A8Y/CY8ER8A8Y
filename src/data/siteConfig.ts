@@ -27,6 +27,9 @@ export const siteConfig = {
 
   location: 'Nederland',
 
+  /** Lowest project price in euros, shown under "Vragen". */
+  priceFrom: 450,
+
   /**
    * Legal details for the footer, as registered at the KvK. The line
    * "BLOW IT UP is een handelsnaam van …" only appears once `kvk` is filled in;
@@ -44,7 +47,7 @@ export const siteConfig = {
     address: '',
   },
   statement:
-    'Ik maak er een 3D-model van dat je klant op je website zelf opentrekt. Probeer het met dit horloge.',
+    'Ik maak een digitaal 3D-model voor je website dat je klant zelf opentrekt. Zo leg je minder uit en verkoop je makkelijker.',
 
   /**
    * Portrait for the About section. Put an image in /public/images/
@@ -62,7 +65,7 @@ export type SiteConfig = typeof siteConfig
  * A mailto link with a short, pre-filled outline, so nobody has to start
  * from an empty e-mail. Returns '' when no address is set.
  */
-export function mailtoHref(subject = 'Een model van mijn product') {
+export function mailtoHref(subject = 'Gratis schets van mijn product') {
   if (!siteConfig.email) return ''
   const body = [
     `Hoi ${siteConfig.personName},`,
