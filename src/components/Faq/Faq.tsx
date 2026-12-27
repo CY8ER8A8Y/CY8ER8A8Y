@@ -4,7 +4,7 @@ import './Faq.css'
 const QUESTIONS = [
   {
     q: 'Wat kost het?',
-    a: `Vanaf € ${siteConfig.priceFrom}. De prijs hangt af van het aantal onderdelen en van wat het model moet kunnen.`,
+    a: `Vanaf € ${siteConfig.priceFrom} excl. btw. De prijs hangt af van het aantal onderdelen en van wat het model moet kunnen.`,
   },
   {
     q: 'Hoe lang duurt het?',
@@ -13,6 +13,10 @@ const QUESTIONS = [
   {
     q: 'Hoe begin ik?',
     a: 'Met een gratis schets. Je stuurt een foto van je product en ik laat zien wat ik open zou maken.',
+  },
+  {
+    q: 'Zet jij het op mijn website?',
+    a: 'Nee. Ik lever het model klaar voor je website. Jij of je webbouwer plaatst het.',
   },
   {
     q: 'Moet mijn klant iets installeren?',

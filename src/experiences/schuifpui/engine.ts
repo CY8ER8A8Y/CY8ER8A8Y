@@ -523,7 +523,7 @@ export function mountSchuifpui(root: HTMLElement) {
       f(b.dataset.v!)
     })
   const setPrice = () => {
-    q('price').textContent = `Vanaf € ${V.price} incl. btw en montage · breedte 2 tot ${V.max} m, hoogte 2 tot 2,8 m`
+    q('price').textContent = `Voorbeeldprijs vanaf € ${V.price} · breedte 2 tot ${V.max} m, hoogte 2 tot 2,8 m`
   }
   setPrice()
   segment('variant', (v) => {

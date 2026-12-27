@@ -252,7 +252,7 @@ export default function SchuifpuiExperience({ active, variant }: ExperienceCompo
               daglichtberekening voor een omgevingsvergunning.
             </p>
             <p>
-              <b>Uitvoeringen</b>, maximale breedtes en vanafprijzen volgen het gepubliceerde stalen-look-assortiment van de fabrikant.
+              <b>Uitvoeringen</b>, maximale breedtes en prijzen zijn voorbeelden, geen aanbod.
               De profielmaten zijn aannames.
             </p>
           </div>

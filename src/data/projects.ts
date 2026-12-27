@@ -35,7 +35,7 @@ export interface CaseStudy {
   facts: { label: string; value: string }[]
   chapters: { heading: string; body: string[] }[]
   /** Screenshots of the model on the client's own website. Hidden while there are none. */
-  integration: {
+  integration?: {
     heading: string
     intro: string
     /** Optional link to the live page. Leave '' to hide the button. */
@@ -76,7 +76,7 @@ export const projects: Project[] = [
     title: 'Hoe het licht binnenvalt',
     description:
       'Hoeveel lichter wordt de kamer met een stalen schuifpui? Kies 2, 3 of 4 panelen, zet het uur en de ligging goed en zie de zon over de vloer schuiven. De zonnestand is die van Nederland.',
-    status: 'Opdracht',
+    status: 'Eigen concept',
     year: '2026',
     layout: 'beside',
     preview: '/images/projects/schuifpui.webp',
@@ -109,7 +109,7 @@ export const projects: Project[] = [
         {
           heading: 'Samenstellen zoals je hem zou kopen',
           body: [
-            'Zes uitvoeringen, van 2 tot 4 panelen, met de schuifdelen en maximale breedtes uit het assortiment. Pas je breedte, hoogte, glas of kleur aan, dan veranderen de tekening en de cijfers direct mee.',
+            'Zes uitvoeringen, van 2 tot 4 panelen, met de schuifdelen en maximale breedtes. Pas je breedte, hoogte, glas of kleur aan, dan veranderen de tekening en de cijfers direct mee.',
             'Stel de tijd, de datum en de ligging van de gevel in, en de zonnevlek schuift over de vloer en tegen de zijwand op. Elk stalen profiel werpt zijn eigen schaduwlijn.',
           ],
         },
@@ -121,32 +121,6 @@ export const projects: Project[] = [
           ],
         },
       ],
-      integration: {
-        heading: 'In het echt',
-        intro: 'Zo staat het model op de website van de opdrachtgever, waar huiseigenaren het gebruiken terwijl ze hun pui kiezen.',
-        liveUrl: '',
-        // The page leaves this whole part out until a shot has a `src` or `liveUrl` is set.
-        shots: [
-          {
-            src: null,
-            frame: 'desktop',
-            alt: 'Het daglichtmodel op de productpagina van de opdrachtgever, op een laptop.',
-            caption: 'Op de productpagina, tussen de uitvoeringen en de prijslijst.',
-          },
-          {
-            src: null,
-            frame: 'mobile',
-            alt: 'Het daglichtmodel op een telefoon.',
-            caption: 'Op een telefoon: de tekening bovenin, de bediening eronder.',
-          },
-          {
-            src: null,
-            frame: 'mobile',
-            alt: 'De voor-/na-vergelijking op een telefoon.',
-            caption: 'De cijfers voor en na.',
-          },
-        ],
-      },
     },
   },
   {

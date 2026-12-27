@@ -75,7 +75,7 @@ src/
   experiences/
     types.ts                    Experience / ExperienceSource types
     engine/                     shared 3D toolkit (see below)
-    schuifpui/                  steel sliding door daylight (SVG, client work)
+    schuifpui/                  steel sliding door daylight (SVG, own concept)
     watch-demo/                 demo: mechanical watch      (temporary)
     headphones-demo/            demo: headphones            (temporary)
     gearbox-demo/               demo: planetary gear set    (temporary)
@@ -179,7 +179,7 @@ The shortest working example is `src/experiences/headphones-demo/`. Copy it, swa
 
 JSON is deliberately **not** a supported kind yet. JSON only describes data, so a renderer can be written once the real format is known. When that happens, add a new `kind` to `ExperienceSource` in `src/experiences/types.ts` and an adapter in `src/components/InteractiveExperience/adapters/`.
 
-### Case pages (client work)
+### Case pages
 
 A project with a `caseStudy` gets its own page at `/work/<project-id>`: the live model at the top, then the story. The list of work links to it with "Lees hoe het werkt".
 

@@ -16,8 +16,9 @@ export function CaseStudy({ project }: { project: Project }) {
   const liveRef = useRef<HTMLDivElement>(null)
   const inView = useInView(liveRef, { rootMargin: '200px' })
   // Nothing about real-life use is shown until there is something to show for it.
-  const shots = cs.integration.shots.filter((s) => s.src)
-  const inUse = shots.length > 0 || !!cs.integration.liveUrl
+  const use = cs.integration
+  const shots = use?.shots.filter((s) => s.src) ?? []
+  const inUse = use && (shots.length > 0 || use.liveUrl)
 
   return (
     <>
@@ -82,10 +83,10 @@ export function CaseStudy({ project }: { project: Project }) {
 
         {inUse && (
           <section className="case-use" aria-labelledby="case-use-title">
-            <h2 id="case-use-title">{cs.integration.heading}</h2>
-            <p>{cs.integration.intro}</p>
-            {cs.integration.liveUrl && (
-              <a className="btn" href={cs.integration.liveUrl} target="_blank" rel="noreferrer">
+            <h2 id="case-use-title">{use.heading}</h2>
+            <p>{use.intro}</p>
+            {use.liveUrl && (
+              <a className="btn" href={use.liveUrl} target="_blank" rel="noreferrer">
                 Bekijk het op hun website
               </a>
             )}

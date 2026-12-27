@@ -21,7 +21,7 @@ export function ProjectShowcase({ onOpen }: { onOpen: (id: string) => void }) {
           Trek ze zelf open
         </h2>
         <p className="showcase__intro">
-          Zes modellen die in je browser draaien. Bij elk model staat of het een opdracht was of een eigen concept.
+          Zes modellen die in je browser draaien. Het zijn eigen concepten, gemaakt om te laten zien wat er kan.
         </p>
       </header>
       {projects.map((p) => (
